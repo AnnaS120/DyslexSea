@@ -15,6 +15,7 @@
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-speech-to-text": "^0.8.0",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
