@@ -1,13 +1,17 @@
 import { Routes, Route } from "react-router-dom";
 import * as Pages from "./pages";
-import { Header } from "./components";
+import { Header, AuthHeader } from "./components";
 import "./App.css";
 
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Pages.LoginPage />} />
-      
+      <Route element={<AuthHeader />}>
+        <Route path="/login" element={<Pages.LoginPage />} />
+        <Route path="/register" element={<Pages.RegistrationPage />} />
+        <Route path="/register/success" element={<Pages.SuccessfulRegistrationPage />} />
+      </Route>
+
       <Route path="/" element={<Header />}>
         <Route index element={<Pages.HomePage />} />
         <Route

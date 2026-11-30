@@ -1,14 +1,13 @@
-import React from 'react';
 import { useState } from "react"
-import { useNavigate, Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
+import { AuthPanel } from "../../components"
 
-import "./login.css"
+import "./Login.css"
 
-export default function LoginPage() {
+export default function Login() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [error, setError] = useState("")
-    const [loading, setLoading] = useState(false)
     const navigate = useNavigate()
 
     async function handleSubmit(e) {
@@ -19,8 +18,6 @@ export default function LoginPage() {
             setError("Please enter your email and password.")
             return
         }
-
-        setLoading(true)
 
         try {
             // Placeholder: replace this with a real API call later
@@ -33,22 +30,13 @@ export default function LoginPage() {
             navigate("/")
         } catch (err) {
             setError(err.message)
-        } finally {
-            setLoading(false)
         }
     }
 
     return (
-      <>
-        <header className="header">
-                <Link to="/" className="logo">Dyslexsea</Link>
-        </header>
-        
-        <div className="login">
-            <h1>Log in</h1>
-
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="email">Email</label>
+        <AuthPanel>
+            <form className="auth-form" onSubmit={handleSubmit}>
+                <label htmlFor="email">E-mail:</label>
                 <input
                     id="email"
                     type="email"
@@ -57,7 +45,7 @@ export default function LoginPage() {
                     autoComplete="email"
                 />
 
-                <label htmlFor="password">Password</label>
+                <label htmlFor="password">Password:</label>
                 <input
                     id="password"
                     type="password"
@@ -66,14 +54,10 @@ export default function LoginPage() {
                     autoComplete="current-password"
                 />
 
-                {error && <p className="login-error" role="alert">{error}</p>}
+                {error && <p className="auth-error" role="alert">{error}</p>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Log in"}
-                </button>
+                <button type="submit">Login</button>
             </form>
-        </div>
-      </>
+        </AuthPanel>
     )
 }
-
