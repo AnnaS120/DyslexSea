@@ -26,7 +26,7 @@
 
 .nav-links a {
   text-decoration: none;
-  color: #244c3b;
+  color: black;
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -34,18 +34,4 @@
 .nav-links a:hover,
 .nav-links a.active {
   color: #35A7FF;
-}
-
-.search-button {
-  background-color: #244c3b;
-  color: white;
-  text-decoration: none;
-  padding: 12px 22px;
-  border-radius: 30px;
-  transition: ease-in-out 0.5s;
-  font-size: 19px;
-}
-
-.search-button:hover {
-  background-color: #37664e;
 }

@@ -12,9 +12,9 @@ export default function Header() {
         </NavLink>
 
         <nav className="nav-links">
-          <NavLink to="/">Home</NavLink>
           <NavLink to="/dictionary">Dictionary</NavLink>
           <NavLink to="/support">Support</NavLink>
+          <button className="logout-btn">Logout</button>
         </nav>
       </header>
 
