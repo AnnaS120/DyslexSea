@@ -1,0 +1,29 @@
+.mic-tooltip {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background-color: #333;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+
+  font-size: 12px;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.mic-tooltip:hover .tooltip-text {
+  opacity: 1;
+  visibility: visible;
+}

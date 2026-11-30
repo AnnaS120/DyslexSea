@@ -4,6 +4,7 @@ import SearchFiles from "../../components/SearchFiles";
 
 export default function HomePage() {
   const [file, setFile] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   function handleUpload(event) {
     const selectedFile = event.target.files[0];
@@ -29,7 +30,9 @@ export default function HomePage() {
       <div className="existingDocs">
         <h1>Existing Documents</h1>
       </div>
-      <SearchFiles></SearchFiles>
+      <div>
+        <SearchFiles searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      </div>
     </div>
   );
 }

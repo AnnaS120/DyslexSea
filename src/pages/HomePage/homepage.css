@@ -1,7 +1,21 @@
 .uploadNew {
     text-align: center;
+    margin-top: 5%;
+  
+}
+
+.uploadNew h1{
+    margin-bottom: 1%;
+  
 }
 
 .existingDocs h1 {
     text-align: center;
+    margin-top: 5%;
+    margin-bottom: 1%;
+
+}
+
+body {
+    background-color: #FFF8E8;
 }

@@ -1,55 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import "./searchFiles.css";
-import useSpeechToText from "react-hook-speech-to-text";
+import SpeechToText from "../SpeechToText";
 
-export default function SearchFiles({ searchTerm, setSearchTerm }) {
-  const [isListening, setIsListening] = useState(false);
+import { FaSearch } from "react-icons/fa";
 
-  const { interimResult, startSpeechToText, stopSpeechToText, isRecording } =
-    useSpeechToText({
-      continuous: false,
-      useLegacyResults: false,
-      speechRecognitionProperties: {
-        lang: "en-GB",
-        interimResults: true,
-      },
-    });
-
-  // Update search input with recognised speech
-  useEffect(() => {
-    if (interimResult) {
-      setSearchTerm(interimResult);
-    }
-  }, [interimResult, setSearchTerm]);
-
-  // Start recording
-  function handleStart() {
-    startSpeechToText();
-    setIsListening(true);
+export default function SearchFiles({ searchTerm, setSearchTerm, onSearch }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    onSearch(searchTerm);
   }
-
-  // Stop recording
-  function handleStop() {
-    stopSpeechToText();
-    setIsListening(false);
-  }
-
-  // Toggle microphone
-  function handleMicrophone() {
-    if (isListening || isRecording) {
-      handleStop();
-    } else {
-      handleStart();
-    }
-  }
-
-  // Keep indicator in sync with the hook
-  useEffect(() => {
-    setIsListening(isRecording);
-  }, [isRecording]);
 
   return (
-    <div className="search-bar">
+    <form className="search-bar" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Search for a file..."
@@ -57,15 +19,19 @@ export default function SearchFiles({ searchTerm, setSearchTerm }) {
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
-      <button
-        type="button"
-        onClick={handleMicrophone}
-        aria-label={isListening ? "Stop voice search" : "Start voice search"}
-      >
-        {isListening ? "Stop" : "mic"}
-      </button>
+      <SpeechToText onTranscript={setSearchTerm} />
 
-      {isListening && <p>Listening... Speak now</p>}
-    </div>
+      <div className="search-tooltip">
+        <button
+          type="submit"
+          className="search-button"
+          aria-label="Search files"
+        >
+          <FaSearch />
+        </button>
+
+        <span className="tooltip-text">Search files</span>
+      </div>
+    </form>
   );
 }
