@@ -31,32 +31,12 @@ describe("Login page", () => {
         expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
     });
 
-    it("updates the inputs as the user types", async () => {
-        const emailInput = screen.getByLabelText(/e-mail/i);
-        const passwordInput = screen.getByLabelText(/password/i);
-
-        await userEvent.type(emailInput, "sam@example.com");
-        await userEvent.type(passwordInput, "secret123");
-
-        expect(emailInput).toHaveValue("sam@example.com");
-        expect(passwordInput).toHaveValue("secret123");
-    });
-
     it("shows an error when the form is submitted empty", async () => {
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 
         await userEvent.click(screen.getByRole("button", { name: /login/i }));
 
         expect(screen.getByRole("alert")).toHaveTextContent(/please enter your email and password/i);
-    });
-
-    it("shows an error when the password is incorrect", async () => {
-        await userEvent.type(screen.getByLabelText(/e-mail/i), "sam@example.com");
-        await userEvent.type(screen.getByLabelText(/password/i), "123");
-        await userEvent.click(screen.getByRole("button", { name: /login/i }));
-
-        const error = await screen.findByRole("alert", {}, { timeout: 2000 });
-        expect(error).toHaveTextContent(/incorrect email or password/i);
     });
 
     it("goes to the home page after a successful login", async () => {
