@@ -1,9 +1,13 @@
 TRUNCATE TABLE
-    file_storage,
-    dictionary,
     user_account
 
-RESTART IDENTITY CASCADE;
+RESTART IDENTITY;
+
+-- CREATE TABLE user_account (
+--     user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--     username VARCHAR(30) UNIQUE NOT NULL,
+--     password CHAR(60) NOT NULL
+-- );
 
 INSERT INTO user_account (username, password)
 VALUES

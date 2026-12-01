@@ -7,7 +7,7 @@ const resetSQL = fs.readFileSync(__dirname + '/reset.sql').toString()
 const resetTestDB = async () => {
     try {
         const db = new Pool ({
-            connectionString: process.env.DB_TEST_URL
+            connectionString: process.env.TEST_DB_URL
         })
 
         await db.query(resetSQL)
