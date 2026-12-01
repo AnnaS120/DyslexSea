@@ -1,63 +1,83 @@
-/* Login & Signup layout */
+/* Page layout: welcome on the left, card on the right */
 .auth-page {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 48px;
-  max-width: 1000px;
-  margin: 60px auto;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 360px;
+  margin: 60px 0;
   padding: 0 6%;
 }
 
 .auth-welcome h1 {
-  font-size: 22px;
+  font-size: 42px;
   font-weight: 400;
-  margin: 0 0 48px;
+  margin: 0 0 48px 240px;
+  line-height: 1;
 }
 
 .auth-welcome p {
-  font-size: 20px;
+  font-size: 25px;
   max-width: 280px;
-  margin: 0;
+  margin: 0 0 48px 240px;;
 }
 
 /* The card */
 .auth-card {
-  width: 340px;
-  border: 1px solid #c8c8c8;
-  border-radius: 16px;
+  width: 360px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
   overflow: hidden;
   background: white;
 }
 
-/* Tabs */
+/* Obsidian-style tab bar */
 .auth-tabs {
   display: flex;
+  background: #f6f6f6;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .auth-tab {
-  flex: 1;
-  padding: 12px 0;
+  flex: 1 1 0;
+  padding: 12px 16px;
   text-align: center;
-  font-size: 22px;
-  color: black;
+  font-size: 18px;
+  color: #6b6b6b;
   text-decoration: none;
-  border-bottom: 1px solid #c8c8c8;
+  border: 1px solid transparent;
+  border-top: none;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: -1px;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.auth-tab + .auth-tab {
-  border-left: 1px solid #c8c8c8;
+.auth-tab:hover {
+  background: #ececec;
+  color: #222;
 }
 
 .auth-tab.active {
-  border-bottom-color: transparent;
+  background: white;
+  color: #222;
+  border-color: #e0e0e0;
 }
 
-/* Form */
+.auth-tab.active:first-child {
+  border-left-color: transparent;
+}
+
+.auth-tab.active:last-child {
+  border-right-color: transparent;
+}
+
+/* Form: same height on both pages */
 .auth-form {
   display: flex;
   flex-direction: column;
+  min-height: 440px;
   padding: 24px 32px 28px;
+  box-sizing: border-box;
 }
 
 .auth-form label {
@@ -67,7 +87,7 @@
 
 .auth-form input {
   width: 100%;
-  max-width: 210px;
+  max-width: 230px;
   padding: 8px;
   font-size: 16px;
   border: 1px solid #888;
@@ -78,7 +98,7 @@
 
 .auth-form button {
   align-self: center;
-  margin-top: 8px;
+  margin-top: auto;
   padding: 6px 20px;
   font-size: 17px;
   background: #e5e5e5;
@@ -94,30 +114,6 @@
 .auth-error {
   color: #c62828;
   margin: -12px 0 12px;
-}
-
-/* Signup success */
-.auth-success {
-  max-width: 420px;
-  margin: 100px auto;
-  padding: 32px;
-  border: 1px solid #c8c8c8;
-  border-radius: 16px;
-  text-align: center;
-  font-size: 20px;
-}
-
-.auth-success p {
-  margin: 0 0 24px;
-}
-
-.auth-success a {
-  color: #1a5fd6;
-  text-decoration: none;
-}
-
-.auth-success a:hover {
-  text-decoration: underline;
 }
 
 /* Stack on small screens */

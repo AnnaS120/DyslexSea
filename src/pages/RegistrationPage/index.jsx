@@ -2,9 +2,8 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { AuthPanel } from "../../components"
 
-import "./Registration.css"
-
-export default function Registration() {
+function Registration() {
+    const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [confirmPassword, setConfirmPassword] = useState("")
@@ -15,7 +14,7 @@ export default function Registration() {
         e.preventDefault()
         setError("")
 
-        if (!email.trim() || !password || !confirmPassword) {
+        if (!name.trim() || !email.trim() || !password || !confirmPassword) {
             setError("Please fill in all fields.")
             return
         }
@@ -43,6 +42,15 @@ export default function Registration() {
     return (
         <AuthPanel>
             <form className="auth-form" onSubmit={handleSubmit}>
+                <label htmlFor="name">Name:</label>
+                <input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                />
+
                 <label htmlFor="email">E-mail:</label>
                 <input
                     id="email"
@@ -77,3 +85,5 @@ export default function Registration() {
         </AuthPanel>
     )
 }
+
+export default Registration
