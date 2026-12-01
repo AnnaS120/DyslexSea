@@ -4,5 +4,9 @@
   box-sizing: border-box;
   line-height: 1.5;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
-  
+}
+
+body {
+  color:rgb(4, 4, 91);
+  background-color: #FFF8E8;
 }
