@@ -2,6 +2,8 @@ import React from "react";
 import "./header.css";
 
 import { NavLink, Outlet } from "react-router-dom";
+import { FaBookOpen, FaCircleQuestion } from "react-icons/fa6";
+import { FiLogOut } from "react-icons/fi";
 
 export default function Header() {
   return (
@@ -12,9 +14,20 @@ export default function Header() {
         </NavLink>
 
         <nav className="nav-links">
-          <NavLink to="/dictionary">Dictionary</NavLink>
-          <NavLink to="/support">Support</NavLink>
-          <button className="logout-btn">Logout</button>
+          <NavLink to="/dictionary" className="nav-item">
+            <FaBookOpen className="nav-icon" />
+            <span>Dictionary</span>
+          </NavLink>
+
+          <NavLink to="/support" className="nav-item">
+            <FaCircleQuestion className="nav-icon" />
+            <span>Support</span>
+          </NavLink>
+
+          <NavLink to="/login" className="nav-item">
+            <FiLogOut className="nav-icon" />
+            <span>Logout</span>
+          </NavLink>
         </nav>
       </header>
 
