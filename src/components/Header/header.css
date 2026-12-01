@@ -51,6 +51,14 @@
   color: #3090da;
 }
 
+
+.toggle-theme {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 30px;
+}
+
+
 /* Tablet and smaller screens */
 @media (max-width: 900px) {
   .header {

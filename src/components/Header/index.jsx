@@ -1,11 +1,15 @@
 import React from "react";
 import "./header.css";
+import { useContext } from "react";
+import { ThemeContext } from "../../context/ThemeContext";
+import ToggleTheme from "../ToggleTheme";
 
 import { NavLink, Outlet } from "react-router-dom";
 import { FaBookOpen, FaCircleQuestion } from "react-icons/fa6";
 import { FiLogOut } from "react-icons/fi";
 
 export default function Header() {
+  const { darkMode, toggleTheme } = useContext(ThemeContext);
   return (
     <>
       <header className="header">
@@ -30,7 +34,9 @@ export default function Header() {
           </NavLink>
         </nav>
       </header>
-
+      <div className="toggle-theme">
+        <ToggleTheme darkMode={darkMode} onToggle={toggleTheme} />
+      </div>
       <Outlet />
     </>
   );

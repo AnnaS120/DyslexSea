@@ -40,7 +40,7 @@ export default function HomePage() {
   );
 
   return (
-    <div>
+    <div className="main">
       <div className="uploadNew">
         <h1>Upload new document</h1>
 

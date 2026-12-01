@@ -1,21 +1,22 @@
+.main{
+  margin-bottom: 4%;
+}
 .uploadNew {
-    text-align: center;
-    margin-top: 5%;
-  
+  text-align: center;
+  margin-top: 2%;
 }
 
-.uploadNew h1{
-    margin-bottom: 1%;
-  
+.uploadNew h1 {
+  margin-bottom: 1.5%;
+  color: var(--text-color);
 }
 
 .existingDocs h1 {
-    text-align: center;
-    margin-top: 5%;
-    margin-bottom: 1%;
-
+  text-align: center;
+  margin-top: 6%;
+  margin-bottom: 1%;
+  color: var(--text-color);
 }
-
 
 .document-list {
   display: grid;
@@ -26,16 +27,18 @@
 }
 
 .document-card {
-  background-color: #ffffff;
-  border: 1px solid #d6d6d6;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
   text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .document-preview {
   height: 200px;
-  background-color: #f5f5f5;
+  background-color: var(--input-bg);
 }
 
 .document-preview iframe {
@@ -47,4 +50,13 @@
 .document-card p {
   padding: 12px;
   margin: 0;
+  color: var(--text-color);
+}
+
+.document-size {
+  color: var(--text-color);
+}
+
+.no-documents {
+  color: var(--text-color);
 }
