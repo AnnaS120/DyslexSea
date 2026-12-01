@@ -3,7 +3,11 @@ const fs = require('fs')
 
 const db = require('./connect.js')
 
-const sql = fs.readFileSync('./backend/database/database.sql').toString()
+const sqlFile = process.env.NODE_ENV === 'test'
+    ? '../__tests__/integration/reset.sql'
+    : 'database.sql'
+
+const sql = fs.readFileSync(__dirname + '/' + sqlFile, 'utf8')
 
 db.query(sql)
     .then(data => {
