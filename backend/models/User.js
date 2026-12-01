@@ -32,10 +32,10 @@ class User {
             throw new Error ("Password is missing")
         }
         
-        const response = await db.query("INSERT INTO user_account (username, password) VALUES ($1, $2) RETURNING *", [data.username, data.password])
+        const response = await db.query("INSERT INTO user_account (username, password) VALUES ($1, $2) RETURNING *;", [data.username, data.password])
 
-        return new User(response.rows[0])
+        return new User(response.rows[0]);
     }
 }
 
-module.exports = User
+module.exports = User;
