@@ -2,10 +2,11 @@ const db = require('../database/connect')
 
 class User {
 
-    constructor({user_id, username, password}) {
+    constructor({user_id, name, password, email}) {
         this.id = user_id
-        this.username = username
+        this.username = name
         this.password = password
+        this.email = email
     }
 
     static async getOneByID(id) {
@@ -16,8 +17,8 @@ class User {
         return new User(response.rows[0])
     }
 
-    static async getOneByUsername(username) {
-        const response = await db.query("SELECT * FROM user_account WHERE username = $1", [username])
+    static async getOneByEmail(email) {
+        const response = await db.query("SELECT * FROM user_account WHERE email = $1", [email])
         if (response.rows.length != 1) {
             throw new Error ("Unable to locate user.")
         }
@@ -25,14 +26,18 @@ class User {
     }
 
     static async create(data) {
-        if (!data.username) {
-            throw new Error("Username is missing")
+        if (!data.name) {
+            throw new Error("Name is missing")
         }
         if (!data.password) {
             throw new Error ("Password is missing")
         }
+
+        if (!data.email) {
+            throw new Error ("Email is missing")
+        }
         
-        const response = await db.query("INSERT INTO user_account (username, password) VALUES ($1, $2) RETURNING *;", [data.username, data.password])
+        const response = await db.query("INSERT INTO user_account (name, password, email) VALUES ($1, $2, $3) RETURNING *;", [data.name, data.password, data.email])
 
         return new User(response.rows[0]);
     }

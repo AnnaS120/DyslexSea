@@ -1,12 +1,12 @@
 const express = require('express')
 const cors = require('cors')
-//const logger = require('./logger')
+const logger = require('./middleware/logger')
 
 const userRouter = require('./routers/user');
 
 const app = express()
 app.use(cors())
-//app.use(logger)
+app.use(logger)
 app.use(express.json())
 const path = require("path");
 

@@ -48,19 +48,19 @@ async function register (req,res) {
 async function login(req, res) {
     const data = req.body;
 
-    if (!data.username || !data.password) {
+    if (!data.password || !data.email) {
         return res.status(400).json({
-            error: 'Username and password are required'
+            error: 'E-mail and password are required'
         })
     }
 
     try{
-        const user = await User.getOneByUsername(data.username);
+        const user = await User.getOneByEmail(data.email);
         console.log('User returned:' , user);
 
         if (!user) {
             return res.status(401).json({
-                error: 'Invalid username or password'
+                error: 'Invalid Name or password'
             });
         }
 
@@ -69,7 +69,7 @@ async function login(req, res) {
 
         if (!match){
             return res.status(401).json({
-                error: 'Invalid username or password'
+                error: 'Invalid name or password'
             })
         }
         if (match){
@@ -92,9 +92,9 @@ async function login(req, res) {
 
 async function getUserId(req, res) {
     try {
-        const { username } = req.params;
+        const { email } = req.params;
 
-        const user = await User.getOneByUsername(username);
+        const user = await User.getOneByEmail(email);
 
         res.status(200).json({
             user_id: user.id

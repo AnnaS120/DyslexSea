@@ -5,8 +5,9 @@ DROP TABLE IF EXISTS faq;
 
 CREATE TABLE user_account (
     user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    username VARCHAR(30) UNIQUE NOT NULL,
-    password CHAR(60) NOT NULL
+    name VARCHAR(30) UNIQUE NOT NULL,
+    password CHAR(60) NOT NULL,
+    email VARCHAR(320) NOT NULL
 );
 
 
@@ -31,6 +32,7 @@ CREATE TABLE file_storage (
     article_url TEXT,
     full_file TEXT,
     summary TEXT,
+    color VARCHAR,
     FOREIGN KEY (user_id) REFERENCES user_account(user_id)
 );
 
@@ -47,8 +49,8 @@ VALUES
 
 
 
-INSERT INTO user_account (username, password)
+INSERT INTO user_account (name, password, email)
 VALUES
-('user1', 'password1'),
-('user2', 'password2'),
-('user3', 'password3');
+('user1', 'password1', 'email1@email.com'),
+('user2', 'password2', 'email2@email.com'),
+('user3', 'password3', 'email3@email.com');
