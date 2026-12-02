@@ -4,7 +4,7 @@ class User {
 
     constructor({user_id, name, password, email}) {
         this.id = user_id
-        this.username = name
+        this.name = name
         this.password = password
         this.email = email
     }

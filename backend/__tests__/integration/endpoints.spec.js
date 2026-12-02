@@ -21,17 +21,17 @@ describe('User endpoints', () => {
     })     
 
     // test if user exists 
-    describe('GET /:username', () => {
+    describe('GET /:email', () => {
         it('should return a specific user', async () => {
-            const username = 'username1'
-            const response = await request(api).get(`/users/${username}`)
+            const email = 'email1@email.com'
+            const response = await request(api).get(`/users/${email}`)
 
             expect(response.status).toBe(200)
             expect(response.body).toHaveProperty('user_id', 1)
         });
         it('should return a 404 if user is not found', async () => {
-            const noUsernameExists = 'no_user';
-            const response = await request(api).get(`/users/${noUsernameExists}`);
+            const noEmailExists = 'no_user';
+            const response = await request(api).get(`/users/${noEmailExists}`);
 
             expect(response.status).toBe(404);
             expect(response.body.error).toBe('Unable to locate user.');
@@ -42,8 +42,9 @@ describe('User endpoints', () => {
     describe ('POST /register', () => {
         it('should respond to POST /register with a new user profile using a username and password', async() => {
             const newUser = {
-                username: "user5",
-                password: "password5"
+                name: "user5",
+                password: "password5",
+                email: 'email5@email.com'
             }
             const response = await request(api)
                 .post(`/users/register`)
@@ -52,14 +53,15 @@ describe('User endpoints', () => {
             console.log(response.body)
 
             expect(response.status).toBe(201)
-            expect(response.body).toHaveProperty('username', 'user5')
+            expect(response.body).toHaveProperty('name', 'user5')
             expect(response.body).toHaveProperty('password')
+            expect(response.body).toHaveProperty('email', 'email5@email.com')
 
         })  
 
-        it('should return a 400 status code if the username OR password is missing', async () => {
+        it('should return a 400 status code if the username, email OR password is missing', async () => {
             const incompleteRegistration = {
-                username: 'user5'
+                name: 'user5'
             }
             const response = await request(api)
                 .post(`/users/register`)
@@ -70,18 +72,18 @@ describe('User endpoints', () => {
     })
 
     // test login
-    describe ('GET /: username', () => {
-        it('should respond to GET /: username with the user successfully logged into the account and in the homepage', async () => {
-            const username = 'username1'
-            const response = await request(api).get(`/users/${username}`)
+    describe ('GET /: email', () => {
+        it('should respond to GET /: email with the user successfully logged into the account and in the homepage', async () => {
+            const email = 'email1@email.com'
+            const response = await request(api).get(`/users/${email}`)
 
             expect(response.status).toBe(200)
             expect(response.body).toHaveProperty('user_id', 1)
         })
         
-        it('should return a 404 status if username was not found', async () => {
-            const notUsername = 'noUsername200'
-            const response = await request(api).get(`/users/${notUsername}`)
+        it('should return a 404 status if email was not found', async () => {
+            const notEmail = 'noemail@email.com'
+            const response = await request(api).get(`/users/${notEmail}`)
 
             expect(response.status).toBe(404)
             expect(response.body.error).toBe('Unable to locate user.')

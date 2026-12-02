@@ -28,7 +28,8 @@ describe('User controller', () => {
             const mockReq = {
                 body: {
                     username: 'user1',
-                    password: 'password1'
+                    password: 'password1',
+                    email: 'email10@email.com'
                 }
             }
             const hashedPassword = 'hashed_password'
@@ -36,7 +37,8 @@ describe('User controller', () => {
             const mockUser = {
                 id: 1,
                 username: 'user1',
-                password: hashedPassword
+                password: hashedPassword,
+                email: 'email10@email.com'
             };            
             bcrypt.genSalt.mockResolvedValue('mock_salt');
             bcrypt.hash.mockResolvedValue(hashedPassword);
@@ -49,7 +51,8 @@ describe('User controller', () => {
 
             expect(User.create).toHaveBeenCalledWith({
                 username: 'user1',
-                password: hashedPassword
+                password: hashedPassword,
+                email: 'email10@email.com'
             });
 
             expect(mockStatus).toHaveBeenCalledWith(201);
@@ -61,7 +64,8 @@ describe('User controller', () => {
             const mockReq = {
                 body: {
                     username: 'user1',
-                    password: 'password1'
+                    password: 'password1',
+                    email: 'email10@email.com'
                 }
             };
 
@@ -82,23 +86,24 @@ describe('User controller', () => {
         it('should successfully authenticate a user', async () => {
             const mockReq = {
                 body: {
-                    username: 'user1',
-                    password: 'password1'
+                    password: 'password1',
+                    email: 'email10@email.com'
                 }
             };
 
             const mockUser = {
                 id: 1,
                 username: 'user1',
-                password: 'hashed_password'
+                password: 'hashed_password',
+                email: 'email10@email.com'
             };
 
-            User.getOneByUsername.mockResolvedValueOnce(mockUser)
+            User.getOneByEmail.mockResolvedValueOnce(mockUser)
             bcrypt.compare.mockResolvedValueOnce(true)
 
             await userController.login(mockReq,mockRes)
 
-            expect(User.getOneByUsername).toHaveBeenCalledWith('user1')
+            expect(User.getOneByEmail).toHaveBeenCalledWith('email10@email.com')
 
             expect(bcrypt.compare).toHaveBeenCalledWith('password1','hashed_password')
 
@@ -112,57 +117,58 @@ describe('User controller', () => {
         it('should return a 401 error if password is incorrect', async () => {
             const mockReq = {
                 body: {
-                    username: 'user1',
-                    password: 'wrongpassword'
+                    password: 'wrongpassword',
+                    email: 'email10@email.com'
                 }
             };
 
             const mockUser = {
                 id: 1,
                 username: 'user1',
-                password: 'hashed_password'
+                password: 'hashed_password',
+                email: 'email10@email.com'
             };
 
-            User.getOneByUsername.mockResolvedValueOnce(mockUser);
+            User.getOneByEmail.mockResolvedValueOnce(mockUser);
             bcrypt.compare.mockResolvedValueOnce(false);
 
             
             await userController.login(mockReq, mockRes);
 
             
-            expect(User.getOneByUsername).toHaveBeenCalledWith('user1');
+            expect(User.getOneByEmail).toHaveBeenCalledWith('email10@email.com');
             expect(bcrypt.compare).toHaveBeenCalledWith('wrongpassword', 'hashed_password');
 
             expect(mockStatus).toHaveBeenCalledWith(401);
             expect(mockJson).toHaveBeenCalledWith({
-                error: 'Invalid username or password'
+                error: 'Invalid email or password'
             });
         })
-        it('should return a 401 error if username does not exist', async () => {
+        it('should return a 401 error if email does not exist', async () => {
             const mockReq = {
                 body: {
-                    username: 'unknownuser',
+                    email: 'unknownuser',
                     password: 'wrongpassword'
                 }
             };
 
 
-            User.getOneByUsername.mockResolvedValueOnce(null);
+            User.getOneByEmail.mockResolvedValueOnce(null);
             
 
             
             await userController.login(mockReq, mockRes);
 
             
-            expect(User.getOneByUsername).toHaveBeenCalledWith('unknownuser');
+            expect(User.getOneByEmail).toHaveBeenCalledWith('unknownuser');
             expect(bcrypt.compare).not.toHaveBeenCalledWith();
 
             expect(mockStatus).toHaveBeenCalledWith(401);
             expect(mockJson).toHaveBeenCalledWith({
-                error: 'Invalid username or password'
+                error: 'Invalid email or password'
             });
         })
-        it('should return 400 if username is missing', async () => {
+        it('should return 400 if email is missing', async () => {
             const mockReq = {
                 body: {
                     password: 'password123'
@@ -175,16 +181,16 @@ describe('User controller', () => {
             
             expect(mockStatus).toHaveBeenCalledWith(400)
             expect(mockJson).toHaveBeenCalledWith({
-                error: 'Username and password are required'
+                error: 'E-mail and password are required'
             });
 
-            expect(User.getOneByUsername).not.toHaveBeenCalled()
+            expect(User.getOneByEmail).not.toHaveBeenCalled()
 
         })
         it('should return 400 if password is missing', async () => {
             const mockReq = {
                 body: {
-                    username: 'user1'
+                    email: 'email10@email.com'
                 }
             };
 
@@ -194,22 +200,22 @@ describe('User controller', () => {
             
             expect(mockStatus).toHaveBeenCalledWith(400)
             expect(mockJson).toHaveBeenCalledWith({
-                error: 'Username and password are required'
+                error: 'E-mail and password are required'
             });
 
-            expect(User.getOneByUsername).not.toHaveBeenCalled()
+            expect(User.getOneByEmail).not.toHaveBeenCalled()
             
         })
 
         it('should return 500 if database query fails', async () => {
             const mockReq = {
                 body: {
-                    username: 'user1',
+                    email: 'email10@email.com',
                     password: 'password123'
                 }
             };
 
-            User.getOneByUsername.mockRejectedValueOnce(
+            User.getOneByEmail.mockRejectedValueOnce(
                 new Error('Database connection failed')
             );
 
@@ -217,7 +223,7 @@ describe('User controller', () => {
             await userController.login(mockReq, mockRes);
 
             
-            expect(User.getOneByUsername).toHaveBeenCalledWith('user1')
+            expect(User.getOneByEmail).toHaveBeenCalledWith('email10@email.com')
 
             expect(mockStatus).toHaveBeenCalledWith(500);
             expect(mockJson).toHaveBeenCalledWith({

@@ -23,9 +23,10 @@ CREATE TABLE dictionary (
 CREATE TABLE file_storage (
     file_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INT NOT NULL,
-    doi VARCHAR(512) UNIQUE NOT NULL,
+    doi VARCHAR(512) NOT NULL,
     title VARCHAR(500) NOT NULL,
     abstract TEXT,
+    authors TEXT,
     journal_name VARCHAR(500),
     publisher VARCHAR(500),
     publication_date DATE,
