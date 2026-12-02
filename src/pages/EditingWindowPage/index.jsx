@@ -1,21 +1,66 @@
-import React from "react";
+import { useState, useEffect, useContext } from "react";
 import "./editingWindow.css";
 
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+
+import { ThemeContext } from "../../context/ThemeContext";
+
+import FontSelector from "../../components/FontSelector";
+import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
+import TextColourSelector from "../../components/TextColourSelector";
+import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 
 export default function EditingWindow() {
-  const { id } = useParams();
   const location = useLocation();
-
   const file = location.state?.file;
+  const darkMode = useContext(ThemeContext)?.darkMode ?? false;
+
+  const [font, setFont] = useState(DEFAULT_FONT);
+  const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
+  const [content, setContent] = useState("");
+
+  const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
+
+  useEffect(() => {
+    if (!isTextFile || typeof file.text !== "function") return;
+
+    let cancelled = false;
+    file.text().then((text) => {
+      if (!cancelled) setContent(text);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [file, isTextFile]);
 
   if (!file) {
     return <p>Document not found.</p>;
   }
 
   return (
-    <div>
+    <div className="editing-window">
       <h1>Editing: {file.name}</h1>
+
+      <div className="editing-toolbar">
+        <FontSelector value={font} onChange={setFont} />
+        <TextColourSelector
+          value={textColour}
+          onChange={setTextColour}
+          disabled={darkMode}
+        />
+      </div>
+
+      <div
+        className="editing-content"
+        data-testid="editing-content"
+        // In dark mode the theme's text colour overrides the chosen colour
+        style={{ fontFamily: font, color: darkMode ? undefined : textColour }}
+      >
+        {isTextFile
+          ? content
+          : "Preview of this file type is not available yet. Your font and colour choices will apply here."}
+      </div>
     </div>
   );
 }
