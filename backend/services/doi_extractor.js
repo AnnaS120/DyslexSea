@@ -5,7 +5,7 @@ async function fetchDoiData(doi) {
         if (resp.ok) {
             const data = await resp.json();
 
-            filterDoi(data)
+            return data
 
         } else {
             throw "Error: http status code = " + resp.status;

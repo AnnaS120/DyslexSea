@@ -11,31 +11,30 @@
     "coverage": "jest --coverage",
     "setup-test-db": "cross-env NODE_ENV=test node ./database/setup.js"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-
   "dependencies": {
-    "cors": "^2.8.6",
-    "express": "^5.3.0",
     "bcrypt": "^5.1.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.0.3",
+    "express": "^5.3.0",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
     "pg": "^8.8.0",
     "uuid": "^9.0.0"
   },
-  
   "devDependencies": {
-      "cross-env": "^10.1.0",
-      "jest": "^30.5.2",
-      "nodemon": "^3.1.14",
-      "supertest": "^6.3.3"
-   },
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^6.3.3"
+  },
   "jest": {
-      "testPathIgnorePatterns": [
-         "./__tests__/integration/config.js"
-      ]
-   }
+    "testPathIgnorePatterns": [
+      "./__tests__/integration/config.js"
+    ]
+  }
 }

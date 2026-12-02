@@ -2,8 +2,9 @@ const express = require('express')
 const cors = require('cors')
 const logger = require('./middleware/logger')
 
-const userRouter = require('./routers/user');
-const fileRouter = require('./routers/files');
+const userRouter = require('./routers/user')
+const fileRouter = require('./routers/files')
+const dictionaryRouter = require('./routers/dictionary')
 
 const app = express()
 app.use(cors())
@@ -30,6 +31,8 @@ app.get("/", (req, res) => {
 app.use('/users', userRouter)
 
 app.use('/files', fileRouter)
+
+app.use('/dictionary', dictionaryRouter)
 
 
 module.exports = app
