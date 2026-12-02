@@ -35,7 +35,11 @@ export default function EditingWindow() {
   }, [file, isTextFile]);
 
   if (!file) {
-    return <p>Document not found.</p>;
+    return (
+      <div>
+        <h2>No document selected</h2>
+      </div>
+    );
   }
 
   return (

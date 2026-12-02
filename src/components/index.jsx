@@ -3,5 +3,6 @@ export { default as AuthHeader } from "./AuthHeader";
 export { default as AuthPanel } from "./AuthPanel";
 export { default as SearchFiles } from "./SearchFiles";
 export { default as SpeechToText } from "./SpeechToText";
+export { default as PDFReader } from "./PDFReader";
 
 export { default as TextColourSelector } from "./TextColourSelector";
