@@ -5,4 +5,6 @@ const fileRouter = Router()
 
 fileRouter.get('/', fileController.index)
 
+fileRouter.post('/', fileController.createFileRecord)
+
 module.exports = fileRouter

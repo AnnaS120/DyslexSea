@@ -1,12 +1,13 @@
 const db = require('../database/connect')
 
 class File {
-    constructor({file_id, user_id, doi, title, abstract, journal_name, publisher, publication_date, article_url, full_file, summary, color}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_file, summary, color}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
         this.title = title
         this.abstract = abstract
+        this.authors = authors
         this.journal_name = journal_name
         this.publisher = publisher
         this.publication_date = publication_date
@@ -24,6 +25,35 @@ class File {
         }
 
         return response.rows.map(c => new File(c))
+    }
+
+    static async sendAll(File) {
+            const response = await db.query(
+            `INSERT INTO file_storage (
+                user_id,
+                doi,
+                title,
+                abstract,
+                authors,
+                journal_name,
+                publisher,
+                publication_date,
+                article_url)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            RETURNING *`,
+            [
+            user_id,
+            data.doi,
+            data.title,
+            data.abstract,
+            data.authors,
+            data.journal_name,
+            data.publisher,
+            data.publication_date,
+            data.article_url
+            ]
+        );
+        return new File(response.rows[0])
     }
 }
 

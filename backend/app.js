@@ -3,6 +3,7 @@ const cors = require('cors')
 const logger = require('./middleware/logger')
 
 const userRouter = require('./routers/user');
+const fileRouter = require('./routers/files');
 
 const app = express()
 app.use(cors())
@@ -27,6 +28,8 @@ app.get("/", (req, res) => {
 
 
 app.use('/users', userRouter)
+
+app.use('/files', fileRouter)
 
 
 module.exports = app

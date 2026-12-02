@@ -1,12 +1,12 @@
-const doi = "10.1007/s12035-020-02259-9"
-
 async function fetchDoiData(doi) {
     try {
         const resp = await fetch(`https://api.crossref.org/works/doi/${doi}`);
 
         if (resp.ok) {
             const data = await resp.json();
-            return data
+
+            filterDoi(data)
+
         } else {
             throw "Error: http status code = " + resp.status;
         }
@@ -15,4 +15,54 @@ async function fetchDoiData(doi) {
     }
 }
 
-fetchDoiData(doi)
+
+
+// let dateObject = new Date(...data_flat);
+
+// console.log('Spread:', dateObject);
+
+
+
+async function filterDoi (data) {
+    try {
+        const data_message = data.message
+        const authors = data_message.author.map(author => {
+            return `${author.given} ${author.family}`;
+        });
+
+        const date_new = data.message.issued['date-parts'].flat();
+
+        const dateObject = new Date((date_new))
+
+        const date_final = dateObject.toLocaleDateString('en-GB')
+        console.log(date_final);
+
+        const data_ab = data.message.abstract
+        const cleanText = data_ab.replace(/<\/?[^>]+(>|$)/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        console.log(cleanText);
+
+        const extract = {
+            doi: data_message.DOI,
+            title: data_message.title[0],
+            abstract: cleanText,
+            authors: authors[0],
+            journal_name: data_message["container-title"][0],
+            publisher: data_message.publisher,
+            publication_date: date_final,
+            article_url: data_message.URL
+        }
+
+
+
+    console.log(extract);
+    return extract
+    } catch (e) {
+        console.log(e);
+    }
+} 
+
+//fetchDoiData(doi)
+
+module.exports = { fetchDoiData, filterDoi };

@@ -60,7 +60,7 @@ async function login(req, res) {
 
         if (!user) {
             return res.status(401).json({
-                error: 'Invalid Name or password'
+                error: 'Invalid email or password'
             });
         }
 
@@ -69,7 +69,7 @@ async function login(req, res) {
 
         if (!match){
             return res.status(401).json({
-                error: 'Invalid name or password'
+                error: 'Invalid email or password'
             })
         }
         if (match){
