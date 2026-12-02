@@ -1,21 +1,30 @@
 import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+import PDFReader from "../../components/PDFReader";
+import Header from "../../components/Header";
+
 import "./editingWindow.css";
 
-import { useLocation, useParams } from "react-router-dom";
-
 export default function EditingWindow() {
-  const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const file = location.state?.file;
 
   if (!file) {
-    return <p>Document not found.</p>;
+    return (
+      <div>
+        <h2>No document selected</h2>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <h1>Editing: {file.name}</h1>
+    <div className="editing-window">
+      <main className="document-area">
+        <PDFReader file={file} />
+      </main>
     </div>
   );
 }
