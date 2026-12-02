@@ -24,3 +24,8 @@
     outline: 3px solid #f2b84b;
     outline-offset: 2px;
 }
+
+body.dark-mode .font-selector-input {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+}
