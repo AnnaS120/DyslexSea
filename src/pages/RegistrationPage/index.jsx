@@ -2,6 +2,8 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { AuthPanel } from "../../components"
 
+const API_URL = "http://localhost:3000"
+
 function Registration() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
@@ -30,8 +32,17 @@ function Registration() {
         }
 
         try {
-            // Placeholder: replace this with a real API call later
-            await new Promise((resolve) => setTimeout(resolve, 800))
+            const response = await fetch(`${API_URL}/users/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
+            })
+
+            const data = await response.json().catch(() => ({}))
+
+            if (!response.ok) {
+                throw new Error(data.error || "Signup failed. Please try again.")
+            }
 
             navigate("/register/success")
         } catch (err) {

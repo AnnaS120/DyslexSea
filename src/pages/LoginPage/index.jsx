@@ -2,6 +2,8 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { AuthPanel } from "../../components"
 
+const API_URL = "http://localhost:3000"
+
 export default function Login() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -18,11 +20,16 @@ export default function Login() {
         }
 
         try {
-            // Placeholder: replace this with a real API call later
-            await new Promise((resolve) => setTimeout(resolve, 800))
+            const response = await fetch(`${API_URL}/users/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email.trim(), password }),
+            })
 
-            if (password.length < 6) {
-                throw new Error("Incorrect email or password.")
+            const data = await response.json().catch(() => ({}))
+
+            if (!response.ok) {
+                throw new Error(data.error || "Login failed. Please try again.")
             }
 
             navigate("/")
