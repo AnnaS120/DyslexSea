@@ -1,8 +1,12 @@
+import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
+
 import "./editingWindow.css";
+import PDFReader from "../../components/PDFReader";
+import Header from "../../components/Header";
 
-import { useLocation } from "react-router-dom";
-
+import "./editingWindow.css";
 import { ThemeContext } from "../../context/ThemeContext";
 
 import FontSelector from "../../components/FontSelector";
@@ -12,6 +16,8 @@ import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 
 export default function EditingWindow() {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const file = location.state?.file;
   const darkMode = useContext(ThemeContext)?.darkMode ?? false;
 
@@ -44,6 +50,9 @@ export default function EditingWindow() {
 
   return (
     <div className="editing-window">
+      <main className="document-area">
+        <PDFReader file={file} />
+      </main>
       <h1>Editing: {file.name}</h1>
 
       <div className="editing-toolbar">
