@@ -1,5 +1,6 @@
 const File = require('../models/Files')
 const {fetchDoiData, filterDoi} = require('../services/doi_extractor');
+const { extractText } = require('../services/full_text_extractor');
 
 async function index(req, res) {
     try {
@@ -13,7 +14,14 @@ async function index(req, res) {
 
 const createFileRecord = async (req, res) => {
     try {
-        const { user_id, doi } = req.body;
+        const { user_id } = req.body;
+
+        const pdfData = await extractText(req.file.buffer);
+
+        const doi = pdfData.doi;
+        console.log(doi);
+        const fullText = pdfData.full_file;
+        console.log(fullText);
 
         if (!doi) {
             return res.status(400).json({
@@ -23,9 +31,9 @@ const createFileRecord = async (req, res) => {
 
         const data = await fetchDoiData(doi);
         console.log("DOI fetched successfully");
-        //const extract = await filterDoi(data);
-        console.log("Extracted data:", data);
-        const result = await File.create(user_id, extract)
+        const extract = await filterDoi(data);
+        console.log("Extracted data:", extract);
+        const result = await File.sendAll(user_id, extract, full_text)
         console.log("Saved to database:", result);
 
         res.status(201).json(result);
@@ -35,7 +43,29 @@ const createFileRecord = async (req, res) => {
     }
 };
 
-module.exports = {index, createFileRecord}
+async function show(req,res) {
+    try {
+        let title = req.params.title
+        const file = await File.getOneByFileTitle(title)
+        res.status(200).json(file)
+    } catch (err) {
+        res.status(404).json({error: err.message})
+    }
+}
+
+async function destroy(req,res) {
+    try {
+        const title = req.params.title
+        const file = await File.getOneByFileTitle(title)
+        const result = await file.destroy()
+        res.status(204).end()
+    } catch (err) {
+        res.status(404).json({error: err.message})
+    }
+}
+
+
+module.exports = {index, createFileRecord, show, destroy}
 
 
 

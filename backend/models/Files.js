@@ -27,7 +27,7 @@ class File {
         return response.rows.map(c => new File(c))
     }
 
-    static async sendAll(File) {
+    static async sendAll(user_id, data, full_text) {
             const response = await db.query(
             `INSERT INTO file_storage (
                 user_id,
@@ -38,8 +38,9 @@ class File {
                 journal_name,
                 publisher,
                 publication_date,
-                article_url)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+                article_url,
+                full_text)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
             RETURNING *`,
             [
             user_id,
@@ -50,11 +51,34 @@ class File {
             data.journal_name,
             data.publisher,
             data.publication_date,
-            data.article_url
+            data.article_url,
+            full_text
             ]
         );
         return new File(response.rows[0])
     }
+    
+      static async getOneByFileTitle(title) {
+        const response = await db.query('SELECT * FROM file_storage WHERE LOWER(title) = LOWER($1);',
+            [title]
+        )
+
+        if (response.rows.length != 1) {
+            throw new Error ('Unable to locate paper')
+        }
+
+        return new File (response.rows[0])
+    }
+
+        async destroy() {
+        let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',
+            [this.title]
+        )
+
+        return new File(response.rows[0])
+    }
+
+
 }
 
 module.exports = File
