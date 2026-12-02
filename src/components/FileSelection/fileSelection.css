@@ -1,0 +1,123 @@
+
+.uploadNew {
+  text-align: center;
+  margin-top: 2%;
+}
+
+.uploadNew h1 {
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background-color: #3090da;
+  color: white;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+
+.upload-modal {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+  padding: 35px 30px 25px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+
+.upload-modal .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: auto;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+.upload-modal .file-icon {
+  font-size: 42px;
+  color: #3090da;
+  margin-bottom: 15px;
+}
+
+
+.upload-modal h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+
+.upload-modal .modal-file-size {
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+
+.upload-modal .upload-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-modal .upload-actions button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.upload-modal .add-open-button {
+  background: #3090da;
+  color: white;
+}
+
+.upload-modal .add-button {
+  background: #e5e7eb;
+  color: #172033;
+}
+
+.upload-modal .cancel-button {
+  background: transparent;
+  color: var(--text-color);
+}
+
+@media (max-width: 480px) {
+  .upload-modal {
+    width: 100%;
+    padding: 35px 20px 20px;
+  }
+}

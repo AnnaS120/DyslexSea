@@ -3,7 +3,8 @@
 }
 .uploadNew {
   text-align: center;
-  margin-top: 2%;
+  margin-top: 1% !important;
+  
 }
 
 .uploadNew h1 {
@@ -13,8 +14,8 @@
 
 .existingDocs h1 {
   text-align: center;
-  margin-top: 6%;
-  margin-bottom: 1%;
+  margin-top: 7%;
+  margin-bottom: 1.5%;
   color: var(--text-color);
 }
 
@@ -34,8 +35,15 @@
   overflow: hidden;
   text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.document-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #3090da;
+}
 .document-preview {
   height: 200px;
   background-color: var(--input-bg);
@@ -59,4 +67,11 @@
 
 .no-documents {
   color: var(--text-color);
+  text-align: center;
+  width: 100%;
+  margin-top: 30px;
+  grid-column: 1 / -1;
+ 
 }
+
+

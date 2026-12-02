@@ -30,7 +30,7 @@ export default function SearchFiles({ searchTerm, setSearchTerm, onSearch }) {
           <FaSearch />
         </button>
 
-        <span className="tooltip-text">Search files</span>
+        <span className="tooltip-text">Search</span>
       </div>
     </form>
   );
