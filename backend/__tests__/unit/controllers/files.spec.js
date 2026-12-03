@@ -1,0 +1,222 @@
+jest.mock('../../../models/Files')
+
+const File = require('../../../models/Files')
+const fileController = require('../../../controllers/files')
+
+const { extractText } = require('../../../services/full_text_extractor')
+const { fetchDoiData, filterDoi } = require('../../../services/doi_extractor')
+
+jest.mock('../../../services/full_text_extractor')
+jest.mock('../../../services/doi_extractor')
+
+// const mockJson = jest.fn()
+// const mockStatus = jest.fn(() => ({ json: mockJson }))
+// const mockRes = { status: mockStatus }
+
+// Mocking response methods
+const mockSend = jest.fn()
+const mockJson = jest.fn()
+const mockEnd = jest.fn()
+
+// we are mocking .send(), .json() and .end()
+const mockStatus = jest.fn(() => ({ 
+  send: mockSend, 
+  json: mockJson, 
+  end: mockEnd 
+}));
+
+const mockFiles = {
+            file_id: 1,
+            user_id: 1,
+            doi: '10.1007/s12035-020-02259-9',
+            title: 'Example Research Article',
+            abstract: 'Example abstract',
+            authors: 'Altin Kocinaj',
+            journal_name: 'Molecular Neurobiology',
+            publisher: 'Springer',
+            publication_date: '2021-01-02',
+            article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
+            full_text: 'Example extracted PDF text',
+            summary: null,
+            color: null
+}
+
+
+const mockRes = { status: mockStatus };
+
+
+describe('File controller', () => {
+    beforeEach(() => jest.clearAllMocks())
+    afterAll(() => jest.resetAllMocks())
+
+    describe('index', () => {
+        it('should return files with a status code 200', async () => {
+        //const testFile = ['g1']
+        jest.spyOn(File, 'getAll').mockResolvedValueOnce(mockFiles)
+
+        await fileController.index(null, mockRes)
+
+        
+        expect(File.getAll).toHaveBeenCalledTimes(1)
+        expect(mockStatus).toHaveBeenCalledWith(200)
+        expect(mockJson).toHaveBeenCalledWith(mockFiles)
+        })
+
+        it('should return an error upon failure', async () => {
+        jest.spyOn(File, 'getAll').mockRejectedValueOnce(new Error('Something happened to your db'))
+
+        await fileController.index(null, mockRes)
+        
+        expect(File.getAll).toHaveBeenCalledTimes(1)
+        expect(mockStatus).toHaveBeenCalledWith(500)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'Something happened to your db' })
+        })
+    })
+
+    describe ('show', () => {
+        let mockReq;
+
+        beforeEach(() => {
+        const mockFiles = {
+                file_id: 1,
+                user_id: 1,
+                doi: '10.1007/s12035-020-02259-9',
+                title: 'Example Research Article',
+                abstract: 'Example abstract',
+                authors: 'Altin Kocinaj',
+                journal_name: 'Molecular Neurobiology',
+                publisher: 'Springer',
+                publication_date: '2021-01-02',
+                article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
+                full_text: 'Example extracted PDF text',
+                summary: null,
+                color: null
+        }
+
+        mockReq = { params: { title: 'Example Research Article' } }
+        });
+
+        it('should return a file with a 200 status code', async () => {
+        jest.spyOn(File, 'getOneByFileTitle').mockResolvedValueOnce(mockFiles)
+
+        await fileController.show(mockReq, mockRes);
+        
+        expect(File.getOneByFileTitle).toHaveBeenCalledWith(mockFiles.title);
+        expect(mockStatus).toHaveBeenCalledWith(200);
+        expect(mockJson).toHaveBeenCalledWith(mockFiles)
+        })
+
+        it('should return an error if the goat is not found', async () => {
+        jest.spyOn(File, 'getOneByFileTitle').mockRejectedValue(new Error('oh no'))
+
+        await fileController.show(mockReq, mockRes)
+        
+        expect(File.getOneByFileTitle).toHaveBeenCalledTimes(1)
+        expect(mockStatus).toHaveBeenCalledWith(404)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'oh no' })
+        })
+    })
+
+      describe ('createFileRecord', () => {
+        it('should return a new file with a 201 status code', async () => {
+        const mockReq = {
+            body: {
+                user_id: 1
+            },
+            file: {
+                buffer: Buffer.from('Example PDF'),
+                originalname: 'example.pdf'
+            }
+        }
+
+        extractText.mockResolvedValueOnce({
+            doi: mockFiles.doi,
+            full_file: mockFiles.full_text
+        })
+
+        fetchDoiData.mockResolvedValueOnce({
+            message: mockFiles
+        })
+
+        filterDoi.mockResolvedValueOnce(mockFiles)
+
+        jest.spyOn(File, 'sendAll').mockResolvedValueOnce(mockFiles)
+
+        await fileController.createFileRecord(mockReq, mockRes)
+        
+        expect(extractText).toHaveBeenCalledWith(mockReq.file.buffer)
+
+        expect(fetchDoiData).toHaveBeenCalledWith(mockFiles.doi)
+
+        expect(File.sendAll).toHaveBeenCalledWith(
+            1,
+            mockFiles,
+            mockFiles.full_text
+        )
+
+        expect(mockStatus).toHaveBeenCalledWith(201)
+        expect(mockJson).toHaveBeenCalledWith(mockFiles)
+        })
+
+
+        it('should return an error if creation fails', async () => {
+        const mockReq = {
+            body: { user_id: 1 },
+            file: {
+            buffer: Buffer.from('Example PDF'),
+            originalname: 'example.pdf'
+            }
+        }
+
+        extractText.mockResolvedValueOnce({
+            doi: mockFiles.doi,
+            full_file: mockFiles.full_text
+        })
+
+        fetchDoiData.mockResolvedValueOnce({
+            message: mockFiles
+        })
+
+        filterDoi.mockResolvedValueOnce(mockFiles)
+
+        jest.spyOn(File, 'sendAll').mockRejectedValueOnce(new Error('oh no'))
+
+        await fileController.createFileRecord(mockReq, mockRes)
+
+        expect(File.sendAll).toHaveBeenCalledTimes(1)
+        expect(mockStatus).toHaveBeenCalledWith(400)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'oh no' })
+        })
+
+    describe ('destroy', () => {
+        it('should return a 204 status code on successful deletion', async () => {
+        
+        const mockReq = { params: { title: 'Example Research Article' } }
+        const mockFile = new File(mockFiles)
+
+        jest.spyOn(File, 'getOneByFileTitle').mockResolvedValueOnce(mockFile)
+        jest.spyOn(File.prototype, 'destroy').mockResolvedValue();
+
+        await fileController.destroy(mockReq, mockRes);
+
+        expect(File.getOneByFileTitle).toHaveBeenCalledWith('Example Research Article');
+        expect(File.prototype.destroy).toHaveBeenCalledTimes(1);
+        expect(mockStatus).toHaveBeenCalledWith(204);
+        expect(mockEnd).toHaveBeenCalled();
+        });
+
+        it('should return an error if the file is not found', async () => {
+        const mockReq = { params: { title: 'Example Research Article' } }
+
+        jest.spyOn(File, 'getOneByFileTitle').mockRejectedValue(new Error('oh no'))
+
+        await fileController.destroy(mockReq, mockRes);
+
+        expect(File.getOneByFileTitle).toHaveBeenCalledWith('Example Research Article');
+        expect(mockStatus).toHaveBeenCalledWith(404); 
+        expect(mockJson).toHaveBeenCalledWith({error: 'oh no'});
+        });
+    })
+
+})
+})

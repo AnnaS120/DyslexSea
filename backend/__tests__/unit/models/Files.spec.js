@@ -16,7 +16,7 @@ describe ('Files', () => {
                 publisher: 'Springer',
                 publication_date: '2021-01-02',
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
-                full_file: 'Example extracted PDF text',
+                full_text: 'Example extracted PDF text',
                 summary: null,
                 color: null
     }
@@ -28,5 +28,159 @@ describe ('Files', () => {
             expect(result).toMatchObject(mockFiles);
         });
     });
+
+    describe('getAll', () => {
+        it('should retrieve all File instances', async () => {
+        // Arrange
+        const mockFiles2 = [
+            {
+                file_id: 1,
+                user_id: 1,
+                doi: '10.1007/s12035-020-02259-9',
+                title: 'Example Research Article',
+                abstract: 'Example abstract',
+                authors: 'Altin Kocinaj',
+                journal_name: 'Molecular Neurobiology',
+                publisher: 'Springer',
+                publication_date: '2021-01-02',
+                article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
+                full_text: 'Example extracted PDF text',
+                summary: null,
+                color: null
+    },
+            {
+                file_id: 6,
+                user_id: 2,
+                doi: '10.1007/s12035-020-02259-9',
+                title: 'Example Research Article',
+                abstract: 'Example abstract',
+                authors: 'Altin Kocinaj',
+                journal_name: 'Molecular Neurobiology',
+                publisher: 'Springer',
+                publication_date: '2021-01-02',
+                article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
+                full_text: 'Example extracted PDF text',
+                summary: null,
+                color: null
+    },
+            {
+                file_id: 3,
+                user_id: 3,
+                doi: '10.1007/s12035-020-02259-9',
+                title: 'Example Research Article',
+                abstract: 'Example abstract',
+                authors: 'Altin Kocinaj',
+                journal_name: 'Molecular Neurobiology',
+                publisher: 'Springer',
+                publication_date: '2021-01-02',
+                article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
+                full_text: 'Example extracted PDF text',
+                summary: null,
+                color: null
+    },
+        ];
+        jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: mockFiles2 });
+
+        // Act
+        const files = await Files.getAll();
+
+        // Assert
+        expect(files).toHaveLength(3);
+        expect(files[0]).toHaveProperty('file_id');
+        expect(files[0].title).toBe('Example Research Article');
+        expect(db.query).toHaveBeenCalledWith("SELECT title FROM file_storage;");
+        });
+    });   
+    
+    describe('sendAll', () => {
+        it('sends all file attributes to the database', async () => {
+        // Arrange
+        
+        jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles}] });
+
+        // Act
+        const result = await Files.sendAll(mockFiles.user_id, mockFiles, mockFiles.full_text);
+
+        // Assert
+        expect(result).toBeInstanceOf(Files);
+        expect(result).toHaveProperty('user_id', 1);
+        expect(result).toHaveProperty('title', 'Example Research Article');
+        expect(db.query).toHaveBeenCalledWith(
+            `INSERT INTO file_storage (
+                user_id,
+                doi,
+                title,
+                abstract,
+                authors,
+                journal_name,
+                publisher,
+                publication_date,
+                article_url,
+                full_text)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+            RETURNING *`,
+            [
+            mockFiles.user_id,
+            mockFiles.doi,
+            mockFiles.title,
+            mockFiles.abstract,
+            mockFiles.authors,
+            mockFiles.journal_name,
+            mockFiles.publisher,
+            mockFiles.publication_date,
+            mockFiles.article_url,
+            mockFiles.full_text
+            ]
+        );
+        });
+
+    })
+
+    describe ('getOneByFileTitle', () => {
+        it('get 1 pdf by title', async () => {
+        // Arrange
+        
+        jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [mockFiles] });
+
+        // Act
+        const result = await Files.getOneByFileTitle('Example Research Article');
+
+        // Assert
+        expect(result).toBeInstanceOf(Files);
+        expect(result.user_id).toBe(1);
+        expect(db.query).toHaveBeenCalledWith('SELECT * FROM file_storage WHERE LOWER(title) = LOWER($1);', [mockFiles.title]);    
+        });
+
+        it('should throw an Error when goat is not found', async () => {
+        // Arrange
+        jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
+
+        // Act & Assert
+        await expect(Files.getOneByFileTitle('no title')).rejects.toThrow('Unable to locate paper');
+        });
+    })
+
+    describe ('destroy', () => {
+    it('should return the deleted file on successful deletion', async () => {
+
+    
+
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [mockFiles] });
+
+      const file = new Files(mockFiles);
+      const result = await file.destroy();
+
+      expect(result).toBeInstanceOf(Files);
+      expect(result.file_id).toBe(1);
+      expect(result.title).toBe('Example Research Article');
+      expect(db.query).toHaveBeenCalledWith("DELETE FROM file_storage WHERE title = $1 RETURNING *;", [mockFiles.title])
+    })
+
+    it('should throw an Error on db query failure', async () => {
+      jest.spyOn(db, 'query').mockRejectedValue(new Error('Database error'));
+      const file = new Files(mockFiles);
+      await expect(file.destroy()).rejects.toThrow('Cannot delete.');
+    });
+  })
 
 })
