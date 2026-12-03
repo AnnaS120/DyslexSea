@@ -55,12 +55,13 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   async function handleAdd(file) {
-    const userId = localStorage.getItem("user_id")
+      // Saved by the login page after a successful login
+      const userId = localStorage.getItem("user_id")
 
-    if (!userId) {
-      setUploadError("Please log in to upload documents.")
-      return null
-    }
+      if (!userId) {
+          setUploadError("Please log in to upload documents.")
+          return null
+      }
 
       try {
           setUploading(true)
@@ -140,6 +141,7 @@ export default function HomePage() {
     setFiles((previousFiles) => previousFiles.filter((item) => item.id !== id));
   }
 
+  // Load the logged-in user's saved documents when the page opens
   useEffect(() => {
     const userId = localStorage.getItem("user_id")
 
@@ -159,11 +161,12 @@ export default function HomePage() {
 
         const savedFiles = records.map((record) => ({
           id: record.file_id,
-          file: null,              
+          file: null,              // the PDF itself isn't stored by the backend
           name: record.title,
           article: record,
         }))
 
+        // Keep anything uploaded while the list was still loading
         setFiles((previousFiles) => [
           ...savedFiles,
           ...previousFiles.filter((item) => !savedFiles.some((saved) => saved.id === item.id)),
@@ -183,12 +186,13 @@ export default function HomePage() {
   }, [])
 
   useEffect(() => {
-    const urls = files.map((item) => URL.createObjectURL(item.file));
+    // Saved documents have no local file, so they get no preview
+    const urls = files.map((item) => (item.file ? URL.createObjectURL(item.file) : null));
 
     setPreviewUrls(urls);
 
     return () => {
-      urls.forEach((url) => URL.revokeObjectURL(url));
+      urls.forEach((url) => url && URL.revokeObjectURL(url));
     };
   }, [files]);
 
@@ -206,6 +210,7 @@ export default function HomePage() {
 
       {uploading && <p className="upload-status">Uploading…</p>}
       {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
+      {loadError && <p className="load-error" role="alert">{loadError}</p>}
 
       <div className="existingDocs">
         <h1>Existing Documents</h1>
@@ -226,26 +231,28 @@ export default function HomePage() {
               <div className="document-card" key={item.id}>
                 {/* Document preview */}
                 <div className="document-preview">
-                  {item.file.type === "application/pdf" ? (
+                  {item.file?.type === "application/pdf" ? (
                     <iframe src={previewUrls[fileIndex]} title={item.name} />
                   ) : (
                     <div className="file-placeholder">
-                      {item.name.split(".").pop().toUpperCase()}
+                      {item.file ? item.name.split(".").pop().toUpperCase() : "PDF"}
                     </div>
                   )}
                 </div>
 
                 <p className="document-name">{item.name}</p>
 
-                <span className="document-size">
-                  {(item.file.size / 1024).toFixed(1)} KB
-                </span>
+                {item.file && (
+                  <span className="document-size">
+                    {(item.file.size / 1024).toFixed(1)} KB
+                  </span>
+                )}
 
                 <button
                   className="open-document-button"
                   onClick={() =>
                     navigate(`/editing-window/${item.id}`, {
-                      state: { file: item.file },
+                      state: { file: item.file, article: item.article },
                     })
                   }
                 >
