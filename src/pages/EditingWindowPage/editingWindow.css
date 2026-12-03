@@ -1,0 +1,27 @@
+.editing-window {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.editing-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 32px;
+    padding: 16px;
+    border: 2px solid rgb(4, 4, 91);
+    border-radius: 8px;
+}
+
+.editing-content {
+    min-height: 300px;
+    padding: 24px;
+    font-size: 18px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+}

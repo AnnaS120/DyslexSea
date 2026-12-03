@@ -1,0 +1,50 @@
+.text-colour-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.text-colour-selector-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.text-colour-selector-options {
+    display: flex;
+    gap: 10px;
+}
+
+.text-colour-swatch {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgb(4, 4, 91);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.text-colour-swatch:hover {
+    transform: scale(1.1);
+}
+
+.text-colour-swatch.selected {
+    box-shadow: 0 0 0 3px #f2b84b;
+}
+
+.text-colour-swatch:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+.text-colour-swatch:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.text-colour-selector-hint {
+    font-size: 12px;
+    font-style: italic;
+}
