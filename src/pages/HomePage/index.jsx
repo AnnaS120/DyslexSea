@@ -7,12 +7,11 @@ import SearchFiles from "../../components/SearchFiles";
 import FileSelection from "../../components/FileSelection";
 
 const API_URL = "http://localhost:3000"
-const TEMP_USER_ID = 1
 
-async function uploadFile(file) {
+async function uploadFile(file, userId) {
   const formData = new FormData()
   formData.append('file', file)
-  formData.append('user_id', TEMP_USER_ID)
+  formData.append('user_id', userId)
   console.log(typeof(formData.get("user_id")))
 
   const response = await fetch(`${API_URL}/files`, {
@@ -43,11 +42,18 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   async function handleAdd(file) {
+    const userId = localStorage.getItem("user_id")
+
+    if (!userId) {
+      setUploadError("Please log in to upload documents.")
+      return null
+    }
+
       try {
           setUploading(true)
           setUploadError("")
 
-          const data = await uploadFile(file)
+          const data = await uploadFile(file, userId)
 
           const newFile = {
               id: data.file_id,
@@ -142,6 +148,9 @@ export default function HomePage() {
   return (
     <div className="main">
       <FileSelection onAdd={handleAdd} onAddAndOpen={handleAddAndOpen} />
+
+      {uploading && <p className="upload-status">Uploading…</p>}
+      {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
 
       <div className="existingDocs">
         <h1>Existing Documents</h1>

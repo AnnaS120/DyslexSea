@@ -25,6 +25,7 @@ describe("Login page", () => {
     afterEach(() => {
         cleanup();
         vi.unstubAllGlobals();
+        localStorage.clear();
     });
 
     it("renders the email and password fields and the login button", () => {
@@ -42,10 +43,15 @@ describe("Login page", () => {
     });
 
     it("goes to the home page after a successful login", async () => {
-        fetch.mockResolvedValue({
-            ok: true,
-            json: async () => ({ success: true, message: "User login successful" }),
-        });
+        fetch
+            .mockResolvedValueOnce({
+                ok: true,
+                json: async () => ({ success: true, message: "User login successful" }),
+            })
+            .mockResolvedValueOnce({
+                ok: true,
+                json: async () => ({ user_id: 7 }),
+            });
 
         await userEvent.type(screen.getByLabelText(/e-mail/i), "sam@example.com");
         await userEvent.type(screen.getByLabelText(/password/i), "secret123");
@@ -61,6 +67,8 @@ describe("Login page", () => {
                 body: JSON.stringify({ email: "sam@example.com", password: "secret123" }),
             })
         );
+        expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/users\/sam%40example\.com$/));
+        expect(localStorage.getItem("user_id")).toBe("7");
     });
 
     it("shows the error from the server when login fails", async () => {
@@ -75,5 +83,6 @@ describe("Login page", () => {
 
         expect(await screen.findByRole("alert")).toHaveTextContent(/invalid name or password/i);
         expect(screen.queryByRole("heading", { name: /home page/i })).not.toBeInTheDocument();
+        expect(localStorage.getItem("user_id")).toBeNull();
     });
 });

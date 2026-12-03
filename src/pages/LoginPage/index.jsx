@@ -32,6 +32,16 @@ export default function Login() {
                 throw new Error(data.error || "Login failed. Please try again.")
             }
 
+            const userResponse = await fetch(`${API_URL}/users/${encodeURIComponent(email.trim())}`)
+            const userData = await userResponse.json().catch(() => ({}))
+
+            if (!userResponse.ok || !userData.user_id) {
+                throw new Error("Could not load your account. Please try again.")
+            }
+
+            localStorage.setItem("user_id", userData.user_id)
+
+
             navigate("/")
         } catch (err) {
             setError(err.message)
