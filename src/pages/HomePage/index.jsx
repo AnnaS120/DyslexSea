@@ -31,6 +31,18 @@ async function uploadFile(file, userId) {
   return data
 }
 
+async function fetchFiles(userId) {
+  const response = await fetch(`${API_URL}/files?user_id=${encodeURIComponent(userId)}`)
+
+  const data = await response.json().catch(() => ({}))
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load your documents.")
+  }
+
+  return data
+}
+
 export default function HomePage() {
   const [files, setFiles] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -38,6 +50,7 @@ export default function HomePage() {
   const [previewUrls, setPreviewUrls] = useState([]);
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState("")
+  const [loadError, setLoadError] = useState("")
 
   const navigate = useNavigate();
 
@@ -126,6 +139,48 @@ export default function HomePage() {
 
     setFiles((previousFiles) => previousFiles.filter((item) => item.id !== id));
   }
+
+  useEffect(() => {
+    const userId = localStorage.getItem("user_id")
+
+    if (!userId) {
+      return
+    }
+
+    let cancelled = false
+
+    async function loadFiles() {
+      try {
+        const records = await fetchFiles(userId)
+
+        if (cancelled) {
+          return
+        }
+
+        const savedFiles = records.map((record) => ({
+          id: record.file_id,
+          file: null,              
+          name: record.title,
+          article: record,
+        }))
+
+        setFiles((previousFiles) => [
+          ...savedFiles,
+          ...previousFiles.filter((item) => !savedFiles.some((saved) => saved.id === item.id)),
+        ])
+      } catch (err) {
+        if (!cancelled) {
+          setLoadError(err.message)
+        }
+      }
+    }
+
+    loadFiles()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     const urls = files.map((item) => URL.createObjectURL(item.file));
