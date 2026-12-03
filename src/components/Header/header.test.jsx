@@ -28,6 +28,7 @@ describe("Header component", () => {
 
   afterEach(() => {
     cleanup();
+    localStorage.clear();
   });
 
   it("Displays a nav bar with three children", () => {
@@ -44,5 +45,14 @@ describe("Header component", () => {
     await userEvent.click(dictionary);
 
     expect(window.location.href).toContain("/dictionary");
+  });
+
+  it("Clears the saved user and goes to the login page when Logout is clicked", async () => {
+    localStorage.setItem("user_id", "7");
+
+    await userEvent.click(screen.getByText("Logout"));
+
+    expect(localStorage.getItem("user_id")).toBeNull();
+    expect(window.location.pathname).toBe("/login");
   });
 });
