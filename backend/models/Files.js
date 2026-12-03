@@ -1,7 +1,7 @@
 const db = require('../database/connect')
 
 class File {
-    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_file, summary, color}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
@@ -12,7 +12,7 @@ class File {
         this.publisher = publisher
         this.publication_date = publication_date
         this.article_url = article_url
-        this.full_file = full_file
+        this.full_text = full_text
         this.summary = summary
         this.color = color
     }
@@ -71,11 +71,14 @@ class File {
     }
 
         async destroy() {
-        let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',
+        try{
+            let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',
             [this.title]
         )
-
         return new File(response.rows[0])
+        } catch (err){
+            throw new Error("Cannot delete.")
+        }
     }
 
 
