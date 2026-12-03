@@ -1,11 +1,16 @@
 const { Router } = require('express')
 const fileController = require('../controllers/files')
+const multer = require('multer')
 
 const fileRouter = Router()
 
+const upload = multer({
+    storage: multer.memoryStorage()
+})
+
 fileRouter.get('/', fileController.index)
 fileRouter.get('/:title', fileController.show)
-fileRouter.post('/', fileController.createFileRecord)
+fileRouter.post('/', upload.single('file'), fileController.createFileRecord)
 fileRouter.delete('/:title', fileController.destroy)
 
 module.exports = fileRouter

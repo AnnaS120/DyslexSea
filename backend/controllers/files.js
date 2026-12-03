@@ -20,8 +20,8 @@ const createFileRecord = async (req, res) => {
 
         const doi = pdfData.doi;
         console.log(doi);
-        const fullText = pdfData.full_file;
-        console.log(fullText);
+        const full_text = pdfData.full_file;
+        console.log(full_text);
 
         if (!doi) {
             return res.status(400).json({

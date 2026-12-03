@@ -32,9 +32,10 @@ async function filterDoi (data) {
 
         const date_new = data.message.issued['date-parts'].flat();
 
-        const dateObject = new Date((date_new))
+        const date_final = date_new.length === 3
+            ? date_new.map(value => String(value).padStart(2, '0')).join('-')
+            : null;
 
-        const date_final = dateObject.toLocaleDateString('en-GB')
         console.log(date_final);
 
         const data_ab = data.message.abstract

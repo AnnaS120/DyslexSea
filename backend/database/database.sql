@@ -31,7 +31,7 @@ CREATE TABLE file_storage (
     publisher VARCHAR(500),
     publication_date DATE,
     article_url TEXT,
-    full_file TEXT,
+    full_text TEXT,
     summary TEXT,
     color VARCHAR,
     FOREIGN KEY (user_id) REFERENCES user_account(user_id)

@@ -6,36 +6,84 @@ import "./homepage.css";
 import SearchFiles from "../../components/SearchFiles";
 import FileSelection from "../../components/FileSelection";
 
+const API_URL = "http://localhost:3000"
+const TEMP_USER_ID = 1
+
+async function uploadFile(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  formData.append('user_id', TEMP_USER_ID)
+  console.log(typeof(formData.get("user_id")))
+
+  const response = await fetch(`${API_URL}/files`, {
+    method: "POST",
+    body: formData,
+  })
+
+  const data = await response.json().catch(() => ({}))
+
+  console.log("Backend response:", data)
+  console.log("Response status:", response.status)
+
+  if (!response.ok) {
+    throw new Error(data.error || "Upload failed. Please try again")
+  }
+
+  return data
+}
+
 export default function HomePage() {
   const [files, setFiles] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [previewUrls, setPreviewUrls] = useState([]);
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState("")
 
   const navigate = useNavigate();
 
-  function handleAdd(file) {
-    const newFile = {
-      id: crypto.randomUUID(),
-      file: file,
-      name: file.name,
-    };
+  async function handleAdd(file) {
+      try {
+          setUploading(true)
+          setUploadError("")
 
-    setFiles((previousFiles) => [...previousFiles, newFile]);
+          const data = await uploadFile(file)
+
+          const newFile = {
+              id: data.file_id,
+              file: file,
+              name: data.title ?? file.name,
+              article: data
+          }
+
+          setFiles((previousFiles) => [...previousFiles, newFile])
+
+          return newFile
+
+      } catch (err) {
+          console.log("Upload error:", err.message)
+          setUploadError(err.message)
+
+          return null
+
+      } finally {
+          setUploading(false)
+      }
   }
 
-  function handleAddAndOpen(file) {
-    const newFile = {
-      id: crypto.randomUUID(),
-      file: file,
-      name: file.name,
-    };
+  async function handleAddAndOpen(file) {
+      const newFile = await handleAdd(file)
 
-    setFiles((previousFiles) => [...previousFiles, newFile]);
+      if (!newFile) {
+          return
+      }
 
-    navigate(`/editing-window/${newFile.id}`, {
-      state: { file: file },
-    });
+      navigate(`/editing-window/${newFile.id}`, {
+          state: {
+              file: newFile.file,
+              article: newFile.article
+          }
+      })
   }
 
   // Rename a doc
