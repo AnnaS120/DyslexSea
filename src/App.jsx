@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import * as Pages from "./pages";
 import { Header, AuthHeader } from "./components";
 import "./App.css";
