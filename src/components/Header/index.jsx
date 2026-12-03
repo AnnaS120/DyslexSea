@@ -10,6 +10,10 @@ import { FiLogOut } from "react-icons/fi";
 
 export default function Header() {
   const { darkMode, toggleTheme } = useContext(ThemeContext);
+
+  function handleLogout() {
+    localStorage.removeItem("user_id");
+  }
   return (
     <>
       <header className="header">
@@ -28,7 +32,7 @@ export default function Header() {
             <span>Support</span>
           </NavLink>
 
-          <NavLink to="/login" className="nav-item">
+          <NavLink to="/login" replace className="nav-item" onClick={handleLogout}>
             <FiLogOut className="nav-icon" />
             <span>Logout</span>
           </NavLink>

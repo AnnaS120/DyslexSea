@@ -1,7 +1,15 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import * as Pages from "./pages";
 import { Header, AuthHeader } from "./components";
 import "./App.css";
+
+function HomeRoute() {
+  if (!localStorage.getItem("user_id")) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <Pages.HomePage />;
+}
 
 function App() {
   return (
@@ -13,7 +21,7 @@ function App() {
       </Route>
 
       <Route path="/" element={<Header />}>
-        <Route index element={<Pages.HomePage />} />
+        <Route index element={<HomeRoute />} />
         <Route
           path="editing-window/:id"
           element={<Pages.EditingWindowPage />}
