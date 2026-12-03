@@ -16,7 +16,7 @@ function extractDefinition(data) {
 
     return {
         word: entry.word,
-        definition: entry.meanings[0]?.definitions[0]?.definition ?? null,
+        definition: entry.meanings[0]?.definitions[0]?.definition || null,
         audio: `${AUDIO_BASE}/${encodeURIComponent(entry.word.toLowerCase())}--_gb_1.mp3`
     };
 }
