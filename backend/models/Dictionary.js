@@ -9,19 +9,16 @@ async function fetchDefinition(word) {
     return resp.json()
 }
 
-function extractDefinition(data) {
-    const entry = data[0]
+const AUDIO_BASE = 'https://ssl.gstatic.com/dictionary/static/sounds/20200429';
 
-    let audio = entry.phonetics.find(p => p.audio)?.audio ?? null
-    if (audio && audio.startsWith('//')) {
-        audio = 'https:' + audio
-    }
+function extractDefinition(data) {
+    const entry = data[0];
 
     return {
         word: entry.word,
-        definition: entry.meanings[0]?.definitions[0]?.definition ?? null,
-        audio
-    }
+        definition: entry.meanings[0]?.definitions[0]?.definition || null,
+        audio: `${AUDIO_BASE}/${encodeURIComponent(entry.word.toLowerCase())}--_gb_1.mp3`
+    };
 }
 
 module.exports = { fetchDefinition, extractDefinition }
