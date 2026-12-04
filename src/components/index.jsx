@@ -7,3 +7,5 @@ export { default as PDFReader } from "./PDFReader";
 
 export { default as TextColourSelector } from "./TextColourSelector";
 export { default as BackgroundColourSelector } from "./BackgroundColourSelector";
+export { default as TextWidthSelector } from "./TextWidthSelector";
+export { default as LineSpacingSelector } from "./LineSpacingSelector";

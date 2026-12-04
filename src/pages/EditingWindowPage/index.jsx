@@ -15,6 +15,10 @@ import TextColourSelector from "../../components/TextColourSelector";
 import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 import BackgroundColourSelector from "../../components/BackgroundColourSelector";
 import { DEFAULT_BACKGROUND } from "../../components/BackgroundColourSelector/colours";
+import TextWidthSelector from "../../components/TextWidthSelector";
+import { DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
+import LineSpacingSelector from "../../components/LineSpacingSelector";
+import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
 
 const API_URL = "http://localhost:3000";
 
@@ -40,6 +44,8 @@ export default function EditingWindow() {
   const [font, setFont] = useState(DEFAULT_FONT);
   const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
   const [backgroundColour, setBackgroundColour] = useState(DEFAULT_BACKGROUND);
+  const [textWidth, setTextWidth] = useState(DEFAULT_WIDTH);
+  const [lineSpacing, setLineSpacing] = useState(DEFAULT_SPACING);
   const [content, setContent] = useState("");
   const [fullText, setFullText] = useState(article?.full_text ?? null);
   const [textError, setTextError] = useState("");
@@ -117,6 +123,8 @@ export default function EditingWindow() {
           onChange={setBackgroundColour}
           disabled={darkMode}
         />
+        <TextWidthSelector value={textWidth} onChange={setTextWidth} />
+        <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
       </div>
 
       <div
@@ -127,6 +135,8 @@ export default function EditingWindow() {
           fontFamily: font,
           color: darkMode ? undefined : textColour,
           backgroundColor: darkMode ? undefined : backgroundColour,
+          maxWidth: `${textWidth}ch`,
+          lineHeight: lineSpacing,
         }}
       >
         {displayText}

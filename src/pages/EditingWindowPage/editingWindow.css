@@ -16,6 +16,8 @@
 }
 
 .editing-content {
+    width: 100%;
+    margin: 0 auto;
     min-height: 300px;
     padding: 24px;
     font-size: 18px;
