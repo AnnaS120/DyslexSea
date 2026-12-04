@@ -1,5 +1,6 @@
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 import { useState, useEffect, useContext } from "react";
 
 import "./editingWindow.css";
@@ -35,7 +36,6 @@ async function fetchFullText(title) {
 
 export default function EditingWindow() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const file = location.state?.file;
   const article = location.state?.article;
@@ -83,9 +83,17 @@ export default function EditingWindow() {
     };
   }, [file, isTextFile]);
 
+  const backLink = (
+    <Link to="/" className="back-link">
+      <FaArrowLeft aria-hidden="true" />
+      Back to documents
+    </Link>
+  );
+
   if (!file && !article) {
     return (
-      <div>
+      <div className="editing-window">
+        {backLink}
         <h2>No document selected</h2>
       </div>
     );
@@ -104,6 +112,7 @@ export default function EditingWindow() {
 
   return (
     <div className="editing-window">
+      {backLink}
       {file && (
         <main className="document-area">
           <PDFReader file={file} />

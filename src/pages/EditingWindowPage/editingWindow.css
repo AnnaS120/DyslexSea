@@ -5,6 +5,34 @@
     padding: 20px;
 }
 
+.back-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    /* Line up with the logo (header uses 4% side padding) */
+    margin-left: calc(4% - 20px);
+    font-size: 18px;
+    font-weight: 500;
+    color: rgb(4, 4, 91);
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+body.dark-mode .back-link {
+    color: var(--text-color);
+}
+
+.back-link:hover {
+    color: #3090da;
+}
+
+.back-link:focus-visible {
+    color: #3090da;
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
 .editing-toolbar {
     display: flex;
     flex-wrap: wrap;
