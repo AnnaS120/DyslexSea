@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.66% </span>
+                <span class="strong">93.75% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>29/30</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">75% </span>
-                <span class="quiet">Branches</span>
-                <span class='fraction'>3/4</span>
+                <span class='fraction'>30/32</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
-                <span class="quiet">Functions</span>
-                <span class='fraction'>6/6</span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>2/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.55% </span>
+                <span class="strong">85.71% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>6/7</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">93.54% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>28/29</span>
+                <span class='fraction'>29/31</span>
             </div>
         
             
@@ -150,10 +150,27 @@
 <a name='L85'></a><a href='#L85'>85</a>
 <a name='L86'></a><a href='#L86'>86</a>
 <a name='L87'></a><a href='#L87'>87</a>
-<a name='L88'></a><a href='#L88'>88</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
@@ -172,8 +189,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
@@ -207,6 +223,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -220,6 +240,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -240,7 +270,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">const db = require('../database/connect')
 &nbsp;
 class File {
-    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color, pdf_path, original_filename}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
@@ -254,19 +284,20 @@ class File {
         this.full_text = full_text
         this.summary = summary
         this.color = color
+        this.pdf_path = pdf_path
+        this.original_filename = original_filename
     }
 &nbsp;
-    static async getAll() {
-        const response = await db.query('SELECT title FROM file_storage;')
-&nbsp;
-        <span class="missing-if-branch" title="if path not taken" >I</span>if (response.rows.length === 0) {
-<span class="cstat-no" title="statement not covered" >            throw new Error('No files available')</span>
-        }
+    static async getAll(user_id) {
+        const response = await db.query(
+            'SELECT * FROM file_storage WHERE user_id = $1;',
+            [user_id]
+        )
 &nbsp;
         return response.rows.map(c =&gt; new File(c))
     }
 &nbsp;
-    static async sendAll(user_id, data, full_text) {
+    static async sendAll(user_id, data, full_text, pdf_path, original_filename) {
             const response = await db.query(
             `INSERT INTO file_storage (
                 user_id,
@@ -278,8 +309,10 @@ class File {
                 publisher,
                 publication_date,
                 article_url,
-                full_text)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                full_text,
+                pdf_path,
+                original_filename)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
             RETURNING *`,
             [
             user_id,
@@ -291,7 +324,9 @@ class File {
             data.publisher,
             data.publication_date,
             data.article_url,
-            full_text
+            full_text,
+            pdf_path,
+            original_filename
             ]
         );
         return new File(response.rows[0])
@@ -307,6 +342,16 @@ class File {
         }
 &nbsp;
         return new File (response.rows[0])
+    }
+&nbsp;
+<span class="fstat-no" title="function not covered" >    st</span>atic async checkDuplicate(user_id, doi) {
+        const response = <span class="cstat-no" title="statement not covered" >await db.query(</span>
+            `SELECT * FROM file_storage
+            WHERE user_id = $1 AND doi = $2;`,
+            [user_id, doi]
+        )
+&nbsp;
+<span class="cstat-no" title="statement not covered" >        return response.rows.length &gt; 0</span>
     }
 &nbsp;
         async destroy() {
@@ -331,7 +376,7 @@ module.exports = File
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-03T16:13:18.192Z
+                at 2026-12-04T16:26:38.763Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

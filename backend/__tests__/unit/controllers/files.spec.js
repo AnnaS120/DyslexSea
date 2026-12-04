@@ -5,9 +5,14 @@ const fileController = require('../../../controllers/files')
 
 const { extractText } = require('../../../services/full_text_extractor')
 const { fetchDoiData, filterDoi } = require('../../../services/doi_extractor')
+const { uploadFile } = require('../../../services/pdf_storage')
+
 
 jest.mock('../../../services/full_text_extractor')
 jest.mock('../../../services/doi_extractor')
+jest.mock('../../../services/pdf_storage', () => ({
+    uploadFile: jest.fn()
+}))
 
 // const mockJson = jest.fn()
 // const mockStatus = jest.fn(() => ({ json: mockJson }))
@@ -52,9 +57,14 @@ describe('File controller', () => {
     describe('index', () => {
         it('should return files with a status code 200', async () => {
         //const testFile = ['g1']
+        const mockReq = {
+            query: {
+                user_id: '1'
+            }
+        }
         jest.spyOn(File, 'getAll').mockResolvedValueOnce(mockFiles)
 
-        await fileController.index(null, mockRes)
+        await fileController.index(mockReq, mockRes)
 
         
         expect(File.getAll).toHaveBeenCalledTimes(1)
@@ -63,9 +73,15 @@ describe('File controller', () => {
         })
 
         it('should return an error upon failure', async () => {
+
+        const mockReq = {
+            query: {
+                user_id: '1'
+            }
+        }
         jest.spyOn(File, 'getAll').mockRejectedValueOnce(new Error('Something happened to your db'))
 
-        await fileController.index(null, mockRes)
+        await fileController.index(mockReq, mockRes)
         
         expect(File.getAll).toHaveBeenCalledTimes(1)
         expect(mockStatus).toHaveBeenCalledWith(500)
@@ -140,6 +156,8 @@ describe('File controller', () => {
 
         filterDoi.mockResolvedValueOnce(mockFiles)
 
+        uploadFile.mockResolvedValueOnce('1/example-uuid.pdf')
+
         jest.spyOn(File, 'sendAll').mockResolvedValueOnce(mockFiles)
 
         await fileController.createFileRecord(mockReq, mockRes)
@@ -151,7 +169,9 @@ describe('File controller', () => {
         expect(File.sendAll).toHaveBeenCalledWith(
             1,
             mockFiles,
-            mockFiles.full_text
+            mockFiles.full_text,
+            '1/example-uuid.pdf',
+            'example.pdf'
         )
 
         expect(mockStatus).toHaveBeenCalledWith(201)
