@@ -14,18 +14,52 @@ import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
 import TextColourSelector from "../../components/TextColourSelector";
 import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 
+const API_URL = "http://localhost:3000";
+
+async function fetchFullText(title) {
+  const response = await fetch(`${API_URL}/files/${encodeURIComponent(title)}`);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load the document text.");
+  }
+
+  return data.full_text ?? "";
+}
+
 export default function EditingWindow() {
   const location = useLocation();
   const navigate = useNavigate();
 
   const file = location.state?.file;
+  const article = location.state?.article;
   const darkMode = useContext(ThemeContext)?.darkMode ?? false;
 
   const [font, setFont] = useState(DEFAULT_FONT);
   const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
   const [content, setContent] = useState("");
+  const [fullText, setFullText] = useState(article?.full_text ?? null);
+  const [textError, setTextError] = useState("");
 
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
+  const title = file?.name ?? article?.title;
+
+  useEffect(() => {
+    if (isTextFile || fullText !== null || !article?.title) return;
+
+    let cancelled = false;
+    fetchFullText(article.title)
+      .then((text) => {
+        if (!cancelled) setFullText(text);
+      })
+      .catch((err) => {
+        if (!cancelled) setTextError(err.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [article, isTextFile, fullText]);
 
   useEffect(() => {
     if (!isTextFile || typeof file.text !== "function") return;
@@ -40,7 +74,7 @@ export default function EditingWindow() {
     };
   }, [file, isTextFile]);
 
-  if (!file) {
+  if (!file && !article) {
     return (
       <div>
         <h2>No document selected</h2>
@@ -48,12 +82,25 @@ export default function EditingWindow() {
     );
   }
 
+  let displayText;
+  if (isTextFile) {
+    displayText = content;
+  } else if (textError) {
+    displayText = textError;
+  } else if (fullText === null) {
+    displayText = "Loading text…";
+  } else {
+    displayText = fullText || "No text could be extracted from this document.";
+  }
+
   return (
     <div className="editing-window">
-      <main className="document-area">
-        <PDFReader file={file} />
-      </main>
-      <h1>Editing: {file.name}</h1>
+      {file && (
+        <main className="document-area">
+          <PDFReader file={file} />
+        </main>
+      )}
+      <h1>Editing: {title}</h1>
 
       <div className="editing-toolbar">
         <FontSelector value={font} onChange={setFont} />
@@ -70,9 +117,7 @@ export default function EditingWindow() {
         // In dark mode the theme's text colour overrides the chosen colour
         style={{ fontFamily: font, color: darkMode ? undefined : textColour }}
       >
-        {isTextFile
-          ? content
-          : "Preview of this file type is not available yet. Your font and colour choices will apply here."}
+        {displayText}
       </div>
     </div>
   );
