@@ -1,5 +1,6 @@
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 import { useState, useEffect, useContext } from "react";
 
 import "./editingWindow.css";
@@ -13,19 +14,61 @@ import FontSelector from "../../components/FontSelector";
 import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
 import TextColourSelector from "../../components/TextColourSelector";
 import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
+import BackgroundColourSelector from "../../components/BackgroundColourSelector";
+import { DEFAULT_BACKGROUND } from "../../components/BackgroundColourSelector/colours";
+import TextWidthSelector from "../../components/TextWidthSelector";
+import { DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
+import LineSpacingSelector from "../../components/LineSpacingSelector";
+import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
+
+const API_URL = "http://localhost:3000";
+
+async function fetchFullText(title) {
+  const response = await fetch(`${API_URL}/files/${encodeURIComponent(title)}`);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load the document text.");
+  }
+
+  return data.full_text ?? "";
+}
 
 export default function EditingWindow() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const file = location.state?.file;
+  const article = location.state?.article;
   const darkMode = useContext(ThemeContext)?.darkMode ?? false;
 
   const [font, setFont] = useState(DEFAULT_FONT);
   const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
+  const [backgroundColour, setBackgroundColour] = useState(DEFAULT_BACKGROUND);
+  const [textWidth, setTextWidth] = useState(DEFAULT_WIDTH);
+  const [lineSpacing, setLineSpacing] = useState(DEFAULT_SPACING);
   const [content, setContent] = useState("");
+  const [fullText, setFullText] = useState(article?.full_text ?? null);
+  const [textError, setTextError] = useState("");
 
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
+  const title = file?.name ?? article?.title;
+
+  useEffect(() => {
+    if (isTextFile || fullText !== null || !article?.title) return;
+
+    let cancelled = false;
+    fetchFullText(article.title)
+      .then((text) => {
+        if (!cancelled) setFullText(text);
+      })
+      .catch((err) => {
+        if (!cancelled) setTextError(err.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [article, isTextFile, fullText]);
 
   useEffect(() => {
     if (!isTextFile || typeof file.text !== "function") return;
@@ -40,20 +83,42 @@ export default function EditingWindow() {
     };
   }, [file, isTextFile]);
 
-  if (!file) {
+  const backLink = (
+    <Link to="/" className="back-link">
+      <FaArrowLeft aria-hidden="true" />
+      Back to documents
+    </Link>
+  );
+
+  if (!file && !article) {
     return (
-      <div>
+      <div className="editing-window">
+        {backLink}
         <h2>No document selected</h2>
       </div>
     );
   }
 
+  let displayText;
+  if (isTextFile) {
+    displayText = content;
+  } else if (textError) {
+    displayText = textError;
+  } else if (fullText === null) {
+    displayText = "Loading text…";
+  } else {
+    displayText = fullText || "No text could be extracted from this document.";
+  }
+
   return (
     <div className="editing-window">
-      <main className="document-area">
-        <PDFReader file={file} />
-      </main>
-      <h1>Editing: {file.name}</h1>
+      {backLink}
+      {file && (
+        <main className="document-area">
+          <PDFReader file={file} />
+        </main>
+      )}
+      <h1>Editing: {title}</h1>
 
       <div className="editing-toolbar">
         <FontSelector value={font} onChange={setFont} />
@@ -62,17 +127,28 @@ export default function EditingWindow() {
           onChange={setTextColour}
           disabled={darkMode}
         />
+        <BackgroundColourSelector
+          value={backgroundColour}
+          onChange={setBackgroundColour}
+          disabled={darkMode}
+        />
+        <TextWidthSelector value={textWidth} onChange={setTextWidth} />
+        <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
       </div>
 
       <div
         className="editing-content"
         data-testid="editing-content"
-        // In dark mode the theme's text colour overrides the chosen colour
-        style={{ fontFamily: font, color: darkMode ? undefined : textColour }}
+        // In dark mode the theme's colours override the chosen colours
+        style={{
+          fontFamily: font,
+          color: darkMode ? undefined : textColour,
+          backgroundColor: darkMode ? undefined : backgroundColour,
+          maxWidth: `${textWidth}ch`,
+          lineHeight: lineSpacing,
+        }}
       >
-        {isTextFile
-          ? content
-          : "Preview of this file type is not available yet. Your font and colour choices will apply here."}
+        {displayText}
       </div>
     </div>
   );

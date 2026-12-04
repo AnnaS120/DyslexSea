@@ -5,7 +5,7 @@ function AuthHeader() {
     return (
         <>
             <header className="header">
-                <Link to="/" className="logo">Unfold</Link>
+                <Link to="/" className="logo">UnFold</Link>
             </header>
             <Outlet />
         </>

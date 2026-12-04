@@ -1,0 +1,37 @@
+.line-spacing-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.line-spacing-selector-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.line-spacing-selector-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+}
+
+.line-spacing-selector-input {
+    width: 180px;
+    accent-color: rgb(4, 4, 91);
+    cursor: pointer;
+}
+
+body.dark-mode .line-spacing-selector-input {
+    accent-color: #f2b84b;
+}
+
+.line-spacing-selector-input:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+.line-spacing-selector-value {
+    min-width: 40px;
+    font-size: 14px;
+}
