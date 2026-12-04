@@ -38,7 +38,8 @@ async function filterDoi (data) {
 
         console.log(date_final);
 
-        const data_ab = data.message.abstract
+        const data_ab = data.message.abstract  || ""
+        console.log("Crossref abstract:", data.message.abstract)
         const cleanText = data_ab.replace(/<\/?[^>]+(>|$)/g, "")
             .replace(/\s+/g, " ")
             .trim();

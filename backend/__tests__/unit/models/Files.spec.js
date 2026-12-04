@@ -18,7 +18,9 @@ describe ('Files', () => {
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
                 summary: null,
-                color: null
+                color: null,
+                pdf_path: '1/example-uuid.pdf',
+                original_filename: 'example.pdf'
     }
 
     describe('constructor', () => {
@@ -46,7 +48,9 @@ describe ('Files', () => {
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
                 summary: null,
-                color: null
+                color: null,
+                pdf_path: '1/example-uuid.pdf',
+                original_filename: 'example.pdf'
     },
             {
                 file_id: 6,
@@ -61,7 +65,9 @@ describe ('Files', () => {
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
                 summary: null,
-                color: null
+                color: null,
+                pdf_path: '1/example-uuid.pdf',
+                original_filename: 'example.pdf'
     },
             {
                 file_id: 3,
@@ -76,19 +82,21 @@ describe ('Files', () => {
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
                 summary: null,
-                color: null
+                color: null,
+                pdf_path: '1/example-uuid.pdf',
+                original_filename: 'example.pdf'
     },
         ];
         jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: mockFiles2 });
 
         // Act
-        const files = await Files.getAll();
+        const files = await Files.getAll(1);
 
         // Assert
         expect(files).toHaveLength(3);
         expect(files[0]).toHaveProperty('file_id');
         expect(files[0].title).toBe('Example Research Article');
-        expect(db.query).toHaveBeenCalledWith("SELECT title FROM file_storage;");
+        expect(db.query).toHaveBeenCalledWith("SELECT * FROM file_storage WHERE user_id = $1;", [1]);
         });
     });   
     
@@ -99,7 +107,7 @@ describe ('Files', () => {
         jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles}] });
 
         // Act
-        const result = await Files.sendAll(mockFiles.user_id, mockFiles, mockFiles.full_text);
+        const result = await Files.sendAll(mockFiles.user_id, mockFiles, mockFiles.full_text, mockFiles.pdf_path, mockFiles.original_filename);
 
         // Assert
         expect(result).toBeInstanceOf(Files);
@@ -116,8 +124,10 @@ describe ('Files', () => {
                 publisher,
                 publication_date,
                 article_url,
-                full_text)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                full_text,
+                pdf_path,
+                original_filename)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
             RETURNING *`,
             [
             mockFiles.user_id,
@@ -129,7 +139,9 @@ describe ('Files', () => {
             mockFiles.publisher,
             mockFiles.publication_date,
             mockFiles.article_url,
-            mockFiles.full_text
+            mockFiles.full_text,
+            mockFiles.pdf_path,
+            mockFiles.original_filename
             ]
         );
         });

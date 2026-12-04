@@ -23,7 +23,7 @@ CREATE TABLE dictionary (
 CREATE TABLE file_storage (
     file_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id INT NOT NULL,
-    doi VARCHAR(512) NOT NULL,
+    doi VARCHAR(512),
     title VARCHAR(500) NOT NULL,
     abstract TEXT,
     authors TEXT,
@@ -34,7 +34,10 @@ CREATE TABLE file_storage (
     full_text TEXT,
     summary TEXT,
     color VARCHAR,
-    FOREIGN KEY (user_id) REFERENCES user_account(user_id)
+    pdf_path TEXT,
+    original_filename TEXT,
+    FOREIGN KEY (user_id) REFERENCES user_account(user_id),
+    UNIQUE (user_id, doi)
 );
 
 

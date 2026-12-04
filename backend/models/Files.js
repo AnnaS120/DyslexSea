@@ -1,7 +1,7 @@
 const db = require('../database/connect')
 
 class File {
-    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color, pdf_path, original_filename}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
@@ -15,19 +15,20 @@ class File {
         this.full_text = full_text
         this.summary = summary
         this.color = color
+        this.pdf_path = pdf_path
+        this.original_filename = original_filename
     }
 
-    static async getAll() {
-        const response = await db.query('SELECT title FROM file_storage;')
-
-        if (response.rows.length === 0) {
-            throw new Error('No files available')
-        }
+    static async getAll(user_id) {
+        const response = await db.query(
+            'SELECT * FROM file_storage WHERE user_id = $1;',
+            [user_id]
+        )
 
         return response.rows.map(c => new File(c))
     }
 
-    static async sendAll(user_id, data, full_text) {
+    static async sendAll(user_id, data, full_text, pdf_path, original_filename) {
             const response = await db.query(
             `INSERT INTO file_storage (
                 user_id,
@@ -39,8 +40,10 @@ class File {
                 publisher,
                 publication_date,
                 article_url,
-                full_text)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                full_text,
+                pdf_path,
+                original_filename)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
             RETURNING *`,
             [
             user_id,
@@ -52,7 +55,9 @@ class File {
             data.publisher,
             data.publication_date,
             data.article_url,
-            full_text
+            full_text,
+            pdf_path,
+            original_filename
             ]
         );
         return new File(response.rows[0])
@@ -68,6 +73,16 @@ class File {
         }
 
         return new File (response.rows[0])
+    }
+
+    static async checkDuplicate(user_id, doi) {
+        const response = await db.query(
+            `SELECT * FROM file_storage
+            WHERE user_id = $1 AND doi = $2;`,
+            [user_id, doi]
+        )
+
+        return response.rows.length > 0
     }
 
         async destroy() {

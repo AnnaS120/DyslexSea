@@ -1,13 +1,24 @@
 const File = require('../models/Files')
 const {fetchDoiData, filterDoi} = require('../services/doi_extractor');
 const { extractText } = require('../services/full_text_extractor');
+const { uploadFile } = require('../services/pdf_storage');
 
 async function index(req, res) {
     try {
-        const files = await File.getAll()
+        const { user_id } = req.query
+
+        if (!user_id) {
+            return res.status(400).json({
+                error: 'User ID is required'
+            })
+        }
+
+        const files = await File.getAll(user_id)
+
         res.status(200).json(files)
+
     } catch (err) {
-        res.status(500).json({error: err.message})
+        res.status(500).json({ error: err.message })
     }
 }
 
@@ -29,11 +40,23 @@ const createFileRecord = async (req, res) => {
             })
         }
 
+        const duplicate = await File.checkDuplicate(user_id, doi)
+
+        if (duplicate) {
+            return res.status(409).json({
+                error: "You have already uploaded this paper."
+            })
+        }
+
+        const pdfPath = await uploadFile(user_id, req.file)
+
+        console.log("Supabase PDF path:", pdfPath)
+
         const data = await fetchDoiData(doi);
         console.log("DOI fetched successfully");
         const extract = await filterDoi(data);
         console.log("Extracted data:", extract);
-        const result = await File.sendAll(user_id, extract, full_text)
+        const result = await File.sendAll(user_id, extract, full_text, pdfPath, req.file.originalname)
         console.log("Saved to database:", result);
 
         res.status(201).json(result);
