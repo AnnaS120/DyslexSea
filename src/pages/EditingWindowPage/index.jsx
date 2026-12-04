@@ -13,6 +13,8 @@ import FontSelector from "../../components/FontSelector";
 import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
 import TextColourSelector from "../../components/TextColourSelector";
 import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
+import BackgroundColourSelector from "../../components/BackgroundColourSelector";
+import { DEFAULT_BACKGROUND } from "../../components/BackgroundColourSelector/colours";
 
 const API_URL = "http://localhost:3000";
 
@@ -37,6 +39,7 @@ export default function EditingWindow() {
 
   const [font, setFont] = useState(DEFAULT_FONT);
   const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
+  const [backgroundColour, setBackgroundColour] = useState(DEFAULT_BACKGROUND);
   const [content, setContent] = useState("");
   const [fullText, setFullText] = useState(article?.full_text ?? null);
   const [textError, setTextError] = useState("");
@@ -109,13 +112,22 @@ export default function EditingWindow() {
           onChange={setTextColour}
           disabled={darkMode}
         />
+        <BackgroundColourSelector
+          value={backgroundColour}
+          onChange={setBackgroundColour}
+          disabled={darkMode}
+        />
       </div>
 
       <div
         className="editing-content"
         data-testid="editing-content"
-        // In dark mode the theme's text colour overrides the chosen colour
-        style={{ fontFamily: font, color: darkMode ? undefined : textColour }}
+        // In dark mode the theme's colours override the chosen colours
+        style={{
+          fontFamily: font,
+          color: darkMode ? undefined : textColour,
+          backgroundColor: darkMode ? undefined : backgroundColour,
+        }}
       >
         {displayText}
       </div>

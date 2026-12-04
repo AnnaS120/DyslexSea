@@ -6,3 +6,4 @@ export { default as SpeechToText } from "./SpeechToText";
 export { default as PDFReader } from "./PDFReader";
 
 export { default as TextColourSelector } from "./TextColourSelector";
+export { default as BackgroundColourSelector } from "./BackgroundColourSelector";
