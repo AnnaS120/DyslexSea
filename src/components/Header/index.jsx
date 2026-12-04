@@ -18,7 +18,7 @@ export default function Header() {
     <>
       <header className="header">
         <NavLink to="/" className="logo">
-          DyslexSea
+          Unfold
         </NavLink>
 
         <nav className="nav-links">
