@@ -29,7 +29,7 @@ describe("AuthHeader component", () => {
 
     it("renders the header with the logo", () => {
         expect(screen.getByRole("banner")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /dyslexsea/i })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /unfold/i })).toBeInTheDocument();
     });
 
     it("renders the current page below the header", () => {
@@ -37,7 +37,7 @@ describe("AuthHeader component", () => {
     });
 
     it("goes to the home page when the logo is clicked", async () => {
-        await userEvent.click(screen.getByRole("link", { name: /dyslexsea/i }));
+        await userEvent.click(screen.getByRole("link", { name: /unfold/i }));
 
         expect(screen.getByRole("heading", { name: /home page/i })).toBeInTheDocument();
     });
