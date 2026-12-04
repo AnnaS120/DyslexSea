@@ -18,7 +18,7 @@ export default function Header() {
     <>
       <header className="header">
         <NavLink to="/" className="logo">
-          Unfold
+          UnFold
         </NavLink>
 
         <nav className="nav-links">
