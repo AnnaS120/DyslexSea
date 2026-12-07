@@ -14,3 +14,5 @@ export { default as TextWidthSelector } from "./TextWidthSelector";
 export { default as LineSpacingSelector } from "./LineSpacingSelector";
 export { default as ViewToggle } from "./ViewToggle";
 export { default as FontSizeSelector } from "./FontSizeSelector";
+export { default as SavePreferencesButton } from "./SavePreferencesButton";
+export { default as ReadingRuler, ReadingRulerToggle, ReadingRulerLineButtons } from "./ReadingRuler";

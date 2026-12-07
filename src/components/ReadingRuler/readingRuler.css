@@ -1,0 +1,155 @@
+/* ---------- "Reading ruler" on/off switch ---------- */
+
+.reading-ruler-toggle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.reading-ruler-toggle:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+/* Matches the labels of the other toolbar controls */
+.reading-ruler-toggle-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Muted: e.g. "Snap to line" while the reading ruler is off */
+.reading-ruler-toggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- "Previous line" / "Next line" buttons ---------- */
+
+.reading-ruler-line-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.reading-ruler-line-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    border: 2px solid rgb(4, 4, 91);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+body.dark-mode .reading-ruler-line-button {
+    border-color: #f2b84b;
+}
+
+.reading-ruler-line-button:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+/* Muted: while "Snap to line" (or the reading ruler) is off */
+.reading-ruler-line-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.reading-ruler-toggle-track {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 24px;
+    background-color: #9e9e9e;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+/* The sliding knob */
+.reading-ruler-toggle-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.reading-ruler-toggle.on .reading-ruler-toggle-track {
+    background-color: rgb(4, 4, 91);
+}
+
+body.dark-mode .reading-ruler-toggle.on .reading-ruler-toggle-track {
+    background-color: #f2b84b;
+}
+
+.reading-ruler-toggle.on .reading-ruler-toggle-track::after {
+    transform: translateX(20px);
+}
+
+.reading-ruler-toggle-state {
+    min-width: 28px;
+    font-size: 14px;
+}
+
+/* ---------- The cover over the text ---------- */
+
+.reading-ruler {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    border-radius: 0 0 6px 6px;
+
+    background-color: rgba(0, 0, 0, 0.8);
+
+    background-color: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--reading-ruler-base, var(--card-bg)) 65%, black) 88%,
+        transparent
+    );
+}
+
+.reading-ruler-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 3px solid #f2b84b;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.reading-ruler-handle:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 2px;
+}
+
+.reading-ruler-grip {
+    width: 48px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+}
