@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useRef } from "react";
 
 import "./editingWindow.css";
 import PDFReader from "../../components/PDFReader";
@@ -18,6 +18,10 @@ import TextWidthSelector from "../../components/TextWidthSelector";
 import LineSpacingSelector from "../../components/LineSpacingSelector";
 import ViewToggle, { VIEW_ORIGINAL, VIEW_TEXT } from "../../components/ViewToggle";
 import SavePreferencesButton from "../../components/SavePreferencesButton";
+import ReadingRuler, {
+  ReadingRulerToggle,
+  ReadingRulerLineButtons,
+} from "../../components/ReadingRuler";
 import { normalisePreferences, savePreferences } from "./preferences";
 
 const API_URL = "http://localhost:3000";
@@ -56,6 +60,10 @@ export default function EditingWindow() {
   const [textError, setTextError] = useState("");
   // Always open on the text editor, whether from "Open Document" or "Add & Open"
   const [viewMode, setViewMode] = useState(VIEW_TEXT);
+  const [readingRulerOn, setReadingRulerOn] = useState(false);
+  const [snapToLine, setSnapToLine] = useState(false);
+  // Lets the Next/Previous line buttons move the reading ruler
+  const readingRulerRef = useRef(null);
 
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
   const title = file?.name ?? article?.title;
@@ -201,6 +209,22 @@ export default function EditingWindow() {
             />
           </div>
 
+
+          <div className="reading-ruler-controls">
+            <ReadingRulerToggle checked={readingRulerOn} onChange={setReadingRulerOn} />
+            <ReadingRulerToggle
+              label="Snap to line"
+              checked={snapToLine}
+              onChange={setSnapToLine}
+              disabled={!readingRulerOn}
+            />
+            <ReadingRulerLineButtons
+              onPrevious={() => readingRulerRef.current?.previousLine()}
+              onNext={() => readingRulerRef.current?.nextLine()}
+              disabled={!readingRulerOn || !snapToLine}
+            />
+          </div>
+
           <div
             className="editing-content"
             data-testid="editing-content"
@@ -215,6 +239,16 @@ export default function EditingWindow() {
             }}
           >
             {displayText}
+
+
+            {readingRulerOn && (
+              <ReadingRuler
+                ref={readingRulerRef}
+                snapToLine={snapToLine}
+                lineHeight={fontSize * lineSpacing}
+                baseColour={darkMode ? undefined : backgroundColour}
+              />
+            )}
           </div>
         </>
       )}

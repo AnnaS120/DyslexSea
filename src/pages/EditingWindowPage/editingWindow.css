@@ -10,7 +10,6 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    /* Line up with the logo (header uses 4% side padding) */
     margin-left: calc(4% - 20px);
     font-size: 18px;
     font-weight: 500;
@@ -49,12 +48,20 @@ body.dark-mode .back-link {
     border-radius: 8px;
 }
 
-/* Push the Save preferences button to the right-hand end of the toolbar */
 .editing-toolbar .save-preferences {
     margin-left: auto;
 }
 
+.reading-ruler-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    padding: 0 12px;
+}
+
 .editing-content {
+    position: relative;
     width: 100%;
     margin: 0 auto;
     min-height: 300px;
