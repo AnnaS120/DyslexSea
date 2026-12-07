@@ -7,6 +7,7 @@ import ToggleTheme from "../ToggleTheme";
 import { NavLink, Outlet } from "react-router-dom";
 import { FaBookOpen, FaCircleQuestion } from "react-icons/fa6";
 import { FiLogOut } from "react-icons/fi";
+import { IoDocuments } from "react-icons/io5";
 
 export default function Header() {
   const { darkMode, toggleTheme } = useContext(ThemeContext);
@@ -22,6 +23,12 @@ export default function Header() {
         </NavLink>
 
         <nav className="nav-links">
+          {/* "end" so it's only highlighted on the home page, not on every page under "/" */}
+          <NavLink to="/" end className="nav-item">
+            <IoDocuments className="nav-icon" />
+            <span>Documents Library</span>
+          </NavLink>
+          
           <NavLink to="/dictionary" className="nav-item">
             <FaBookOpen className="nav-icon" />
             <span>Dictionary</span>
