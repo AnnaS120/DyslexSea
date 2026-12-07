@@ -1,0 +1,61 @@
+
+.word-details {
+  position: relative;
+  margin-top: 25px;
+  padding: 25px;
+  background: #f8faff;
+  border: 1px solid #e1e7f0;
+  border-radius: 12px;
+}
+
+.close-details {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.word-details h2 {
+  text-transform: capitalize;
+  margin-bottom: 5px;
+}
+
+.phonetic {
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.pronunciation-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 7px;
+  background: #e3f5fa;
+  color: #17445b;
+  cursor: pointer;
+}
+
+.word-meaning {
+  margin-top: 15px;
+}
+
+.word-meaning h4 {
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+.word-definition {
+  margin-bottom: 12px;
+}
+
+.word-example {
+  margin-top: 6px;
+  color: #777;
+  font-style: italic;
+}
