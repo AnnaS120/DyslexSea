@@ -20,6 +20,7 @@ import TextWidthSelector from "../../components/TextWidthSelector";
 import { DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
 import LineSpacingSelector from "../../components/LineSpacingSelector";
 import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
+import ViewToggle, { VIEW_ORIGINAL, VIEW_TEXT } from "../../components/ViewToggle";
 
 const API_URL = "http://localhost:3000";
 
@@ -49,9 +50,11 @@ export default function EditingWindow() {
   const [content, setContent] = useState("");
   const [fullText, setFullText] = useState(article?.full_text ?? null);
   const [textError, setTextError] = useState("");
+  const [viewMode, setViewMode] = useState(VIEW_TEXT);
 
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
   const title = file?.name ?? article?.title;
+  const localPdf = file && !isTextFile ? file : null;
 
   useEffect(() => {
     if (isTextFile || fullText !== null || !article?.title) return;
@@ -110,46 +113,59 @@ export default function EditingWindow() {
     displayText = fullText || "No text could be extracted from this document.";
   }
 
+  const originalView = localPdf ? (
+    <main className="document-area">
+      <PDFReader file={localPdf} />
+    </main>
+  ) : (
+    <p className="original-file-message">
+      Original file isn't available for this document yet.
+    </p>
+  );
+
   return (
     <div className="editing-window">
       {backLink}
-      {file && (
-        <main className="document-area">
-          <PDFReader file={file} />
-        </main>
-      )}
+      <ViewToggle value={viewMode} onChange={setViewMode} />
+
       <h1>Editing: {title}</h1>
 
-      <div className="editing-toolbar">
-        <FontSelector value={font} onChange={setFont} />
-        <TextColourSelector
-          value={textColour}
-          onChange={setTextColour}
-          disabled={darkMode}
-        />
-        <BackgroundColourSelector
-          value={backgroundColour}
-          onChange={setBackgroundColour}
-          disabled={darkMode}
-        />
-        <TextWidthSelector value={textWidth} onChange={setTextWidth} />
-        <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
-      </div>
+      {viewMode === VIEW_ORIGINAL ? (
+        originalView
+      ) : (
+        <>
+          <div className="editing-toolbar">
+            <FontSelector value={font} onChange={setFont} />
+            <TextColourSelector
+              value={textColour}
+              onChange={setTextColour}
+              disabled={darkMode}
+            />
+            <BackgroundColourSelector
+              value={backgroundColour}
+              onChange={setBackgroundColour}
+              disabled={darkMode}
+            />
+            <TextWidthSelector value={textWidth} onChange={setTextWidth} />
+            <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
+          </div>
 
-      <div
-        className="editing-content"
-        data-testid="editing-content"
-        // In dark mode the theme's colours override the chosen colours
-        style={{
-          fontFamily: font,
-          color: darkMode ? undefined : textColour,
-          backgroundColor: darkMode ? undefined : backgroundColour,
-          maxWidth: `${textWidth}ch`,
-          lineHeight: lineSpacing,
-        }}
-      >
-        {displayText}
-      </div>
+          <div
+            className="editing-content"
+            data-testid="editing-content"
+            // In dark mode the theme's colours override the chosen colours
+            style={{
+              fontFamily: font,
+              color: darkMode ? undefined : textColour,
+              backgroundColor: darkMode ? undefined : backgroundColour,
+              maxWidth: `${textWidth}ch`,
+              lineHeight: lineSpacing,
+            }}
+          >
+            {displayText}
+          </div>
+        </>
+      )}
     </div>
   );
 }
