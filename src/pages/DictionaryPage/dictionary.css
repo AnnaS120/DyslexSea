@@ -1,0 +1,62 @@
+.dictionary-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 5px 30px 30px;
+  text-align: center;
+}
+
+.dictionary-heading {
+  margin-bottom: 70px;
+}
+
+.dictionary-heading h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.dictionary-heading p {
+  color: #777;
+  font-size: 18px;
+}
+
+.dictionary-content {
+  margin-top: 35px;
+}
+
+.dictionary-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dictionary-list-heading h2 {
+  font-size: 22px;
+}
+
+.dictionary-list-heading span {
+  color: #777;
+  font-size: 14px;
+}
+
+.dictionary-empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #777;
+}
+
+.dictionary-word-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+@media (max-width: 650px) {
+  .dictionary-page {
+    padding: 20px;
+  }
+
+  .dictionary-word-list {
+    grid-template-columns: 1fr;
+  }
+}
