@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import BackLink from "../../components/BackLink";
 import { useState, useEffect, useContext } from "react";
 
+import WordPopup from "../../components/Dictionary/WordPopup";
 import PDFReader from "../../components/PDFReader";
 import Header from "../../components/Header";
 
@@ -62,6 +63,10 @@ export default function EditingWindow() {
   const title = file?.name ?? article?.title;
   // Only a freshly uploaded PDF is in memory; saved documents don't have the PDF on the frontend yet
   const localPdf = file && !isTextFile ? file : null;
+
+  // For dictionary functionality
+  const [selectedWord, setSelectedWord] = useState("");
+  const [popupPosition, setPopupPosition] = useState(null);
 
   useEffect(() => {
     if (isTextFile || fullText !== null || !article?.title) return;
@@ -123,13 +128,54 @@ export default function EditingWindow() {
     </p>
   );
 
+  // Dictionary functionality
+  function handleTextSelection() {
+    const selection = window.getSelection();
+    const selectedText = selection?.toString().trim();
+
+    if (!selectedText || !/^[a-zA-Z'-]+$/.test(selectedText)) {
+      setSelectedWord("");
+      setPopupPosition(null);
+      return;
+    }
+
+    const range = selection.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+
+    const popupWidth = 350;
+    const popupHeight = 250;
+
+    const left = Math.max(
+      15,
+      Math.min(rect.left, window.innerWidth - popupWidth - 15),
+    );
+
+    let top = rect.bottom + 10;
+
+    if (top + popupHeight > window.innerHeight) {
+      top = rect.top - popupHeight - 10;
+    }
+
+    top = Math.max(10, top);
+
+    setSelectedWord(selectedText);
+    setPopupPosition({ left, top });
+  }
+
+  function handleSaveWord(word, definition) {
+    console.log("Word ready to save:", { word, definition });
+    alert("Dictionary saving will be available once the backend is connected.");
+  }
+
   return (
     <main>
       <BackLink />
       <div className="editing-window">
         <ViewToggle value={viewMode} onChange={setViewMode} />
 
-        <h1>Editing: <br /> {title}</h1>
+        <h1>
+          Editing: <br /> {title}
+        </h1>
 
         {viewMode === VIEW_ORIGINAL ? (
           originalView
@@ -159,6 +205,8 @@ export default function EditingWindow() {
               className="editing-content"
               data-testid="editing-content"
               // In dark mode the theme's colours override the chosen colours
+              onMouseUp={handleTextSelection}
+              onKeyUp={handleTextSelection}
               style={{
                 fontFamily: font,
                 fontSize: `${fontSize}px`,
@@ -171,6 +219,18 @@ export default function EditingWindow() {
               {displayText}
             </div>
           </>
+        )}
+
+        {selectedWord && popupPosition && viewMode === VIEW_TEXT && (
+          <WordPopup
+            word={selectedWord}
+            position={popupPosition}
+            onClose={() => {
+              setSelectedWord("");
+              setPopupPosition(null);
+            }}
+            onSave={handleSaveWord}
+          />
         )}
       </div>
     </main>
