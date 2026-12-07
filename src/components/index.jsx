@@ -5,6 +5,8 @@ export { default as SearchFiles } from "./SearchFiles";
 export { default as SpeechToText } from "./SpeechToText";
 export { default as PDFReader } from "./PDFReader";
 export { default as SearchWords } from "./Dictionary/SearchWords";
+export { default as ContactForm } from "./Support/ContactForm";
+export { default as FAQ } from "./Support/FAQ";
 
 export { default as TextColourSelector } from "./TextColourSelector";
 export { default as BackgroundColourSelector } from "./BackgroundColourSelector";
