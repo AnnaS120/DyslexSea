@@ -7,6 +7,7 @@ class User {
         this.name = name
         this.password = password
         this.email = email
+        this.preferences = preferences ?? {};
     }
 
     static async getOneByID(id) {
@@ -40,6 +41,22 @@ class User {
         const response = await db.query("INSERT INTO user_account (name, password, email) VALUES ($1, $2, $3) RETURNING *;", [data.name, data.password, data.email])
 
         return new User(response.rows[0]);
+    }
+
+    static async updatePreferences(user_id, preferences) {
+        const response = await db.query(
+            `UPDATE user_account
+            SET preferences = $1
+            WHERE user_id = $2
+            RETURNING preferences;`,
+            [JSON.stringify(preferences), user_id]
+        );
+
+        if (response.rows.length === 0) {
+            throw new Error('User not found');
+        }
+
+        return response.rows[0];
     }
 }
 
