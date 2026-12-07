@@ -35,14 +35,11 @@
   overflow: hidden;
   text-align: center;
   transition: background-color 0.3s ease, color 0.3s ease;
-  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .document-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border-color: #3090da;
 }
 .document-preview {
   height: 200px;
@@ -94,3 +91,45 @@
   background-color: #193a9e;
 }
 
+.document-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.rename-button,
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rename-button {
+  background: #eee9ff;
+  color: #6650a4;
+}
+
+.rename-button:hover {
+  background: #ded5ff;
+
+}
+
+.delete-button {
+  background: #fce8e8;
+  color: #c44747;
+}
+
+.delete-button:hover {
+  background: #f8d4d4;
+
+}
