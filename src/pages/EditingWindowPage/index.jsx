@@ -12,6 +12,8 @@ import { ThemeContext } from "../../context/ThemeContext";
 
 import FontSelector from "../../components/FontSelector";
 import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
+import FontSizeSelector from "../../components/FontSizeSelector";
+import { DEFAULT_SIZE } from "../../components/FontSizeSelector/sizes";
 import TextColourSelector from "../../components/TextColourSelector";
 import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 import BackgroundColourSelector from "../../components/BackgroundColourSelector";
@@ -43,6 +45,7 @@ export default function EditingWindow() {
   const darkMode = useContext(ThemeContext)?.darkMode ?? false;
 
   const [font, setFont] = useState(DEFAULT_FONT);
+  const [fontSize, setFontSize] = useState(DEFAULT_SIZE);
   const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
   const [backgroundColour, setBackgroundColour] = useState(DEFAULT_BACKGROUND);
   const [textWidth, setTextWidth] = useState(DEFAULT_WIDTH);
@@ -50,10 +53,12 @@ export default function EditingWindow() {
   const [content, setContent] = useState("");
   const [fullText, setFullText] = useState(article?.full_text ?? null);
   const [textError, setTextError] = useState("");
+  // Always open on the text editor, whether from "Open Document" or "Add & Open"
   const [viewMode, setViewMode] = useState(VIEW_TEXT);
 
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
   const title = file?.name ?? article?.title;
+  // Only a freshly uploaded PDF is in memory; saved documents don't have the PDF on the frontend yet
   const localPdf = file && !isTextFile ? file : null;
 
   useEffect(() => {
@@ -136,6 +141,7 @@ export default function EditingWindow() {
         <>
           <div className="editing-toolbar">
             <FontSelector value={font} onChange={setFont} />
+            <FontSizeSelector value={fontSize} onChange={setFontSize} />
             <TextColourSelector
               value={textColour}
               onChange={setTextColour}
@@ -156,6 +162,7 @@ export default function EditingWindow() {
             // In dark mode the theme's colours override the chosen colours
             style={{
               fontFamily: font,
+              fontSize: `${fontSize}px`,
               color: darkMode ? undefined : textColour,
               backgroundColor: darkMode ? undefined : backgroundColour,
               maxWidth: `${textWidth}ch`,
