@@ -1,9 +1,8 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FaArrowLeft } from "react-icons/fa";
+import { useLocation } from "react-router-dom";
+import BackLink from "../../components/BackLink";
 import { useState, useEffect, useContext } from "react";
 
-import "./editingWindow.css";
 import PDFReader from "../../components/PDFReader";
 import Header from "../../components/Header";
 
@@ -22,7 +21,10 @@ import TextWidthSelector from "../../components/TextWidthSelector";
 import { DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
 import LineSpacingSelector from "../../components/LineSpacingSelector";
 import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
-import ViewToggle, { VIEW_ORIGINAL, VIEW_TEXT } from "../../components/ViewToggle";
+import ViewToggle, {
+  VIEW_ORIGINAL,
+  VIEW_TEXT,
+} from "../../components/ViewToggle";
 
 const API_URL = "http://localhost:3000";
 
@@ -91,17 +93,10 @@ export default function EditingWindow() {
     };
   }, [file, isTextFile]);
 
-  const backLink = (
-    <Link to="/" className="back-link">
-      <FaArrowLeft aria-hidden="true" />
-      Back to documents
-    </Link>
-  );
-
   if (!file && !article) {
     return (
       <div className="editing-window">
-        {backLink}
+        <BackLink />
         <h2>No document selected</h2>
       </div>
     );
@@ -129,50 +124,55 @@ export default function EditingWindow() {
   );
 
   return (
-    <div className="editing-window">
-      {backLink}
-      <ViewToggle value={viewMode} onChange={setViewMode} />
+    <main>
+      <BackLink />
+      <div className="editing-window">
+        <ViewToggle value={viewMode} onChange={setViewMode} />
 
-      <h1>Editing: {title}</h1>
+        <h1>Editing: <br /> {title}</h1>
 
-      {viewMode === VIEW_ORIGINAL ? (
-        originalView
-      ) : (
-        <>
-          <div className="editing-toolbar">
-            <FontSelector value={font} onChange={setFont} />
-            <FontSizeSelector value={fontSize} onChange={setFontSize} />
-            <TextColourSelector
-              value={textColour}
-              onChange={setTextColour}
-              disabled={darkMode}
-            />
-            <BackgroundColourSelector
-              value={backgroundColour}
-              onChange={setBackgroundColour}
-              disabled={darkMode}
-            />
-            <TextWidthSelector value={textWidth} onChange={setTextWidth} />
-            <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
-          </div>
+        {viewMode === VIEW_ORIGINAL ? (
+          originalView
+        ) : (
+          <>
+            <div className="editing-toolbar">
+              <FontSelector value={font} onChange={setFont} />
+              <FontSizeSelector value={fontSize} onChange={setFontSize} />
+              <TextColourSelector
+                value={textColour}
+                onChange={setTextColour}
+                disabled={darkMode}
+              />
+              <BackgroundColourSelector
+                value={backgroundColour}
+                onChange={setBackgroundColour}
+                disabled={darkMode}
+              />
+              <TextWidthSelector value={textWidth} onChange={setTextWidth} />
+              <LineSpacingSelector
+                value={lineSpacing}
+                onChange={setLineSpacing}
+              />
+            </div>
 
-          <div
-            className="editing-content"
-            data-testid="editing-content"
-            // In dark mode the theme's colours override the chosen colours
-            style={{
-              fontFamily: font,
-              fontSize: `${fontSize}px`,
-              color: darkMode ? undefined : textColour,
-              backgroundColor: darkMode ? undefined : backgroundColour,
-              maxWidth: `${textWidth}ch`,
-              lineHeight: lineSpacing,
-            }}
-          >
-            {displayText}
-          </div>
-        </>
-      )}
-    </div>
+            <div
+              className="editing-content"
+              data-testid="editing-content"
+              // In dark mode the theme's colours override the chosen colours
+              style={{
+                fontFamily: font,
+                fontSize: `${fontSize}px`,
+                color: darkMode ? undefined : textColour,
+                backgroundColor: darkMode ? undefined : backgroundColour,
+                maxWidth: `${textWidth}ch`,
+                lineHeight: lineSpacing,
+              }}
+            >
+              {displayText}
+            </div>
+          </>
+        )}
+      </div>
+    </main>
   );
 }

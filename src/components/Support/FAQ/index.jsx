@@ -4,9 +4,9 @@ import "./faq.css";
 
 const faqItems = [
   {
-    question: "What is DyslexSea?",
+    question: "What is UnFold?",
     answer:
-      "DyslexSea is a reading support application designed to make reading and working with documents easier through accessible reading tools and personalised settings.",
+      "UnFold is a reading support application designed to make reading and working with documents easier through accessible reading tools and personalised settings.",
   },
   {
     question: "How do I add a word to my dictionary?",
@@ -21,12 +21,12 @@ const faqItems = [
   {
     question: "What file types are supported?",
     answer:
-      "Currently, DyslexSea supports PDF documents. Additional file formats may be supported in future updates.",
+      "Currently, UnFold supports PDF documents. Additional file formats may be supported in future updates.",
   },
   {
     question: "Is my data kept private and secure?",
     answer:
-      "Your documents and personal information should only be handled in accordance with DyslexSea's privacy and security practices. Please refer to the privacy policy for more information.",
+      "Your documents and personal information should only be handled in accordance with UnFold's privacy and security practices. Please refer to the privacy policy for more information.",
   },
 ];
 
