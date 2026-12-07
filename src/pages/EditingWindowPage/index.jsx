@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useState, useEffect, useContext } from "react";
 
@@ -11,18 +11,14 @@ import "./editingWindow.css";
 import { ThemeContext } from "../../context/ThemeContext";
 
 import FontSelector from "../../components/FontSelector";
-import { DEFAULT_FONT } from "../../components/FontSelector/fonts";
 import FontSizeSelector from "../../components/FontSizeSelector";
-import { DEFAULT_SIZE } from "../../components/FontSizeSelector/sizes";
 import TextColourSelector from "../../components/TextColourSelector";
-import { DEFAULT_COLOUR } from "../../components/TextColourSelector/colours";
 import BackgroundColourSelector from "../../components/BackgroundColourSelector";
-import { DEFAULT_BACKGROUND } from "../../components/BackgroundColourSelector/colours";
 import TextWidthSelector from "../../components/TextWidthSelector";
-import { DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
 import LineSpacingSelector from "../../components/LineSpacingSelector";
-import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
 import ViewToggle, { VIEW_ORIGINAL, VIEW_TEXT } from "../../components/ViewToggle";
+import SavePreferencesButton from "../../components/SavePreferencesButton";
+import { normalisePreferences, savePreferences } from "./preferences";
 
 const API_URL = "http://localhost:3000";
 
@@ -39,17 +35,22 @@ async function fetchFullText(title) {
 
 export default function EditingWindow() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const file = location.state?.file;
   const article = location.state?.article;
   const darkMode = useContext(ThemeContext)?.darkMode ?? false;
 
-  const [font, setFont] = useState(DEFAULT_FONT);
-  const [fontSize, setFontSize] = useState(DEFAULT_SIZE);
-  const [textColour, setTextColour] = useState(DEFAULT_COLOUR);
-  const [backgroundColour, setBackgroundColour] = useState(DEFAULT_BACKGROUND);
-  const [textWidth, setTextWidth] = useState(DEFAULT_WIDTH);
-  const [lineSpacing, setLineSpacing] = useState(DEFAULT_SPACING);
+  // Start from this document's saved preferences (or the defaults if none are saved)
+  const [initialPreferences] = useState(() => normalisePreferences(article?.preferences));
+  const [font, setFont] = useState(initialPreferences.font);
+  const [fontSize, setFontSize] = useState(initialPreferences.fontSize);
+  const [textColour, setTextColour] = useState(initialPreferences.textColour);
+  const [backgroundColour, setBackgroundColour] = useState(initialPreferences.backgroundColour);
+  const [textWidth, setTextWidth] = useState(initialPreferences.textWidth);
+  const [lineSpacing, setLineSpacing] = useState(initialPreferences.lineSpacing);
+  const [saveStatus, setSaveStatus] = useState("idle");
+  const [saveError, setSaveError] = useState("");
   const [content, setContent] = useState("");
   const [fullText, setFullText] = useState(article?.full_text ?? null);
   const [textError, setTextError] = useState("");
@@ -77,6 +78,45 @@ export default function EditingWindow() {
       cancelled = true;
     };
   }, [article, isTextFile, fullText]);
+
+  // Hide the "Preferences saved" confirmation after a few seconds
+  useEffect(() => {
+    if (saveStatus !== "saved") return;
+
+    const timer = setTimeout(() => setSaveStatus("idle"), 3000);
+    return () => clearTimeout(timer);
+  }, [saveStatus]);
+
+  async function handleSavePreferences() {
+    const userId = localStorage.getItem("user_id");
+    const fileId = article?.file_id;
+
+    setSaveStatus("saving");
+    setSaveError("");
+
+    try {
+      const saved = await savePreferences(fileId, userId, {
+        font,
+        fontSize,
+        textColour,
+        backgroundColour,
+        textWidth,
+        lineSpacing,
+      });
+
+      // Keep the page's history entry up to date, so a refresh or going
+      // back/forward to this page shows the preferences that were just saved
+      navigate(location.pathname, {
+        replace: true,
+        state: { ...location.state, article: { ...article, preferences: saved } },
+      });
+
+      setSaveStatus("saved");
+    } catch (err) {
+      setSaveError(err.message);
+      setSaveStatus("error");
+    }
+  }
 
   useEffect(() => {
     if (!isTextFile || typeof file.text !== "function") return;
@@ -154,6 +194,11 @@ export default function EditingWindow() {
             />
             <TextWidthSelector value={textWidth} onChange={setTextWidth} />
             <LineSpacingSelector value={lineSpacing} onChange={setLineSpacing} />
+            <SavePreferencesButton
+              onSave={handleSavePreferences}
+              status={saveStatus}
+              error={saveError}
+            />
           </div>
 
           <div
