@@ -28,39 +28,51 @@ class File {
         return response.rows.map(c => new File(c))
     }
 
-    static async sendAll(user_id, data, full_text, pdf_path, original_filename) {
-            const response = await db.query(
+   static async sendAll(
+    user_id,
+    data,
+    full_text,
+    pdf_path,
+    original_filename,
+    summary
+    ) {
+        const response = await db.query(
             `INSERT INTO file_storage (
-                user_id,
-                doi,
-                title,
-                abstract,
-                authors,
-                journal_name,
-                publisher,
-                publication_date,
-                article_url,
-                full_text,
-                pdf_path,
-                original_filename)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                    user_id,
+                    doi,
+                    title,
+                    abstract,
+                    authors,
+                    journal_name,
+                    publisher,
+                    publication_date,
+                    article_url,
+                    full_text,
+                    summary,
+                    pdf_path,
+                    original_filename
+                    )
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
             RETURNING *`,
             [
-            user_id,
-            data.doi,
-            data.title,
-            data.abstract,
-            data.authors,
-            data.journal_name,
-            data.publisher,
-            data.publication_date,
-            data.article_url,
-            full_text,
-            pdf_path,
-            original_filename
+                user_id,
+                data.doi,
+                data.title,
+                data.abstract,
+                data.authors,
+                data.journal_name,
+                data.publisher,
+                data.publication_date,
+                data.article_url,
+                full_text,
+                summary,
+                pdf_path,
+                original_filename
+                
             ]
         );
-        return new File(response.rows[0])
+
+        return new File(response.rows[0]);
     }
     
       static async getOneByFileTitle(title) {

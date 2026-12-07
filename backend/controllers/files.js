@@ -2,6 +2,7 @@ const File = require('../models/Files')
 const {fetchDoiData, filterDoi} = require('../services/doi_extractor');
 const { extractText } = require('../services/full_text_extractor');
 const { uploadFile } = require('../services/pdf_storage');
+const { generateSummary } = require('../AI/ai');
 
 async function index(req, res) {
     try {
@@ -30,39 +31,61 @@ const createFileRecord = async (req, res) => {
         const pdfData = await extractText(req.file.buffer);
 
         const doi = pdfData.doi;
-        console.log(doi);
         const full_text = pdfData.full_file;
+
+        console.log(doi);
         console.log(full_text);
 
         if (!doi) {
             return res.status(400).json({
                 error: "DOI is required"
-            })
+            });
         }
 
-        const duplicate = await File.checkDuplicate(user_id, doi)
+        const duplicate = await File.checkDuplicate(user_id, doi);
 
         if (duplicate) {
             return res.status(409).json({
                 error: "You have already uploaded this paper."
-            })
+            });
         }
-
-        const pdfPath = await uploadFile(user_id, req.file)
-
-        console.log("Supabase PDF path:", pdfPath)
 
         const data = await fetchDoiData(doi);
         console.log("DOI fetched successfully");
+
         const extract = await filterDoi(data);
         console.log("Extracted data:", extract);
-        const result = await File.sendAll(user_id, extract, full_text, pdfPath, req.file.originalname)
+
+        const summary = await generateSummary(
+            extract.title,
+            full_text
+        );
+
+        console.log("Generated summary:", summary);
+
+        const pdfPath = await uploadFile(user_id, req.file);
+
+        console.log("Supabase PDF path:", pdfPath);
+
+        const result = await File.sendAll(
+            user_id,
+            extract,
+            full_text,
+            pdfPath,
+            req.file.originalname,
+            summary
+        );
+
         console.log("Saved to database:", result);
 
         res.status(201).json(result);
 
     } catch (error) {
-        res.status(400).json({ error: error.message });
+        console.error(error.stack);
+
+        res.status(400).json({
+            error: error.message
+        });
     }
 };
 

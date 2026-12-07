@@ -14,6 +14,10 @@ jest.mock('../../../services/pdf_storage', () => ({
     uploadFile: jest.fn()
 }))
 
+jest.mock('../../../AI/ai', () => ({
+    generateSummary: jest.fn().mockResolvedValue(null)
+}))
+
 // const mockJson = jest.fn()
 // const mockStatus = jest.fn(() => ({ json: mockJson }))
 // const mockRes = { status: mockStatus }
@@ -71,6 +75,7 @@ describe('File controller', () => {
         expect(mockStatus).toHaveBeenCalledWith(200)
         expect(mockJson).toHaveBeenCalledWith(mockFiles)
         })
+
 
         it('should return an error upon failure', async () => {
 
@@ -166,12 +171,17 @@ describe('File controller', () => {
 
         expect(fetchDoiData).toHaveBeenCalledWith(mockFiles.doi)
 
+        expect(filterDoi).toHaveBeenCalledWith({
+            message: mockFiles
+        })
+
         expect(File.sendAll).toHaveBeenCalledWith(
             1,
             mockFiles,
             mockFiles.full_text,
             '1/example-uuid.pdf',
-            'example.pdf'
+            'example.pdf',
+            null
         )
 
         expect(mockStatus).toHaveBeenCalledWith(201)

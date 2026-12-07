@@ -17,10 +17,11 @@ describe ('Files', () => {
                 publication_date: '2021-01-02',
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
-                summary: null,
+                summary: 'sum',
                 color: null,
                 pdf_path: '1/example-uuid.pdf',
                 original_filename: 'example.pdf'
+
     }
 
     describe('constructor', () => {
@@ -47,7 +48,7 @@ describe ('Files', () => {
                 publication_date: '2021-01-02',
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
-                summary: null,
+                summary: 'sum',
                 color: null,
                 pdf_path: '1/example-uuid.pdf',
                 original_filename: 'example.pdf'
@@ -64,7 +65,7 @@ describe ('Files', () => {
                 publication_date: '2021-01-02',
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
-                summary: null,
+                summary: 'sum',
                 color: null,
                 pdf_path: '1/example-uuid.pdf',
                 original_filename: 'example.pdf'
@@ -81,10 +82,11 @@ describe ('Files', () => {
                 publication_date: '2021-01-02',
                 article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
                 full_text: 'Example extracted PDF text',
-                summary: null,
+                summary: 'sum',
                 color: null,
                 pdf_path: '1/example-uuid.pdf',
                 original_filename: 'example.pdf'
+
     },
         ];
         jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: mockFiles2 });
@@ -107,7 +109,7 @@ describe ('Files', () => {
         jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles}] });
 
         // Act
-        const result = await Files.sendAll(mockFiles.user_id, mockFiles, mockFiles.full_text, mockFiles.pdf_path, mockFiles.original_filename);
+        const result = await Files.sendAll(mockFiles.user_id, mockFiles, mockFiles.full_text, mockFiles.pdf_path, mockFiles.original_filename, mockFiles.summary);
 
         // Assert
         expect(result).toBeInstanceOf(Files);
@@ -115,38 +117,40 @@ describe ('Files', () => {
         expect(result).toHaveProperty('title', 'Example Research Article');
         expect(db.query).toHaveBeenCalledWith(
             `INSERT INTO file_storage (
-                user_id,
-                doi,
-                title,
-                abstract,
-                authors,
-                journal_name,
-                publisher,
-                publication_date,
-                article_url,
-                full_text,
-                pdf_path,
-                original_filename)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+                    user_id,
+                    doi,
+                    title,
+                    abstract,
+                    authors,
+                    journal_name,
+                    publisher,
+                    publication_date,
+                    article_url,
+                    full_text,
+                    summary,
+                    pdf_path,
+                    original_filename
+                    )
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
             RETURNING *`,
             [
-            mockFiles.user_id,
-            mockFiles.doi,
-            mockFiles.title,
-            mockFiles.abstract,
-            mockFiles.authors,
-            mockFiles.journal_name,
-            mockFiles.publisher,
-            mockFiles.publication_date,
-            mockFiles.article_url,
-            mockFiles.full_text,
-            mockFiles.pdf_path,
-            mockFiles.original_filename
+                mockFiles.user_id,
+                mockFiles.doi,
+                mockFiles.title,
+                mockFiles.abstract,
+                mockFiles.authors,
+                mockFiles.journal_name,
+                mockFiles.publisher,
+                mockFiles.publication_date,
+                mockFiles.article_url,
+                mockFiles.full_text,
+                mockFiles.summary,
+                mockFiles.pdf_path,
+                mockFiles.original_filename
             ]
         );
         });
-
-    })
+    });
 
     describe ('getOneByFileTitle', () => {
         it('get 1 pdf by title', async () => {
