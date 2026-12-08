@@ -25,6 +25,9 @@ import ViewToggle, {
   VIEW_TEXT,
 } from "../../components/ViewToggle";
 import SavePreferencesButton from "../../components/SavePreferencesButton";
+import AISummaryPanel, {
+  AISummaryToggle,
+} from "../../components/AISummaryPanel";
 import ReadingRuler, {
   ReadingRulerToggle,
   ReadingRulerLineButtons,
@@ -42,6 +45,17 @@ async function fetchFullText(title) {
   }
 
   return data.full_text ?? "";
+}
+
+async function fetchSummary(title) {
+  const response = await fetch(`${API_URL}/files/${encodeURIComponent(title)}`);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not load the AI summary.");
+  }
+
+  return data.summary ?? "";
 }
 
 export default function EditingWindow() {
@@ -75,6 +89,9 @@ export default function EditingWindow() {
   const [snapToLine, setSnapToLine] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [rulerToolbarOpen, setRulerToolbarOpen] = useState(true);
+  const [showSummary, setShowSummary] = useState(false);
+  const [summary, setSummary] = useState(article?.summary ?? null);
+  const [summaryError, setSummaryError] = useState("");
 
   const readingRulerRef = useRef(null);
 
@@ -104,6 +121,27 @@ export default function EditingWindow() {
       cancelled = true;
     };
   }, [article, isTextFile, fullText]);
+
+  const canFetchSummary = !isTextFile && Boolean(article?.title);
+
+  useEffect(() => {
+    if (!showSummary || !canFetchSummary || summary !== null || summaryError)
+      return;
+
+    let cancelled = false;
+
+    fetchSummary(article.title)
+      .then((text) => {
+        if (!cancelled) setSummary(text);
+      })
+      .catch((err) => {
+        if (!cancelled) setSummaryError(err.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showSummary, canFetchSummary, summary, summaryError, article]);
 
   useEffect(() => {
     if (saveStatus !== "saved") return;
@@ -166,6 +204,14 @@ export default function EditingWindow() {
         <h2>No document selected</h2>
       </div>
     );
+  }
+
+  let summaryStatus = "ready";
+
+  if (summaryError) {
+    summaryStatus = "error";
+  } else if (summary === null && canFetchSummary) {
+    summaryStatus = "loading";
   }
 
   let displayText;
@@ -247,7 +293,7 @@ export default function EditingWindow() {
             <div
               className={`editing-workspace ${
                 sidebarCollapsed ? "sidebar-is-collapsed" : ""
-              }`}
+              } ${showSummary ? "summary-is-open" : ""}`}
             >
               <aside
                 className={`editing-sidebar ${
@@ -309,11 +355,24 @@ export default function EditingWindow() {
                         status={saveStatus}
                         error={saveError}
                       />
+
+                      <AISummaryToggle
+                        open={showSummary}
+                        onToggle={() => setShowSummary(!showSummary)}
+                      />
                     </div>
                   </div>
                 )}
               </aside>
-
+              
+              {showSummary && (
+                <AISummaryPanel
+                  summary={summary}
+                  status={summaryStatus}
+                  error={summaryError}
+                />
+              )}
+              
               <div className="document-content">
                 <div
                   className="editing-content"
