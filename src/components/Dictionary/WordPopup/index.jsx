@@ -35,11 +35,14 @@ export default function WordPopup({ word, onClose, onSave, position }) {
         if (cancelled) return;
 
         const entry = data[0];
-        const meaning = entry.meanings[0];
 
-        setDefinition(
-          meaning?.definitions[0]?.definition || "No definition available.",
-        );
+        const dictionaryData = {
+          word: entry.word,
+          phonetics: entry.phonetics || [],
+          meanings: entry.meanings || [],
+        };
+
+        setDefinition(dictionaryData);
 
         const audioUrl = entry.phonetics?.find(
           (phonetic) => phonetic.audio,
@@ -65,14 +68,36 @@ export default function WordPopup({ word, onClose, onSave, position }) {
   }, [word]);
 
   function playAudio() {
-    if (audio) {
-      new Audio(audio).play();
-    } else {
+    window.speechSynthesis.cancel();
+
+    if (!audio) {
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = "en-GB";
+      window.speechSynthesis.speak(utterance);
+      return;
+    }
+
+    const audioPlayer = new Audio(
+      audio.startsWith("//") ? `https:${audio}` : audio,
+    );
+
+    let fallbackUsed = false;
+
+    function useSpeechSynthesis() {
+      if (fallbackUsed) return;
+      fallbackUsed = true;
+
       const utterance = new SpeechSynthesisUtterance(word);
       utterance.lang = "en-GB";
       window.speechSynthesis.speak(utterance);
     }
+
+    audioPlayer.onerror = useSpeechSynthesis;
+
+    audioPlayer.play().catch(useSpeechSynthesis);
   }
+
+  const firstDefinition = definition?.meanings?.[0]?.definitions?.[0];
 
   return (
     <div
@@ -98,7 +123,13 @@ export default function WordPopup({ word, onClose, onSave, position }) {
 
       {definition && (
         <>
-          <p className="word-definition">{definition}</p>
+          <p className="word-definition">
+            {firstDefinition?.definition || "No definition available."}
+          </p>
+
+          {firstDefinition?.example && (
+            <p className="word-example">Example: "{firstDefinition.example}"</p>
+          )}
 
           <div className="popup-actions">
             <button onClick={playAudio} className="listen-word">
