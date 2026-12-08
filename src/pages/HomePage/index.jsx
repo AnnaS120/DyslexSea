@@ -5,8 +5,26 @@ import { FaPencilAlt, FaTrash } from "react-icons/fa";
 import "./homepage.css";
 import SearchFiles from "../../components/SearchFiles";
 import FileSelection from "../../components/FileSelection";
+import FileColourSelector from "../../components/FileColourSelector";
+import { getFileColour } from "../../components/FileColourSelector/colours";
 
 const API_URL = "http://localhost:3000"
+
+async function updateFileColour(fileId, userId, colour) {
+  const response = await fetch(`${API_URL}/files/${encodeURIComponent(fileId)}/color`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ user_id: userId, color: colour }),
+  })
+
+  const data = await response.json().catch(() => ({}))
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not save the document colour. Please try again.")
+  }
+
+  return data
+}
 
 async function uploadFile(file, userId) {
   const formData = new FormData()
@@ -51,6 +69,8 @@ export default function HomePage() {
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState("")
   const [loadError, setLoadError] = useState("")
+  const [colourError, setColourError] = useState("")
+  const [colourChanges, setColourChanges] = useState({})
 
   const navigate = useNavigate();
 
@@ -73,6 +93,7 @@ export default function HomePage() {
               id: data.file_id,
               file: file,
               name: data.title ?? file.name,
+              colour: data.color ?? null,
               article: data
           }
 
@@ -128,6 +149,29 @@ export default function HomePage() {
     );
   }
 
+  function getItemColour(item) {
+    return item.id in colourChanges ? colourChanges[item.id] : item.colour
+  }
+
+  async function handleColourChange(item, colour) {
+    const userId = localStorage.getItem("user_id")
+    const id = item.id
+    const previousColour = getItemColour(item)
+
+    function setColour(newColour) {
+      setColourChanges((previous) => ({...previous, [id]: newColour}))
+    }
+
+    setColour(colour)
+    setColourError("")
+
+    try {
+      await updateFileColour(id, userId, colour)
+    } catch(err) {
+      setColour(previousColour)
+      setColourError(err.message)
+    }
+  }
   // Delete a doc
   function handleDelete(id) {
     const confirmDelete = window.confirm(
@@ -163,6 +207,7 @@ export default function HomePage() {
           id: record.file_id,
           file: null,              // the PDF itself isn't stored by the backend
           name: record.title,
+          colour: record.color ?? null,
           article: record,
         }))
 
@@ -211,6 +256,7 @@ export default function HomePage() {
       {uploading && <p className="upload-status">Uploading…</p>}
       {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
       {loadError && <p className="load-error" role="alert">{loadError}</p>}
+      {colourError && <p className="colour-error" role="alert">{colourError}</p>}
 
       <div className="existingDocs">
         <h1>Existing Documents</h1>
@@ -227,9 +273,21 @@ export default function HomePage() {
               (savedFile) => savedFile.id === item.id,
             );
 
+            const itemColour = getItemColour(item)
+            const colour = getFileColour(itemColour)
+
             return (
-              <div className="document-card" key={item.id}>
-                {/* Document preview */}
+              <div 
+                className={`document-card${colour ? " tinted" : ""}`} 
+                key={item.id}
+                style={
+                  colour 
+                    ? 
+                    { "--file-tint": colour.light, "--file-tint-dark": colour.dark }
+                  : undefined
+                }
+              >
+
                 <div className="document-preview">
                   {item.file?.type === "application/pdf" ? (
                     <iframe src={previewUrls[fileIndex]} title={item.name} />
@@ -247,6 +305,12 @@ export default function HomePage() {
                     {(item.file.size / 1024).toFixed(1)} KB
                   </span>
                 )}
+
+                <FileColourSelector 
+                  value={itemColour}
+                  fileName={item.name}
+                  onChange={(newColour) => handleColourChange(item, newColour)}
+                  />
 
                 <button
                   className="open-document-button"

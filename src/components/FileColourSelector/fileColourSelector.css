@@ -1,0 +1,39 @@
+.file-colour-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 12px 8px;
+}
+
+.file-colour-swatch {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--text-color);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.file-colour-swatch:hover {
+    transform: scale(1.1);
+}
+
+.file-colour-swatch.selected {
+    box-shadow: 0 0 0 3px #f2b84b;
+}
+
+.file-colour-swatch:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+.file-colour-none {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 13px;
+}

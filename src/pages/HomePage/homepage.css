@@ -34,13 +34,27 @@
   border-radius: 10px;
   overflow: hidden;
   text-align: center;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .document-card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+.document-card.tinted {
+  background-color: var(--file-tint);
+}
+
+body.dark-mode .document-card.tinted {
+  background-color: var(--file-tint-dark);
+}
+
+.colour-error {
+  color: #c44747;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
 .document-preview {
   height: 200px;
   background-color: var(--input-bg);

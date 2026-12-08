@@ -4,6 +4,8 @@ const { extractText } = require('../services/full_text_extractor');
 const { uploadFile } = require('../services/pdf_storage');
 const { generateSummary } = require('../AI/ai');
 
+const FILE_COLOURS = ['soft-blue', 'pale-yellow', 'soft-green', 'peach']
+
 async function index(req, res) {
     try {
         const { user_id } = req.query
@@ -110,8 +112,27 @@ async function destroy(req,res) {
     }
 }
 
+async function updateColor(req, res) {
+    try {
+        const { file_id } = req.params
+        const { user_id, color } = req.body
 
-module.exports = {index, createFileRecord, show, destroy}
+        if(!user_id) {
+            return res.status(400).json({ error: 'User ID is required' })
+        }
+
+        if (color !== null && !FILE_COLOURS.includes(color)) {
+            return res.status(400).json({error: 'Invalid colour' })
+        }
+
+        const file = await File.updateColor(file_id, user_id, color)
+        res.status(200).json(file)
+    } catch (err) {
+        res.status(404).json({ error: err.message})
+    }
+}
+
+module.exports = {index, createFileRecord, show, destroy, updateColor}
 
 
 
