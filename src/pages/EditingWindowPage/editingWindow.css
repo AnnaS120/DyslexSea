@@ -5,6 +5,10 @@
     padding: 20px;
 }
 
+.editing-window h1 {
+    margin: 30px 50px 20px 50px;
+    text-align: center;
+    font-size: 28px;
 .back-link {
     align-self: flex-start;
     display: inline-flex;
@@ -63,6 +67,8 @@ body.dark-mode .back-link {
 .editing-content {
     position: relative;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
     min-height: 300px;
     padding: 24px;
@@ -73,3 +79,5 @@ body.dark-mode .back-link {
     border: 2px solid var(--border-color);
     border-radius: 8px;
 }
+
+

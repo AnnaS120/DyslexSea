@@ -1,3 +1,7 @@
+/* .dictionary-layout {
+  padding: 20px;
+} */
+
 .dictionary-page {
   max-width: 1000px;
   margin: auto;
@@ -60,3 +64,4 @@
     grid-template-columns: 1fr;
   }
 }
+

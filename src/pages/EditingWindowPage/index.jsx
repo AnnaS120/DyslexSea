@@ -1,9 +1,12 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
+import BackLink from "../../components/BackLink";
+import { useState, useEffect, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useState, useEffect, useContext, useRef } from "react";
 
-import "./editingWindow.css";
+import WordPopup from "../../components/Dictionary/WordPopup";
 import PDFReader from "../../components/PDFReader";
 import Header from "../../components/Header";
 
@@ -16,6 +19,11 @@ import TextColourSelector from "../../components/TextColourSelector";
 import BackgroundColourSelector from "../../components/BackgroundColourSelector";
 import TextWidthSelector from "../../components/TextWidthSelector";
 import LineSpacingSelector from "../../components/LineSpacingSelector";
+import { DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
+import ViewToggle, {
+  VIEW_ORIGINAL,
+  VIEW_TEXT,
+} from "../../components/ViewToggle";
 import ViewToggle, { VIEW_ORIGINAL, VIEW_TEXT } from "../../components/ViewToggle";
 import SavePreferencesButton from "../../components/SavePreferencesButton";
 import ReadingRuler, {
@@ -69,6 +77,10 @@ export default function EditingWindow() {
   const title = file?.name ?? article?.title;
   // Only a freshly uploaded PDF is in memory; saved documents don't have the PDF on the frontend yet
   const localPdf = file && !isTextFile ? file : null;
+
+  // For dictionary functionality
+  const [selectedWord, setSelectedWord] = useState("");
+  const [popupPosition, setPopupPosition] = useState(null);
 
   useEffect(() => {
     if (isTextFile || fullText !== null || !article?.title) return;
@@ -139,17 +151,10 @@ export default function EditingWindow() {
     };
   }, [file, isTextFile]);
 
-  const backLink = (
-    <Link to="/" className="back-link">
-      <FaArrowLeft aria-hidden="true" />
-      Back to documents
-    </Link>
-  );
-
   if (!file && !article) {
     return (
       <div className="editing-window">
-        {backLink}
+        <BackLink />
         <h2>No document selected</h2>
       </div>
     );
@@ -176,7 +181,112 @@ export default function EditingWindow() {
     </p>
   );
 
+  // Dictionary functionality
+  function handleTextSelection() {
+    const selection = window.getSelection();
+    const selectedText = selection?.toString().trim();
+
+    if (!selectedText || !/^[a-zA-Z'-]+$/.test(selectedText)) {
+      setSelectedWord("");
+      setPopupPosition(null);
+      return;
+    }
+
+    const range = selection.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+
+    const popupWidth = 350;
+    const popupHeight = 250;
+
+    const left = Math.max(
+      15,
+      Math.min(rect.left, window.innerWidth - popupWidth - 15),
+    );
+
+    let top = rect.bottom + 10;
+
+    if (top + popupHeight > window.innerHeight) {
+      top = rect.top - popupHeight - 10;
+    }
+
+    top = Math.max(10, top);
+
+    setSelectedWord(selectedText);
+    setPopupPosition({ left, top });
+  }
+
+  function handleSaveWord(word, definition) {
+    console.log("Word ready to save:", { word, definition });
+    alert("Dictionary saving will be available once the backend is connected.");
+  }
+
   return (
+    <main>
+      <BackLink />
+      <div className="editing-window">
+        <ViewToggle value={viewMode} onChange={setViewMode} />
+
+        <h1>
+          Editing: <br /> {title}
+        </h1>
+
+        {viewMode === VIEW_ORIGINAL ? (
+          originalView
+        ) : (
+          <>
+            <div className="editing-toolbar">
+              <FontSelector value={font} onChange={setFont} />
+              <FontSizeSelector value={fontSize} onChange={setFontSize} />
+              <TextColourSelector
+                value={textColour}
+                onChange={setTextColour}
+                disabled={darkMode}
+              />
+              <BackgroundColourSelector
+                value={backgroundColour}
+                onChange={setBackgroundColour}
+                disabled={darkMode}
+              />
+              <TextWidthSelector value={textWidth} onChange={setTextWidth} />
+              <LineSpacingSelector
+                value={lineSpacing}
+                onChange={setLineSpacing}
+              />
+            </div>
+
+            <div
+              className="editing-content"
+              data-testid="editing-content"
+              // In dark mode the theme's colours override the chosen colours
+              onMouseUp={handleTextSelection}
+              onKeyUp={handleTextSelection}
+              style={{
+                fontFamily: font,
+                fontSize: `${fontSize}px`,
+                color: darkMode ? undefined : textColour,
+                backgroundColor: darkMode ? undefined : backgroundColour,
+                maxWidth: `${textWidth}ch`,
+                lineHeight: lineSpacing,
+              }}
+            >
+              {displayText}
+            </div>
+          </>
+        )}
+
+        {selectedWord && popupPosition && viewMode === VIEW_TEXT && (
+          <WordPopup
+            word={selectedWord}
+            position={popupPosition}
+            onClose={() => {
+              setSelectedWord("");
+              setPopupPosition(null);
+            }}
+            onSave={handleSaveWord}
+          />
+        )}
+      </div>
+    </main>
     <div className="editing-window">
       {backLink}
       <ViewToggle value={viewMode} onChange={setViewMode} />

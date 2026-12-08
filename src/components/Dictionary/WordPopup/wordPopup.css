@@ -1,0 +1,84 @@
+.word-popup {
+  position: fixed;
+  z-index: 1000;
+  width: min(350px, calc(100vw - 30px));
+  margin: 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  color: #10105d;
+  box-sizing: border-box;
+}
+
+.word-popup h3 {
+  font-size: 22px;
+  margin: 0 30px 12px 0;
+}
+
+.popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.word-definition {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.popup-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.listen-word {
+  background: #e5f5fa;
+  color: #176d89;
+}
+
+.save-word {
+  background: #10105d;
+  color: #ffffff;
+}
+
+.popup-error {
+  color: #c44747;
+  font-size: 14px;
+}
+
+body.dark-mode .word-popup {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .word-definition {
+  color: #cbd5e1;
+}
+
+body.dark-mode .popup-close {
+  color: #cbd5e1;
+}
