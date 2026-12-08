@@ -217,4 +217,27 @@ describe ('Files', () => {
     });
   })
 
+  describe('updatePreferences', () => {
+    const preferences = { font: 'Arial', fontSize: 18, lineSpacing: 1.5 };
+
+    it('should return the updated file with its preferences', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles, preferences }] });
+
+      const result = await Files.updatePreferences(1, 1, preferences);
+
+      expect(result).toBeInstanceOf(Files);
+      expect(result.preferences).toEqual(preferences);
+      expect(db.query).toHaveBeenCalledWith(
+        expect.stringContaining('UPDATE file_storage'),
+        [JSON.stringify(preferences), 1, 1]
+      );
+    });
+
+    it('should throw an Error when the file is not found', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
+
+      await expect(Files.updatePreferences(99, 1, preferences)).rejects.toThrow('Unable to locate paper');
+    });
+  })
+
 })
