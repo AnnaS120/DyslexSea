@@ -1,10 +1,30 @@
 const File = require('../models/Files')
-const {fetchDoiData, filterDoi} = require('../services/doi_extractor');
+const { fetchDoiData, filterDoi } = require('../services/doi_extractor');
 const { extractText } = require('../services/full_text_extractor');
 const { uploadFile } = require('../services/pdf_storage');
 const { generateSummary } = require('../AI/ai');
 
 const FILE_COLOURS = ['soft-blue', 'pale-yellow', 'soft-green', 'peach']
+const supabase = require('../database/supabase');
+
+
+// Generate a temporary URL for a PDF stored in Supabase
+async function getPdfUrl(pdfPath) {
+    if (!pdfPath) {
+        return null;
+    }
+
+    const { data, error } = await supabase.storage
+        .from('original_pdf')
+        .createSignedUrl(pdfPath, 60 * 60);
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data.signedUrl;
+}
+
 
 async function index(req, res) {
     try {
@@ -16,12 +36,19 @@ async function index(req, res) {
             })
         }
 
-        const files = await File.getAll(user_id)
+        const files = await File.getAll(user_id);
 
-        res.status(200).json(files)
+        const filesWithUrls = await Promise.all(
+            files.map(async (file) => ({
+                ...file,
+                pdf_url: await getPdfUrl(file.pdf_path)
+            }))
+        );
+
+        res.status(200).json(filesWithUrls);
 
     } catch (err) {
-        res.status(500).json({ error: err.message })
+        res.status(500).json({ error: err.message });
     }
 }
 
@@ -29,6 +56,18 @@ async function index(req, res) {
 const createFileRecord = async (req, res) => {
     try {
         const { user_id } = req.body;
+
+        if (!user_id) {
+            return res.status(400).json({
+                error: 'User ID is required'
+            });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({
+                error: 'PDF file is required'
+            });
+        }
 
         const pdfData = await extractText(req.file.buffer);
 
@@ -80,7 +119,12 @@ const createFileRecord = async (req, res) => {
 
         console.log("Saved to database:", result);
 
-        res.status(201).json(result);
+        const pdfUrl = await getPdfUrl(pdfPath);
+
+        res.status(201).json({
+            ...result,
+            pdf_url: pdfUrl
+        });
 
     } catch (error) {
         console.error(error.stack);
@@ -91,24 +135,46 @@ const createFileRecord = async (req, res) => {
     }
 };
 
-async function show(req,res) {
+
+async function show(req, res) {
     try {
-        let title = req.params.title
-        const file = await File.getOneByFileTitle(title)
-        res.status(200).json(file)
+        const title = req.params.title;
+        const file = await File.getOneByFileTitle(title);
+
+        if (!file) {
+            return res.status(404).json({
+                error: 'File not found'
+            });
+        }
+
+        const pdfUrl = await getPdfUrl(file.pdf_path);
+
+        res.status(200).json({
+            ...file,
+            pdf_url: pdfUrl
+        });
+
     } catch (err) {
-        res.status(404).json({error: err.message})
+        res.status(404).json({
+            error: err.message
+        });
     }
 }
 
-async function destroy(req,res) {
+
+async function destroy(req, res) {
     try {
-        const title = req.params.title
-        const file = await File.getOneByFileTitle(title)
-        const result = await file.destroy()
-        res.status(204).end()
+        const title = req.params.title;
+        const file = await File.getOneByFileTitle(title);
+
+        const result = await file.destroy();
+
+        res.status(204).end();
+
     } catch (err) {
-        res.status(404).json({error: err.message})
+        res.status(404).json({
+            error: err.message
+        });
     }
 }
 
@@ -133,6 +199,10 @@ async function updateColor(req, res) {
 }
 
 module.exports = {index, createFileRecord, show, destroy, updateColor}
+module.exports = { index, createFileRecord, show, destroy }
+
+
+module.exports = {index, createFileRecord, show, destroy}
 
 
 

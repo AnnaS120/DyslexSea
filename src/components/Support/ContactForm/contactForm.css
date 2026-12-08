@@ -103,3 +103,46 @@ body.dark-mode .contact-card textarea {
 body.dark-mode .contact-card textarea::placeholder {
   color: #aab4c3;
 }
+
+
+
+
+.message-success {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.success-icon {
+  color: #249b69;
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.message-success h2 {
+  color: #10105d;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.message-success p {
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  max-width: 450px;
+}
+
+.message-success .send-message-button {
+  width: 100%;
+}
+
+body.dark-mode .message-success h2 {
+  color: #f1f5f9;
+}
+
+body.dark-mode .message-success p {
+  color: #cbd5e1;
+}

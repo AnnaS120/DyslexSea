@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import "./dictionary.css";
+import { Link } from "react-router-dom";
+import BackLink from "../../components/BackLink";
 
 import SearchWords from "../../components/Dictionary/SearchWords";
 import WordCard from "../../components/Dictionary/WordCard/WordCard";
@@ -53,53 +55,58 @@ export default function Dictionary() {
   }
 
   return (
-    <main className="dictionary-page">
-      <div className="dictionary-heading">
-        <h1>My Dictionary</h1>
-        <p>Your personal collection of saved words.</p>
-      </div>
-
-      <SearchWords
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        onSearch={handleSearch}
-      />
-
-      <section className="dictionary-content">
-        <div className="dictionary-list-heading">
-          <h2>Saved vocabulary</h2>
-          <span>{filteredWords.length} words</span>
+    <main className="dictionary-layout">
+      <BackLink />
+      <div className="dictionary-page">
+        <div className="dictionary-heading">
+          <h1>My Dictionary</h1>
+          <p>Your personal collection of saved words.</p>
         </div>
 
-        {filteredWords.length > 0 ? (
-          <div className="dictionary-word-list">
-            {filteredWords.map((word) => (
-              <WordCard
-                key={word.id || word.word}
-                word={word}
-                onClick={() => handleSelectWord(word)}
-              />
-            ))}
+        <SearchWords
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          onSearch={handleSearch}
+        />
+
+        <section className="dictionary-content">
+          <div className="dictionary-list-heading">
+            <h2>Saved vocabulary</h2>
+            <span>{filteredWords.length} words</span>
           </div>
-        ) : (
-          <p className="dictionary-empty">
-            {submittedSearch
-              ? "No matching words found."
-              : "You haven't saved any words yet. Select a word in a document and add it to your dictionary."}
-          </p>
-        )}
 
-        {loading && <p className="dictionary-loading">Loading definition...</p>}
+          {filteredWords.length > 0 ? (
+            <div className="dictionary-word-list">
+              {filteredWords.map((word) => (
+                <WordCard
+                  key={word.id || word.word}
+                  word={word}
+                  onClick={() => handleSelectWord(word)}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="dictionary-empty">
+              {submittedSearch
+                ? "No matching words found."
+                : "You haven't saved any words yet. Select a word in a document and add it to your dictionary."}
+            </p>
+          )}
 
-        {error && <p className="dictionary-error">{error}</p>}
+          {loading && (
+            <p className="dictionary-loading">Loading definition...</p>
+          )}
 
-        {selectedWord && (
-          <WordDetails
-            word={selectedWord}
-            onClose={() => setSelectedWord(null)}
-          />
-        )}
-      </section>
+          {error && <p className="dictionary-error">{error}</p>}
+
+          {selectedWord && (
+            <WordDetails
+              word={selectedWord}
+              onClose={() => setSelectedWord(null)}
+            />
+          )}
+        </section>
+      </div>
     </main>
   );
 }

@@ -8,7 +8,7 @@ import FileSelection from "../../components/FileSelection";
 import FileColourSelector from "../../components/FileColourSelector";
 import { getFileColour } from "../../components/FileColourSelector/colours";
 
-const API_URL = "http://localhost:3000"
+const API_URL = "http://localhost:3000";
 
 async function updateFileColour(fileId, userId, colour) {
   const response = await fetch(`${API_URL}/files/${encodeURIComponent(fileId)}/color`, {
@@ -27,38 +27,41 @@ async function updateFileColour(fileId, userId, colour) {
 }
 
 async function uploadFile(file, userId) {
-  const formData = new FormData()
-  formData.append('file', file)
-  formData.append('user_id', userId)
-  console.log(typeof(formData.get("user_id")))
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("user_id", userId);
+
+  console.log(typeof formData.get("user_id"));
 
   const response = await fetch(`${API_URL}/files`, {
     method: "POST",
     body: formData,
-  })
+  });
 
-  const data = await response.json().catch(() => ({}))
+  const data = await response.json().catch(() => ({}));
 
-  console.log("Backend response:", data)
-  console.log("Response status:", response.status)
+  console.log("Backend response:", data);
+  console.log("Response status:", response.status);
 
   if (!response.ok) {
-    throw new Error(data.error || "Upload failed. Please try again")
+    throw new Error(data.error || "Upload failed. Please try again");
   }
 
-  return data
+  return data;
 }
 
 async function fetchFiles(userId) {
-  const response = await fetch(`${API_URL}/files?user_id=${encodeURIComponent(userId)}`)
+  const response = await fetch(
+    `${API_URL}/files?user_id=${encodeURIComponent(userId)}`,
+  );
 
-  const data = await response.json().catch(() => ({}))
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.error || "Could not load your documents.")
+    throw new Error(data.error || "Could not load your documents.");
   }
 
-  return data
+  return data;
 }
 
 export default function HomePage() {
@@ -71,23 +74,20 @@ export default function HomePage() {
   const [loadError, setLoadError] = useState("")
   const [colourError, setColourError] = useState("")
   const [colourChanges, setColourChanges] = useState({})
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [loadError, setLoadError] = useState("");
 
   const navigate = useNavigate();
 
   async function handleAdd(file) {
-      // Saved by the login page after a successful login
-      const userId = localStorage.getItem("user_id")
+    // Saved by the login page after a successful login
+    const userId = localStorage.getItem("user_id");
 
-      if (!userId) {
-          setUploadError("Please log in to upload documents.")
-          return null
-      }
-
-      try {
-          setUploading(true)
-          setUploadError("")
-
-          const data = await uploadFile(file, userId)
+    if (!userId) {
+      setUploadError("Please log in to upload documents.");
+      return null;
+    }
 
           const newFile = {
               id: data.file_id,
@@ -96,35 +96,47 @@ export default function HomePage() {
               colour: data.color ?? null,
               article: data
           }
+    try {
+      setUploading(true);
+      setUploadError("");
 
-          setFiles((previousFiles) => [...previousFiles, newFile])
+      const data = await uploadFile(file, userId);
 
-          return newFile
+      const newFile = {
+        id: data.file_id,
+        file: file,
+        name: data.title ?? file.name,
+        article: data,
+        pdfUrl: data.pdf_url,
+      };
 
-      } catch (err) {
-          console.log("Upload error:", err.message)
-          setUploadError(err.message)
+      setFiles((previousFiles) => [...previousFiles, newFile]);
 
-          return null
+      return newFile;
+    } catch (err) {
+      console.log("Upload error:", err.message);
+      setUploadError(err.message);
 
-      } finally {
-          setUploading(false)
-      }
+      return null;
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleAddAndOpen(file) {
-      const newFile = await handleAdd(file)
+    const newFile = await handleAdd(file);
 
-      if (!newFile) {
-          return
-      }
+    if (!newFile) {
+      return;
+    }
 
-      navigate(`/editing-window/${newFile.id}`, {
-          state: {
-              file: newFile.file,
-              article: newFile.article
-          }
-      })
+    navigate(`/editing-window/${newFile.id}`, {
+      state: {
+        file: newFile.file,
+        article: newFile.article,
+        pdfUrl: newFile.pdfUrl,
+      },
+    });
   }
 
   // Rename a doc
@@ -187,52 +199,56 @@ export default function HomePage() {
 
   // Load the logged-in user's saved documents when the page opens
   useEffect(() => {
-    const userId = localStorage.getItem("user_id")
+    const userId = localStorage.getItem("user_id");
 
     if (!userId) {
-      return
+      return;
     }
 
-    let cancelled = false
+    let cancelled = false;
 
     async function loadFiles() {
       try {
-        const records = await fetchFiles(userId)
+        const records = await fetchFiles(userId);
 
         if (cancelled) {
-          return
+          return;
         }
 
         const savedFiles = records.map((record) => ({
           id: record.file_id,
-          file: null,              // the PDF itself isn't stored by the backend
+          file: null,
           name: record.title,
           colour: record.color ?? null,
           article: record,
-        }))
+          pdfUrl: record.pdf_url,
+        }));
 
         // Keep anything uploaded while the list was still loading
         setFiles((previousFiles) => [
           ...savedFiles,
-          ...previousFiles.filter((item) => !savedFiles.some((saved) => saved.id === item.id)),
-        ])
+          ...previousFiles.filter(
+            (item) => !savedFiles.some((saved) => saved.id === item.id),
+          ),
+        ]);
       } catch (err) {
         if (!cancelled) {
-          setLoadError(err.message)
+          setLoadError(err.message);
         }
       }
     }
 
-    loadFiles()
+    loadFiles();
 
     return () => {
-      cancelled = true
-    }
-  }, [])
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
-    // Saved documents have no local file, so they get no preview
-    const urls = files.map((item) => (item.file ? URL.createObjectURL(item.file) : null));
+    const urls = files.map((item) =>
+      item.file ? URL.createObjectURL(item.file) : null,
+    );
 
     setPreviewUrls(urls);
 
@@ -257,6 +273,16 @@ export default function HomePage() {
       {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
       {loadError && <p className="load-error" role="alert">{loadError}</p>}
       {colourError && <p className="colour-error" role="alert">{colourError}</p>}
+      {uploadError && (
+        <p className="upload-error" role="alert">
+          {uploadError}
+        </p>
+      )}
+      {loadError && (
+        <p className="load-error" role="alert">
+          {loadError}
+        </p>
+      )}
 
       <div className="existingDocs">
         <h1>Existing Documents</h1>
@@ -275,6 +301,7 @@ export default function HomePage() {
 
             const itemColour = getItemColour(item)
             const colour = getFileColour(itemColour)
+            const pdfPreview = previewUrls[fileIndex] || item.pdfUrl;
 
             return (
               <div 
@@ -289,12 +316,10 @@ export default function HomePage() {
               >
 
                 <div className="document-preview">
-                  {item.file?.type === "application/pdf" ? (
-                    <iframe src={previewUrls[fileIndex]} title={item.name} />
+                  {pdfPreview ? (
+                    <iframe src={pdfPreview} title={item.name} />
                   ) : (
-                    <div className="file-placeholder">
-                      {item.file ? item.name.split(".").pop().toUpperCase() : "PDF"}
-                    </div>
+                    <div className="file-placeholder">PDF</div>
                   )}
                 </div>
 
@@ -316,7 +341,11 @@ export default function HomePage() {
                   className="open-document-button"
                   onClick={() =>
                     navigate(`/editing-window/${item.id}`, {
-                      state: { file: item.file, article: item.article },
+                      state: {
+                        file: item.file,
+                        article: item.article,
+                        pdfUrl: pdfPreview,
+                      },
                     })
                   }
                 >
