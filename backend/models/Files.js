@@ -97,7 +97,25 @@ class File {
         return response.rows.length > 0
     }
 
-        async destroy() {
+    static async updateDetails(user_id, file_id, title, color) {
+        const response = await db.query(
+            `UPDATE file_storage
+            SET color = $1, title = $2
+            WHERE user_id = $3 AND file_id = $4
+            RETURNING *;`,
+            [color, title, user_id, file_id]
+        );
+
+
+        if (response.rows.length === 0) {
+            throw new Error('User not found');
+        }
+
+        return response.rows[0];
+    }
+
+
+    async destroy() {
         try{
             let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',
             [this.title]

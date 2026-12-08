@@ -199,4 +199,50 @@ describe ('Files', () => {
     });
   })
 
+describe('updateDetails', () => {
+    it('should successfully update file title and color', async () => {
+        const updatedDetails = {
+            user_id: 4,
+            file_id: 3,
+            title: 'Updated paper title',
+            color: '#000000'
+        };
+
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: [updatedDetails]
+        });
+
+        const result = await Files.updateDetails(
+            4,
+            3,
+            updatedDetails.title,
+            updatedDetails.color
+        );
+
+        expect(result).toEqual(updatedDetails);
+        expect(result.user_id).toBe(4);
+        expect(result.file_id).toBe(3);
+        expect(result.title).toBe('Updated paper title');
+        expect(result.color).toBe('#000000');
+
+        expect(db.query).toHaveBeenCalledWith(
+            `UPDATE file_storage
+            SET color = $1, title = $2
+            WHERE user_id = $3 AND file_id = $4
+            RETURNING *;`,
+            ['#000000', 'Updated paper title', 4, 3]
+        );
+    });
+
+    it('should throw an error if the file is not found', async () => {
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: []
+        });
+
+        await expect(
+            Files.updateDetails(4, 3, 'Updated paper title', '#000000')
+        ).rejects.toThrow('User not found');
+    });
+});
+
 })

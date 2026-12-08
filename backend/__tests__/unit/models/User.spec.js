@@ -2,7 +2,7 @@ const User = require('../../../models/User')
 const db = require('../../../database/connect')
 
 describe ('User', () => {
-    beforeEach(() => jest.clearAllMocks())
+    beforeEach(() => jest.restoreAllMocks())
     afterAll(() => jest.resetAllMocks())
 
     describe('getOneById', () => {
@@ -83,4 +83,90 @@ describe ('User', () => {
             await expect(User.create(incompleteUserData)).rejects.toThrow('Email is missing')
         })
     })
+
+describe('updatePreferences', () => {
+    it('should successfully update user preferences', async () => {
+        const userPref = {
+            font: 'Arial',
+            fontSize: 22,
+            textColour: '#000000',
+            backgroundColour: '#FFFFFF',
+            textWidth: 70,
+            lineSpacing: 1.5
+        };
+
+        const updatedPreferences = {
+            preferences: userPref
+        };
+
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: [updatedPreferences]
+        });
+
+        const result = await User.updatePreferences(4, userPref);
+
+        expect(result).toEqual(updatedPreferences);
+        expect(result.preferences.font).toBe('Arial');
+
+        expect(db.query).toHaveBeenCalledWith(
+            `UPDATE user_account
+            SET preferences = $1
+            WHERE user_id = $2
+            RETURNING preferences;`,
+            [JSON.stringify(userPref), 4]
+        );
+    });
+
+    it('should throw an error if the user is not found', async () => {
+        const userPref = {
+            font: 'Arial',
+            fontSize: 22
+        };
+
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: []
+        });
+
+        await expect(
+            User.updatePreferences(4, userPref)
+        ).rejects.toThrow('User not found');
+    });
+});
+
+describe('getPreferences', () => {
+    it('retrieves someones preferences based on their user_id', async () => {
+            const userPref = {
+                font: 'Arial',
+                fontSize: 22,
+                textColour: '#000000',
+                backgroundColour: '#FFFFFF',
+                textWidth: 70,
+                lineSpacing: 1.5
+        };
+
+        const mockPreferences = {preferences: userPref};
+
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: [mockPreferences]
+        });
+
+        const result = await User.getPreferences(4);
+
+        expect(result).toEqual(mockPreferences);
+        expect(result.preferences.font).toBe('Arial');
+        expect(db.query).toHaveBeenCalledWith('SELECT preferences FROM user_account WHERE user_id = $1;',
+            [4])
+    })
+        
+    it('should throw an error if the user is not found', async () => {
+        jest.spyOn(db, 'query').mockResolvedValueOnce({
+            rows: []
+        });
+
+        await expect(
+            User.getPreferences(4)
+        ).rejects.toThrow('User not found');
+    });
+})
+
 })

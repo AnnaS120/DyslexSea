@@ -22,8 +22,8 @@ const path = require("path");
 
 app.get("/", (req, res) => {
     res.json({
-        name: "Learning difficulty Dan",
-        description: "Send help!!!!"
+        name: "UnFold",
+        description: "Welcome to your easy reading experience"
     })
 })
 

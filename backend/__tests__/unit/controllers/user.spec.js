@@ -249,5 +249,72 @@ describe('User controller', () => {
             });
                     
         })
+        describe('updatePreferences', () => {
+            const updatedPreferences = {
+                font: 'Arial',
+                fontSize: 22,
+                textColour: '#000000',
+                backgroundColour: '#FFFFFF',
+                textWidth: 70,
+                lineSpacing: 1.5
+            };
+
+            it('should successfully update preferences', async () => {
+                const mockReq = {
+                    params: {
+                        user_id: '4'
+                    },
+                    body: {
+                        preferences: updatedPreferences
+                    }
+                };
+
+                User.updatePreferences.mockResolvedValueOnce({
+                    preferences: updatedPreferences
+                });
+
+                await userController.updatePreferences(mockReq, mockRes);
+
+                expect(User.updatePreferences).toHaveBeenCalledWith(
+                    '4',
+                    updatedPreferences
+                );
+
+                expect(mockStatus).toHaveBeenCalledWith(200);
+                expect(mockJson).toHaveBeenCalledWith({
+                    preferences: updatedPreferences
+                });
+            });
+
+            it('should return 400 if update fails', async () => {
+                const mockReq = {
+                    params: {
+                        user_id: '4'
+                    },
+                    body: {
+                        preferences: updatedPreferences
+                    }
+                };
+
+                User.updatePreferences.mockRejectedValueOnce(
+                    new Error('User not found')
+                );
+
+                await userController.updatePreferences(mockReq, mockRes);
+
+                expect(User.updatePreferences).toHaveBeenCalledWith(
+                    '4',
+                    updatedPreferences
+                );
+
+                expect(mockStatus).toHaveBeenCalledWith(400);
+                expect(mockJson).toHaveBeenCalledWith({
+                    error: 'User not found'
+                });
+            });
+        });
+
+
+
     })
 })

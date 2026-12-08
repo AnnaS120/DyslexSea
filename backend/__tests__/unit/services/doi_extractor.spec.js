@@ -35,6 +35,35 @@ describe('fetchDoiData', () => {
         expect(global.fetch).toHaveBeenCalledWith(`https://api.crossref.org/works/doi/${mockDoi}`)
 
     })
+    it('should handle an unsuccessful HTTP response', async () => {
+    const mockDoi = '10.1007/s12035-020-02259-9';
+
+    global.fetch.mockResolvedValueOnce({
+        ok: false,
+        status: 404
+    });
+
+    const result = await fetchDoiData(mockDoi);
+
+    expect(result).toBeUndefined();
+
+    expect(global.fetch).toHaveBeenCalledWith(
+        `https://api.crossref.org/works/doi/${mockDoi}`
+    );
+});
+
+it('should handle a failed API request', async () => {
+    const mockDoi = '10.1007/s12035-020-02259-9';
+
+    global.fetch.mockRejectedValueOnce(
+        new Error('Network error')
+    );
+
+    const result = await fetchDoiData(mockDoi);
+
+    expect(result).toBeUndefined();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+});
 
 })
 
@@ -74,4 +103,5 @@ describe('filterDoi', () => {
             article_url: 'https://doi.org/10.1007/s12035-020-02259-9'
         })
     })
+    
 })
