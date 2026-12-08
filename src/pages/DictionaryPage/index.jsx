@@ -1,23 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import "./dictionary.css";
-import { Link } from "react-router-dom";
 import BackLink from "../../components/BackLink";
 
 import SearchWords from "../../components/Dictionary/SearchWords";
 import WordCard from "../../components/Dictionary/WordCard/WordCard";
 import WordDetails from "../../components/Dictionary/WordDetails/WordDetails";
+import { DictionaryContext } from "../../context/DictionaryContext";
 
 export default function Dictionary() {
   const [searchTerm, setSearchTerm] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
 
-  const [savedWords, setSavedWords] = useState([]);
+  const { savedWords } = useContext(DictionaryContext);
 
   const [selectedWord, setSelectedWord] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Filter and sort saved words alphabetically
   const filteredWords = savedWords
     .filter((item) =>
       item.word.toLowerCase().includes(submittedSearch.toLowerCase()),
@@ -28,30 +27,10 @@ export default function Dictionary() {
     setSubmittedSearch(value);
   }
 
-  // Fetch definition from API
-  async function handleSelectWord(word) {
-    try {
-      setLoading(true);
-      setError("");
-      setSelectedWord(null);
-
-      const response = await fetch(
-        `http://localhost:5000/api/dictionary/${encodeURIComponent(word.word)}`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Definition not found");
-      }
-
-      const data = await response.json();
-
-      setSelectedWord(data);
-    } catch (error) {
-      console.error("Error fetching definition:", error);
-      setError("Unable to load the definition. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+  function handleSelectWord(word) {
+    setError("");
+    setLoading(false);
+    setSelectedWord(word);
   }
 
   return (

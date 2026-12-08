@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   padding: 24px 4%;
-  background-color: #FFF8E8;
-  border-bottom: 1px solid #e5e0d5;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .logo {
