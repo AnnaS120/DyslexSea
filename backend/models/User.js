@@ -2,7 +2,7 @@ const db = require('../database/connect')
 
 class User {
 
-    constructor({user_id, name, password, email}) {
+    constructor({user_id, name, password, email, preferences}) {
         this.id = user_id
         this.name = name
         this.password = password
@@ -50,6 +50,19 @@ class User {
             WHERE user_id = $2
             RETURNING preferences;`,
             [JSON.stringify(preferences), user_id]
+        );
+
+        if (response.rows.length === 0) {
+            throw new Error('User not found');
+        }
+
+        return response.rows[0];
+    }
+
+    static async getPreferences(user_id) {
+        const response = await db.query(
+            'SELECT preferences FROM user_account WHERE user_id = $1;',
+            [user_id]
         );
 
         if (response.rows.length === 0) {

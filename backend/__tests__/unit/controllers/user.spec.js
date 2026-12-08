@@ -95,7 +95,15 @@ describe('User controller', () => {
                 id: 1,
                 username: 'user1',
                 password: 'hashed_password',
-                email: 'email10@email.com'
+                email: 'email10@email.com',
+                preferences: {
+                    font: 'Arial',
+                    fontSize: 22,
+                    textColour: '#000000',
+                    backgroundColour: '#FFFFFF',
+                    textWidth: 70,
+                    lineSpacing: 1.5
+                }
             };
 
             User.getOneByEmail.mockResolvedValueOnce(mockUser)
@@ -110,7 +118,9 @@ describe('User controller', () => {
             expect(mockStatus).toHaveBeenCalledWith(200);
             expect(mockJson).toHaveBeenCalledWith({
                 success: true,
-                message: 'User login successful'
+                message: 'User login successful',
+                user_id: mockUser.id,
+                preferences: mockUser.preferences
             });
         })
 
@@ -126,7 +136,15 @@ describe('User controller', () => {
                 id: 1,
                 username: 'user1',
                 password: 'hashed_password',
-                email: 'email10@email.com'
+                email: 'email10@email.com',
+                preferences: {
+                    font: 'Arial',
+                    fontSize: 22,
+                    textColour: '#000000',
+                    backgroundColour: '#FFFFFF',
+                    textWidth: 70,
+                    lineSpacing: 1.5
+                }
             };
 
             User.getOneByEmail.mockResolvedValueOnce(mockUser);

@@ -75,7 +75,9 @@ async function login(req, res) {
         if (match){
             res.status(200).json({
                 success: true,
-                message: 'User login successful'
+                message: 'User login successful',
+                user_id: user.id,
+                preferences: user.preferences ?? {}
             })
         } else {
             throw new Error('User could not be authenticated');
@@ -134,7 +136,22 @@ async function updatePreferences(req, res) {
     }
 }
 
+async function getPreferences(req, res) {
+    try {
+        const { user_id } = req.params;
+
+        const result = await User.getPreferences(user_id);
+
+        res.status(200).json(result);
+
+    } catch (error) {
+        res.status(404).json({
+            error: error.message
+        });
+    }
+}
+
 
 module.exports = {
-    register, login, getUserId, updatePreferences
+    register, login, getUserId, updatePreferences, getPreferences
 }              
