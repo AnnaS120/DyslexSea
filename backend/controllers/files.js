@@ -199,16 +199,6 @@ async function updateColor(req, res) {
 }
 
 module.exports = {index, createFileRecord, show, destroy, updateColor}
-module.exports = { index, createFileRecord, show, destroy }
-
-
-module.exports = {index, createFileRecord, show, destroy}
-
-
-
-
-
-
 
 // add to database
 
