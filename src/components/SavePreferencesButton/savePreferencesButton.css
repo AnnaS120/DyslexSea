@@ -1,0 +1,68 @@
+.save-preferences {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 220px;
+}
+
+.save-preferences-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: rgb(4, 4, 91);
+    border: 2px solid rgb(4, 4, 91);
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.save-preferences-button:hover:not(:disabled) {
+    background-color: #226496;
+    border-color: #226496;
+}
+
+body.dark-mode .save-preferences-button {
+    color: #121827;
+    background-color: #f2b84b;
+    border-color: #f2b84b;
+}
+
+body.dark-mode .save-preferences-button:hover:not(:disabled) {
+    background-color: #f5c96f;
+    border-color: #f5c96f;
+}
+
+.save-preferences-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.save-preferences-button:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+.save-preferences-message,
+.save-preferences-error {
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Reserve a line so the layout doesn't jump when the message appears */
+.save-preferences-message {
+    min-height: 1.5em;
+}
+
+.save-preferences-error {
+    color: #c0392b;
+}
+
+body.dark-mode .save-preferences-error {
+    color: #ff8a80;
+}

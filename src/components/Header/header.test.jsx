@@ -31,11 +31,21 @@ describe("Header component", () => {
     localStorage.clear();
   });
 
-  it("Displays a nav bar with three children", () => {
+  it("Displays a nav bar with four children", () => {
     const nav = screen.getByRole("navigation");
 
     expect(nav).toBeInTheDocument();
-    expect(nav.childNodes.length).toEqual(3);
+    expect(nav.childNodes.length).toEqual(4);
+  });
+
+  it("Has a Documents Library link that goes to the home page", async () => {
+    const library = screen.getByRole("link", { name: /documents library/i });
+    expect(library).toHaveAttribute("href", "/");
+
+    await userEvent.click(screen.getByText("Dictionary"));
+    await userEvent.click(library);
+
+    expect(window.location.pathname).toBe("/");
   });
 
   it("Changes location when a navlink is clicked", async () => {

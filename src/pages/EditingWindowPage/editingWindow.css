@@ -9,6 +9,31 @@
     margin: 30px 50px 20px 50px;
     text-align: center;
     font-size: 28px;
+.back-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: calc(4% - 20px);
+    font-size: 18px;
+    font-weight: 500;
+    color: rgb(4, 4, 91);
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+body.dark-mode .back-link {
+    color: var(--text-color);
+}
+
+.back-link:hover {
+    color: #3090da;
+}
+
+.back-link:focus-visible {
+    color: #3090da;
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
 }
 
 .original-file-message {
@@ -21,15 +46,26 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 28px 56px;
-    padding: 20px 24px;
+    gap: 30px;
+    padding: 10px 10px 20px;
     border: 2px solid rgb(4, 4, 91);
     border-radius: 8px;
-    margin-left: 50px;
-    margin-right: 50px;
+}
+
+.editing-toolbar .save-preferences {
+    margin-left: auto;
+}
+
+.reading-ruler-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    padding: 0 12px;
 }
 
 .editing-content {
+    position: relative;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
