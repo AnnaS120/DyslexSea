@@ -74,9 +74,6 @@ export default function HomePage() {
   const [loadError, setLoadError] = useState("")
   const [colourError, setColourError] = useState("")
   const [colourChanges, setColourChanges] = useState({})
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
-  const [loadError, setLoadError] = useState("");
 
   const navigate = useNavigate();
 
