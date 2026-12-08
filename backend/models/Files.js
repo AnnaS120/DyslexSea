@@ -97,6 +97,22 @@ class File {
         return response.rows.length > 0
     }
 
+    static async updateColor(file_id, user_id, color) {
+        const response = await db.query(
+            `UPDATE file_storage
+            SET color = $1
+            WHERE file_id = $2 AND user_id = $3 
+            RETURNING *;`,
+            [color, file_id, user_id]
+        )
+
+        if (response.rows.length != 1) {
+            throw new Error('Unable to locate paper')
+        }
+
+        return new File(response.rows[0])
+    }
+
         async destroy() {
         try{
             let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',

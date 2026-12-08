@@ -199,4 +199,22 @@ describe ('Files', () => {
     });
   })
 
+  describe('updateColor', () => {
+    it('should return the updated file', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles, color: 'soft-blue' }] });
+
+      const result = await Files.updateColor(1, 1, 'soft-blue');
+
+      expect(result).toBeInstanceOf(Files);
+      expect(result.color).toBe('soft-blue');
+      expect(db.query).toHaveBeenCalledWith(expect.stringContaining('UPDATE file_storage'), ['soft-blue', 1, 1]);
+    });
+
+    it('should throw an Error when the file is not found', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
+
+      await expect(Files.updateColor(99, 1, 'peach')).rejects.toThrow('Unable to locate paper');
+    });
+  })
+
 })
