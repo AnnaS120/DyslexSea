@@ -1,29 +1,14 @@
 const File = require('../models/Files')
 const { fetchDoiData, filterDoi } = require('../services/doi_extractor');
 const { extractText } = require('../services/full_text_extractor');
-const { uploadFile } = require('../services/pdf_storage');
+const { uploadFile, getPdfUrl } = require('../services/pdf_storage')
 const { generateSummary } = require('../AI/ai');
 
 const FILE_COLOURS = ['soft-blue', 'pale-yellow', 'soft-green', 'peach']
 const supabase = require('../database/supabase');
 
 
-// Generate a temporary URL for a PDF stored in Supabase
-async function getPdfUrl(pdfPath) {
-    if (!pdfPath) {
-        return null;
-    }
 
-    const { data, error } = await supabase.storage
-        .from('original_pdf')
-        .createSignedUrl(pdfPath, 60 * 60);
-
-    if (error) {
-        throw new Error(error.message);
-    }
-
-    return data.signedUrl;
-}
 
 
 async function index(req, res) {
@@ -48,9 +33,9 @@ async function index(req, res) {
         res.status(200).json(filesWithUrls);
 
     } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-}
+    console.error(err.stack)
+    res.status(500).json({ error: err.message });
+}}
 
 
 const createFileRecord = async (req, res) => {

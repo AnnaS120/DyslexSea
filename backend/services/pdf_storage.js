@@ -19,4 +19,21 @@ async function uploadFile(user_id, file) {
     return data.path
 }
 
-module.exports = { uploadFile }
+// Generate a temporary URL for a PDF stored in Supabase
+async function getPdfUrl(pdfPath) {
+    if (!pdfPath) {
+        return null;
+    }
+
+    const { data, error } = await supabase.storage
+        .from('original_pdf')
+        .createSignedUrl(pdfPath, 60 * 60);
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data.signedUrl;
+}
+
+module.exports = { uploadFile, getPdfUrl }

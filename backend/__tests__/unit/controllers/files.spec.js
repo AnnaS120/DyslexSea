@@ -5,13 +5,14 @@ const fileController = require('../../../controllers/files')
 
 const { extractText } = require('../../../services/full_text_extractor')
 const { fetchDoiData, filterDoi } = require('../../../services/doi_extractor')
-const { uploadFile } = require('../../../services/pdf_storage')
+const { uploadFile, getPdfUrl } = require('../../../services/pdf_storage')
 
 
 jest.mock('../../../services/full_text_extractor')
 jest.mock('../../../services/doi_extractor')
 jest.mock('../../../services/pdf_storage', () => ({
-    uploadFile: jest.fn()
+    uploadFile: jest.fn(),
+    getPdfUrl: jest.fn()
 }))
 
 jest.mock('../../../AI/ai', () => ({
@@ -47,11 +48,12 @@ const mockFiles = {
             article_url: 'https://doi.org/10.1007/s12035-020-02259-9',
             full_text: 'Example extracted PDF text',
             summary: null,
-            color: null
+            color: null,
+            pdf_path: '1/example-uuid.pdf'
 }
 
 
-const mockRes = { status: mockStatus };
+const mockRes = { status: mockStatus, json: mockJson };
 
 
 describe('File controller', () => {
@@ -60,22 +62,45 @@ describe('File controller', () => {
 
     describe('index', () => {
         it('should return files with a status code 200', async () => {
-        //const testFile = ['g1']
-        const mockReq = {
-            query: {
-                user_id: '1'
+            const mockReq = {
+                query: {
+                    user_id: '1'
+                }
             }
-        }
-        jest.spyOn(File, 'getAll').mockResolvedValueOnce(mockFiles)
 
-        await fileController.index(mockReq, mockRes)
+            const mockFile = {
+                ...mockFiles,
+                pdf_path: '1/example.pdf'
+            }
 
-        
-        expect(File.getAll).toHaveBeenCalledTimes(1)
-        expect(mockStatus).toHaveBeenCalledWith(200)
-        expect(mockJson).toHaveBeenCalledWith(mockFiles)
+            const mockUrl = 'https://example.com/paper.pdf'
+
+            File.getAll.mockResolvedValueOnce([mockFile])
+            getPdfUrl.mockResolvedValueOnce(mockUrl)
+
+            await fileController.index(mockReq, mockRes)
+
+            expect(File.getAll).toHaveBeenCalledTimes(1)
+            expect(getPdfUrl).toHaveBeenCalledWith('1/example.pdf')
+            expect(mockStatus).toHaveBeenCalledWith(200)
+            expect(mockJson).toHaveBeenCalledWith([
+                {
+                    ...mockFile,
+                    pdf_url: mockUrl
+                }
+            ])
         })
 
+        it('should return 400 if user_id is missing', async () => {
+             const mockReq = {query: {}}
+
+            await fileController.index(mockReq, mockRes)
+
+            expect(mockStatus).toHaveBeenCalledWith(400)
+            expect(mockJson).toHaveBeenCalledWith({error: 'User ID is required'})
+
+            expect(File.getAll).not.toHaveBeenCalled()
+        })
 
         it('should return an error upon failure', async () => {
 
@@ -98,7 +123,7 @@ describe('File controller', () => {
         let mockReq;
 
         beforeEach(() => {
-        const mockFiles = {
+        const mockFiles = [{
                 file_id: 1,
                 user_id: 1,
                 doi: '10.1007/s12035-020-02259-9',
@@ -112,7 +137,7 @@ describe('File controller', () => {
                 full_text: 'Example extracted PDF text',
                 summary: null,
                 color: null
-        }
+        }]
 
         mockReq = { params: { title: 'Example Research Article' } }
         });
@@ -366,4 +391,85 @@ describe('File controller', () => {
         })
     })
 })
+
+    describe('update', () => {
+        const existingDetails = {
+            uer_id: 4,
+            file_id: 3,
+            title: 'bitch',
+            color: '#8C92AC'
+        }
+        
+        const updatedDetails = {
+            user_id: 4,
+            file_id: 3,
+            title: 'update title',
+            color: '#000000'
+        }
+
+        const mockReq = {
+            params: {user_id: 4, file_id: 3},
+            body: {title: 'updated title', color: '#000000'}
+        }
+
+        it('should successfully update title and color', async () => {
+            const updatedDetails = {
+                title: 'Updated paper title',
+                color: '#FF0000'
+            };
+
+            const mockReq = {
+                params: {
+                    user_id: '4',
+                    file_id: '1'
+                },
+                body: {
+                    title: updatedDetails.title,
+                    color: updatedDetails.color
+                }
+            };
+
+            File.updateDetails.mockResolvedValueOnce(updatedDetails);
+
+            await fileController.update(mockReq, mockRes);
+
+            expect(File.updateDetails).toHaveBeenCalledWith(
+                '4',
+                '1',
+                updatedDetails.title,
+                updatedDetails.color
+            );
+
+            expect(mockStatus).toHaveBeenCalledWith(200);
+            expect(mockJson).toHaveBeenCalledWith(updatedDetails);
+        });
+
+        it('should return 400 if update fails',  async () => {
+            const mockReq = {
+                params: {
+                    user_id: '4',
+                    file_id: '1'
+                },
+                body: {
+                    title: 'update title',
+                    color: '#FF0000'
+                }
+            }
+            File.updateDetails.mockRejectedValueOnce(new Error('file not found'));
+
+            await fileController.update(mockReq, mockRes);
+
+            expect(File.updateDetails).toHaveBeenCalledWith(
+                '4',
+                '1',
+                'update title',
+                '#FF0000'
+
+            );
+
+            expect(mockStatus).toHaveBeenCalledWith(400);
+            expect(mockJson).toHaveBeenCalledWith({ error: 'file not found' });
+        })
+    })
+
 })
