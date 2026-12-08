@@ -198,7 +198,31 @@ async function updateColor(req, res) {
     }
 }
 
-module.exports = {index, createFileRecord, show, destroy, updateColor}
+async function updatePreferences(req, res) {
+    try {
+        const { file_id } = req.params
+        const { user_id, preferences } = req.body
+
+        if (!user_id) {
+            return res.status(400).json({ error: 'User ID is required' })
+        }
+
+        if (
+            !preferences ||
+            typeof preferences !== 'object' ||
+            Array.isArray(preferences)
+        ) {
+            return res.status(400).json({ error: 'Valid preferences are required' })
+        }
+
+        const file = await File.updatePreferences(file_id, user_id, preferences)
+        res.status(200).json({ preferences: file.preferences })
+    } catch (err) {
+        res.status(404).json({ error: err.message })
+    }
+}
+
+module.exports = {index, createFileRecord, show, destroy, updateColor, updatePreferences}
 
 // add to database
 

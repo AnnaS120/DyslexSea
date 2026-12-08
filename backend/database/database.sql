@@ -36,6 +36,7 @@ CREATE TABLE file_storage (
     color VARCHAR,
     pdf_path TEXT,
     original_filename TEXT,
+    preferences JSON,
     FOREIGN KEY (user_id) REFERENCES user_account(user_id),
     UNIQUE (user_id, doi)
 );

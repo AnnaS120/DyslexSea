@@ -1,7 +1,7 @@
 const db = require('../database/connect')
 
 class File {
-    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color, pdf_path, original_filename}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color, pdf_path, original_filename, preferences}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
@@ -17,6 +17,7 @@ class File {
         this.color = color
         this.pdf_path = pdf_path
         this.original_filename = original_filename
+        this.preferences = preferences
     }
 
     static async getAll(user_id) {
@@ -104,6 +105,22 @@ class File {
             WHERE file_id = $2 AND user_id = $3 
             RETURNING *;`,
             [color, file_id, user_id]
+        )
+
+        if (response.rows.length != 1) {
+            throw new Error('Unable to locate paper')
+        }
+
+        return new File(response.rows[0])
+    }
+
+    static async updatePreferences(file_id, user_id, preferences) {
+        const response = await db.query(
+            `UPDATE file_storage
+            SET preferences = $1
+            WHERE file_id = $2 AND user_id = $3
+            RETURNING *;`,
+            [JSON.stringify(preferences), file_id, user_id]
         )
 
         if (response.rows.length != 1) {

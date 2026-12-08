@@ -13,5 +13,6 @@ fileRouter.get('/:title', fileController.show)
 fileRouter.post('/', upload.single('file'), fileController.createFileRecord)
 fileRouter.patch('/:file_id/color', fileController.updateColor)
 fileRouter.delete('/:title', fileController.destroy)
+fileRouter.patch('/:file_id/preferences', fileController.updatePreferences)
 
 module.exports = fileRouter
