@@ -273,6 +273,123 @@ describe('File controller', () => {
         });
     })
 
+    describe('updateColor', () => {
+        it('should return a 200 status code and the updated file for a valid colour', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { user_id: '1', color: 'peach' } }
+        const updatedFile = new File({ ...mockFiles, color: 'peach' })
+
+        jest.spyOn(File, 'updateColor').mockResolvedValueOnce(updatedFile)
+
+        await fileController.updateColor(mockReq, mockRes)
+
+        expect(File.updateColor).toHaveBeenCalledWith('1', '1', 'peach')
+        expect(mockStatus).toHaveBeenCalledWith(200)
+        expect(mockJson).toHaveBeenCalledWith(updatedFile)
+        })
+
+        it('should allow null to clear the colour', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { user_id: '1', color: null } }
+        const updatedFile = new File(mockFiles)
+
+        jest.spyOn(File, 'updateColor').mockResolvedValueOnce(updatedFile)
+
+        await fileController.updateColor(mockReq, mockRes)
+
+        expect(File.updateColor).toHaveBeenCalledWith('1', '1', null)
+        expect(mockStatus).toHaveBeenCalledWith(200)
+        })
+
+        it('should return a 400 status code for an invalid colour', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { user_id: '1', color: 'purple' } }
+
+        jest.spyOn(File, 'updateColor')
+
+        await fileController.updateColor(mockReq, mockRes)
+
+        expect(File.updateColor).not.toHaveBeenCalled()
+        expect(mockStatus).toHaveBeenCalledWith(400)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'Invalid colour' })
+        })
+
+        it('should return a 400 status code if the user ID is missing', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { color: 'peach' } }
+
+        jest.spyOn(File, 'updateColor')
+
+        await fileController.updateColor(mockReq, mockRes)
+
+        expect(File.updateColor).not.toHaveBeenCalled()
+        expect(mockStatus).toHaveBeenCalledWith(400)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'User ID is required' })
+        })
+
+        it('should return a 404 status code if the file is not found', async () => {
+        const mockReq = { params: { file_id: '99' }, body: { user_id: '1', color: 'peach' } }
+
+        jest.spyOn(File, 'updateColor').mockRejectedValueOnce(new Error('Unable to locate paper'))
+
+        await fileController.updateColor(mockReq, mockRes)
+
+        expect(mockStatus).toHaveBeenCalledWith(404)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'Unable to locate paper' })
+        })
+    })
+
+    describe('updatePreferences', () => {
+        const preferences = { font: 'Arial', fontSize: 18, lineSpacing: 1.5 }
+
+        it('should return a 200 status code and the saved preferences', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { user_id: '1', preferences } }
+
+        jest.spyOn(File, 'updatePreferences').mockResolvedValueOnce({ ...mockFiles, preferences })
+
+        await fileController.updatePreferences(mockReq, mockRes)
+
+        expect(File.updatePreferences).toHaveBeenCalledWith('1', '1', preferences)
+        expect(mockStatus).toHaveBeenCalledWith(200)
+        expect(mockJson).toHaveBeenCalledWith({ preferences })
+        })
+
+        it('should return a 400 status code if the user ID is missing', async () => {
+        const mockReq = { params: { file_id: '1' }, body: { preferences } }
+
+        jest.spyOn(File, 'updatePreferences')
+
+        await fileController.updatePreferences(mockReq, mockRes)
+
+        expect(File.updatePreferences).not.toHaveBeenCalled()
+        expect(mockStatus).toHaveBeenCalledWith(400)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'User ID is required' })
+        })
+
+        it.each([
+            ['missing', undefined],
+            ['null', null],
+            ['a string', 'Arial'],
+            ['an array', ['Arial']],
+        ])('should return a 400 status code if preferences are %s', async (_label, value) => {
+        const mockReq = { params: { file_id: '1' }, body: { user_id: '1', preferences: value } }
+
+        jest.spyOn(File, 'updatePreferences')
+
+        await fileController.updatePreferences(mockReq, mockRes)
+
+        expect(File.updatePreferences).not.toHaveBeenCalled()
+        expect(mockStatus).toHaveBeenCalledWith(400)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'Valid preferences are required' })
+        })
+
+        it('should return a 404 status code if the file is not found', async () => {
+        const mockReq = { params: { file_id: '99' }, body: { user_id: '1', preferences } }
+
+        jest.spyOn(File, 'updatePreferences').mockRejectedValueOnce(new Error('Unable to locate paper'))
+
+        await fileController.updatePreferences(mockReq, mockRes)
+
+        expect(mockStatus).toHaveBeenCalledWith(404)
+        expect(mockJson).toHaveBeenCalledWith({ error: 'Unable to locate paper' })
+        })
+    })
 })
 
     describe('update', () => {

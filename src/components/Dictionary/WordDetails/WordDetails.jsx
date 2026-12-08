@@ -1,4 +1,3 @@
-
 import React from "react";
 import { FaVolumeUp, FaTimes } from "react-icons/fa";
 import "./wordDetails.css";
@@ -6,20 +5,38 @@ import "./wordDetails.css";
 export default function WordDetails({ word, onClose }) {
   if (!word) return null;
 
-  const phonetic =
-    word.phonetics?.find((item) => item.text)?.text || "";
+  const phonetic = word.phonetics?.find((item) => item.text)?.text || "";
 
-  const audioUrl =
-    word.phonetics?.find((item) => item.audio)?.audio || "";
+  const audioUrl = word.phonetics?.find((item) => item.audio)?.audio || "";
 
   function handlePlayAudio() {
-    if (audioUrl) {
-      const audio = new Audio(audioUrl);
+    window.speechSynthesis.cancel();
 
-      audio.play().catch((error) => {
-        console.error("Audio playback failed:", error);
-      });
+    if (!audioUrl) {
+      const utterance = new SpeechSynthesisUtterance(word.word);
+      utterance.lang = "en-GB";
+      window.speechSynthesis.speak(utterance);
+      return;
     }
+
+    const audio = new Audio(
+      audioUrl.startsWith("//") ? `https:${audioUrl}` : audioUrl,
+    );
+
+    let fallbackUsed = false;
+
+    function useSpeechSynthesis() {
+      if (fallbackUsed) return;
+      fallbackUsed = true;
+
+      const utterance = new SpeechSynthesisUtterance(word.word);
+      utterance.lang = "en-GB";
+      window.speechSynthesis.speak(utterance);
+    }
+
+    audio.onerror = useSpeechSynthesis;
+
+    audio.play().catch(useSpeechSynthesis);
   }
 
   return (
@@ -36,14 +53,9 @@ export default function WordDetails({ word, onClose }) {
 
       {phonetic && <p className="phonetic">{phonetic}</p>}
 
-      {audioUrl && (
-        <button
-          className="pronunciation-button"
-          onClick={handlePlayAudio}
-        >
-          <FaVolumeUp /> Listen
-        </button>
-      )}
+      <button className="pronunciation-button" onClick={handlePlayAudio}>
+        <FaVolumeUp /> Listen
+      </button>
 
       {word.meanings?.map((meaning, index) => (
         <div key={index} className="word-meaning">
@@ -54,9 +66,7 @@ export default function WordDetails({ word, onClose }) {
               <p>{definition.definition}</p>
 
               {definition.example && (
-                <p className="word-example">
-                  Example: "{definition.example}"
-                </p>
+                <p className="word-example">Example: "{definition.example}"</p>
               )}
             </div>
           ))}

@@ -199,50 +199,45 @@ describe ('Files', () => {
     });
   })
 
-describe('updateDetails', () => {
-    it('should successfully update file title and color', async () => {
-        const updatedDetails = {
-            user_id: 4,
-            file_id: 3,
-            title: 'Updated paper title',
-            color: '#000000'
-        };
+  describe('updateColor', () => {
+    it('should return the updated file', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles, color: 'soft-blue' }] });
 
-        jest.spyOn(db, 'query').mockResolvedValueOnce({
-            rows: [updatedDetails]
-        });
+      const result = await Files.updateColor(1, 1, 'soft-blue');
 
-        const result = await Files.updateDetails(
-            4,
-            3,
-            updatedDetails.title,
-            updatedDetails.color
-        );
-
-        expect(result).toEqual(updatedDetails);
-        expect(result.user_id).toBe(4);
-        expect(result.file_id).toBe(3);
-        expect(result.title).toBe('Updated paper title');
-        expect(result.color).toBe('#000000');
-
-        expect(db.query).toHaveBeenCalledWith(
-            `UPDATE file_storage
-            SET color = $1, title = $2
-            WHERE user_id = $3 AND file_id = $4
-            RETURNING *;`,
-            ['#000000', 'Updated paper title', 4, 3]
-        );
+      expect(result).toBeInstanceOf(Files);
+      expect(result.color).toBe('soft-blue');
+      expect(db.query).toHaveBeenCalledWith(expect.stringContaining('UPDATE file_storage'), ['soft-blue', 1, 1]);
     });
 
-    it('should throw an error if the file is not found', async () => {
-        jest.spyOn(db, 'query').mockResolvedValueOnce({
-            rows: []
-        });
+    it('should throw an Error when the file is not found', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
 
-        await expect(
-            Files.updateDetails(4, 3, 'Updated paper title', '#000000')
-        ).rejects.toThrow('User not found');
+      await expect(Files.updateColor(99, 1, 'peach')).rejects.toThrow('Unable to locate paper');
     });
-});
+  })
+
+  describe('updatePreferences', () => {
+    const preferences = { font: 'Arial', fontSize: 18, lineSpacing: 1.5 };
+
+    it('should return the updated file with its preferences', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles, preferences }] });
+
+      const result = await Files.updatePreferences(1, 1, preferences);
+
+      expect(result).toBeInstanceOf(Files);
+      expect(result.preferences).toEqual(preferences);
+      expect(db.query).toHaveBeenCalledWith(
+        expect.stringContaining('UPDATE file_storage'),
+        [JSON.stringify(preferences), 1, 1]
+      );
+    });
+
+    it('should throw an Error when the file is not found', async () => {
+      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
+
+      await expect(Files.updatePreferences(99, 1, preferences)).rejects.toThrow('Unable to locate paper');
+    });
+  })
 
 })

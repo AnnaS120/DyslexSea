@@ -3,9 +3,16 @@ import { useLocation, useNavigate } from "react-router-dom";
 import BackLink from "../../components/BackLink";
 import WordPopup from "../../components/Dictionary/WordPopup";
 import PDFReader from "../../components/PDFReader";
+import {
+  FaAngleDoubleUp,
+  FaAngleDoubleDown,
+  FaAngleDoubleLeft,
+  FaAngleDoubleRight,
+} from "react-icons/fa";
 
 import "./editingWindow.css";
 import { ThemeContext } from "../../context/ThemeContext";
+import { DictionaryContext } from "../../context/DictionaryContext";
 
 import FontSelector from "../../components/FontSelector";
 import FontSizeSelector from "../../components/FontSizeSelector";
@@ -66,6 +73,8 @@ export default function EditingWindow() {
   const [viewMode, setViewMode] = useState(VIEW_TEXT);
   const [readingRulerOn, setReadingRulerOn] = useState(false);
   const [snapToLine, setSnapToLine] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [rulerToolbarOpen, setRulerToolbarOpen] = useState(true);
 
   const readingRulerRef = useRef(null);
 
@@ -75,6 +84,8 @@ export default function EditingWindow() {
 
   const [selectedWord, setSelectedWord] = useState("");
   const [popupPosition, setPopupPosition] = useState(null);
+
+  const { addWord } = useContext(DictionaryContext);
 
   useEffect(() => {
     if (isTextFile || fullText !== null || !article?.title) return;
@@ -179,6 +190,8 @@ export default function EditingWindow() {
     </p>
   );
 
+  //Dictionary feature
+
   function handleTextSelection() {
     const selection = window.getSelection();
     const selectedText = selection?.toString().trim();
@@ -213,8 +226,9 @@ export default function EditingWindow() {
   }
 
   function handleSaveWord(word, definition) {
-    console.log("Word ready to save:", { word, definition });
-    alert("Dictionary saving will be available once the backend is connected.");
+    addWord(word, definition);
+    setSelectedWord("");
+    setPopupPosition(null);
   }
 
   return (
@@ -224,83 +238,154 @@ export default function EditingWindow() {
       <div className="editing-window">
         <ViewToggle value={viewMode} onChange={setViewMode} />
 
-        <h1>
-          Editing: <br /> {title}
-        </h1>
+        <h1>{title}</h1>
 
         {viewMode === VIEW_ORIGINAL ? (
           originalView
         ) : (
           <>
-            <div className="editing-toolbar">
-              <FontSelector value={font} onChange={setFont} />
-              <FontSizeSelector value={fontSize} onChange={setFontSize} />
-              <TextColourSelector
-                value={textColour}
-                onChange={setTextColour}
-                disabled={darkMode}
-              />
-              <BackgroundColourSelector
-                value={backgroundColour}
-                onChange={setBackgroundColour}
-                disabled={darkMode}
-              />
-              <TextWidthSelector value={textWidth} onChange={setTextWidth} />
-              <LineSpacingSelector
-                value={lineSpacing}
-                onChange={setLineSpacing}
-              />
-              <SavePreferencesButton
-                onSave={handleSavePreferences}
-                status={saveStatus}
-                error={saveError}
-              />
-            </div>
+            <div
+              className={`editing-workspace ${
+                sidebarCollapsed ? "sidebar-is-collapsed" : ""
+              }`}
+            >
+              <aside
+                className={`editing-sidebar ${
+                  sidebarCollapsed ? "collapsed" : ""
+                }`}
+              >
+                <div className="sidebar-heading">
+                  {!sidebarCollapsed && <h2>Settings</h2>}
 
-            <div className="reading-ruler-controls">
-              <ReadingRulerToggle
-                checked={readingRulerOn}
-                onChange={setReadingRulerOn}
-              />
+                  <button
+                    className="sidebar-toggle"
+                    onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                    aria-label={
+                      sidebarCollapsed ? "Expand settings" : "Collapse settings"
+                    }
+                    title={
+                      sidebarCollapsed ? "Expand settings" : "Collapse settings"
+                    }
+                  >
+                    {sidebarCollapsed ? (
+                      <FaAngleDoubleRight />
+                    ) : (
+                      <FaAngleDoubleLeft />
+                    )}
+                  </button>
+                </div>
 
-              <ReadingRulerToggle
-                label="Snap to line"
-                checked={snapToLine}
-                onChange={setSnapToLine}
-                disabled={!readingRulerOn}
-              />
+                {!sidebarCollapsed && (
+                  <div className="sidebar-settings">
+                    <div className="editing-toolbar">
+                      <FontSelector value={font} onChange={setFont} />
+                      <FontSizeSelector
+                        value={fontSize}
+                        onChange={setFontSize}
+                      />
+                      <TextColourSelector
+                        value={textColour}
+                        onChange={setTextColour}
+                        disabled={darkMode}
+                      />
+                      <BackgroundColourSelector
+                        value={backgroundColour}
+                        onChange={setBackgroundColour}
+                        disabled={darkMode}
+                      />
+                      <TextWidthSelector
+                        value={textWidth}
+                        onChange={setTextWidth}
+                      />
+                      <LineSpacingSelector
+                        value={lineSpacing}
+                        onChange={setLineSpacing}
+                      />
+                    </div>
 
-              <ReadingRulerLineButtons
-                onPrevious={() => readingRulerRef.current?.previousLine()}
-                onNext={() => readingRulerRef.current?.nextLine()}
-                disabled={!readingRulerOn || !snapToLine}
-              />
+                    <div className="sidebar-save">
+                      <SavePreferencesButton
+                        onSave={handleSavePreferences}
+                        status={saveStatus}
+                        error={saveError}
+                      />
+                    </div>
+                  </div>
+                )}
+              </aside>
+
+              <div className="document-content">
+                <div
+                  className="editing-content"
+                  data-testid="editing-content"
+                  onMouseUp={handleTextSelection}
+                  onKeyUp={handleTextSelection}
+                  style={{
+                    fontFamily: font,
+                    fontSize: `${fontSize}px`,
+                    color: darkMode ? undefined : textColour,
+                    backgroundColor: darkMode ? undefined : backgroundColour,
+                    maxWidth: `${textWidth}ch`,
+                    lineHeight: lineSpacing,
+                  }}
+                >
+                  {displayText}
+
+                  {readingRulerOn && (
+                    <ReadingRuler
+                      ref={readingRulerRef}
+                      snapToLine={snapToLine}
+                      lineHeight={fontSize * lineSpacing}
+                      baseColour={darkMode ? undefined : backgroundColour}
+                    />
+                  )}
+                </div>
+              </div>
             </div>
 
             <div
-              className="editing-content"
-              data-testid="editing-content"
-              onMouseUp={handleTextSelection}
-              onKeyUp={handleTextSelection}
-              style={{
-                fontFamily: font,
-                fontSize: `${fontSize}px`,
-                color: darkMode ? undefined : textColour,
-                backgroundColor: darkMode ? undefined : backgroundColour,
-                maxWidth: `${textWidth}ch`,
-                lineHeight: lineSpacing,
-              }}
+              className={`reading-ruler-toolbar ${
+                sidebarCollapsed ? "sidebar-collapsed" : ""
+              } ${rulerToolbarOpen ? "open" : "collapsed"}`}
             >
-              {displayText}
+              <div className="ruler-toolbar-content">
+                <div className="ruler-control">
+                  <ReadingRulerToggle
+                    checked={readingRulerOn}
+                    onChange={setReadingRulerOn}
+                  />
+                </div>
 
-              {readingRulerOn && (
-                <ReadingRuler
-                  ref={readingRulerRef}
-                  snapToLine={snapToLine}
-                  lineHeight={fontSize * lineSpacing}
-                  baseColour={darkMode ? undefined : backgroundColour}
-                />
-              )}
+                <div className="ruler-control">
+                  <ReadingRulerToggle
+                    label="Snap to line"
+                    checked={snapToLine}
+                    onChange={setSnapToLine}
+                    disabled={!readingRulerOn}
+                  />
+                </div>
+
+                <div className="ruler-navigation">
+                  <ReadingRulerLineButtons
+                    onPrevious={() => readingRulerRef.current?.previousLine()}
+                    onNext={() => readingRulerRef.current?.nextLine()}
+                    disabled={!readingRulerOn || !snapToLine}
+                  />
+                </div>
+              </div>
+
+              <button
+                className="ruler-toolbar-toggle"
+                onClick={() => setRulerToolbarOpen(!rulerToolbarOpen)}
+                aria-label={
+                  rulerToolbarOpen
+                    ? "Collapse reading tools"
+                    : "Expand reading tools"
+                }
+                aria-expanded={rulerToolbarOpen}
+              >
+                {rulerToolbarOpen ? <FaAngleDoubleDown /> : <FaAngleDoubleUp />}
+              </button>
             </div>
           </>
         )}
