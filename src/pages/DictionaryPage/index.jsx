@@ -1,6 +1,6 @@
 import React, { useState, useContext } from "react";
 import "./dictionary.css";
-import BackLink from "../../components/BackLink";
+import BackLink from "../../components/Backlink";
 
 import SearchWords from "../../components/Dictionary/SearchWords";
 import WordCard from "../../components/Dictionary/WordCard/WordCard";
