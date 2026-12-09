@@ -10,20 +10,26 @@ import { getFileColour } from "../../components/FileColourSelector/colours";
 
 const API_URL = "http://localhost:3000";
 
-async function updateFileColour(fileId, userId, colour) {
-  const response = await fetch(`${API_URL}/files/${encodeURIComponent(fileId)}/color`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ user_id: userId, color: colour }),
-  })
+async function updateFileDetails(fileId, userId, title, colour) {
+    const response = await fetch(
+        `${API_URL}/files/${encodeURIComponent(userId)}/${encodeURIComponent(fileId)}`,
+        {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                title: title,
+                color: colour
+            })
+        }
+    );
 
-  const data = await response.json().catch(() => ({}))
+    const data = await response.json().catch(() => ({}));
 
-  if (!response.ok) {
-    throw new Error(data.error || "Could not save the document colour. Please try again.")
-  }
+    if (!response.ok) {
+        throw new Error(data.error || "Could not update the document.");
+    }
 
-  return data
+    return data;
 }
 
 async function uploadFile(file, userId) {
@@ -86,13 +92,7 @@ export default function HomePage() {
       return null;
     }
 
-          const newFile = {
-              id: data.file_id,
-              file: file,
-              name: data.title ?? file.name,
-              colour: data.color ?? null,
-              article: data
-          }
+
     try {
       setUploading(true);
       setUploadError("");
@@ -175,7 +175,7 @@ export default function HomePage() {
     setColourError("")
 
     try {
-      await updateFileColour(id, userId, colour)
+      await updateFileDetails(id, userId, item.name, colour)
     } catch(err) {
       setColour(previousColour)
       setColourError(err.message)

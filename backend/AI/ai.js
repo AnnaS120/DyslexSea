@@ -3,7 +3,7 @@ const path = require('path');
 
 async function generateSummary(title, full_text) {
     return new Promise((resolve, reject) => {
-        const python = spawn('python', [
+        const python = spawn('python3', [
             path.join(__dirname, 'rag.py')
         ]);
 

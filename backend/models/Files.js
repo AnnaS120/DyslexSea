@@ -98,20 +98,20 @@ class File {
         return response.rows.length > 0
     }
 
-    static async updateColor(file_id, user_id, color) {
+    static async updateDetails(user_id, file_id, title, color) {
         const response = await db.query(
             `UPDATE file_storage
-            SET color = $1
-            WHERE file_id = $2 AND user_id = $3 
+            SET color = $1, title = $2
+            WHERE user_id = $3 AND file_id = $4
             RETURNING *;`,
-            [color, file_id, user_id]
-        )
+            [color, title, user_id, file_id]
+        );
 
-        if (response.rows.length != 1) {
-            throw new Error('Unable to locate paper')
+        if (response.rows.length === 0) {
+            throw new Error('file not found');
         }
 
-        return new File(response.rows[0])
+        return response.rows[0];
     }
 
     static async updatePreferences(file_id, user_id, preferences) {

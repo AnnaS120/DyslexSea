@@ -11,8 +11,8 @@ const upload = multer({
 fileRouter.get('/', fileController.index)
 fileRouter.get('/:title', fileController.show)
 fileRouter.post('/', upload.single('file'), fileController.createFileRecord)
-fileRouter.patch('/:file_id/color', fileController.updateColor)
-fileRouter.delete('/:title', fileController.destroy)
 fileRouter.patch('/:file_id/preferences', fileController.updatePreferences)
+fileRouter.patch('/:user_id/:file_id', fileController.update)
+fileRouter.delete('/:title', fileController.destroy)
 
 module.exports = fileRouter
