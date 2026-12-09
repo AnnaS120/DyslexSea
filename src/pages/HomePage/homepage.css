@@ -1,20 +1,11 @@
 .main{
+  margin-top: 0;
   margin-bottom: 4%;
-}
-.uploadNew {
-  text-align: center;
-  margin-top: 1% !important;
-  
-}
-
-.uploadNew h1 {
-  margin-bottom: 1.5%;
-  color: var(--text-color);
 }
 
 .existingDocs h1 {
   text-align: center;
-  margin-top: 7%;
+  margin-top: 4.5%;
   margin-bottom: 1.5%;
   color: var(--text-color);
 }
@@ -30,15 +21,15 @@
 .document-card {
   background-color: var(--card-bg);
   color: var(--text-color);
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(128, 128, 128, 0.415);
   border-radius: 10px;
   overflow: hidden;
   text-align: center;
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.document-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+dark.mode .document-card {
+  border: 1px solid var(--border-color);
 }
 
 .document-card.tinted {
@@ -88,13 +79,13 @@ body.dark-mode .document-card.tinted {
 
 /* Open doc button */
 .open-document-button {
-  width: 80%;
-  padding: 10px;
+  width: 75%;
+  padding: 12px;
   margin-top: 10px;
   border: none;
   border-radius: 12px;
-  background-color: #3090da;
-  color: white;
+  background-color: #8A4FC8;
+  color: #FFFFFF;
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
@@ -102,7 +93,8 @@ body.dark-mode .document-card.tinted {
 }
 
 .open-document-button:hover {
-  background-color: #193a9e;
+  background-color: #4e117d;
+  color: #FFFFFF;
 }
 
 .document-actions {

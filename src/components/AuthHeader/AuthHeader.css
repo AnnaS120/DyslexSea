@@ -1,15 +1,11 @@
 .header {
     display: flex;
     align-items: center;
-    padding: 24px 4%;
-    background-color: #FFF8E8;
-    border-bottom: 1px solid #e5e0d5;
 }
 
 .logo {
     font-size: 35px;
     font-weight: 800;
-    color: rgb(4, 4, 91);
     text-decoration: none;
     letter-spacing: -1.5px;
 }

@@ -19,7 +19,7 @@ export default function Header() {
     <>
       <header className="header">
         <NavLink to="/" className="logo">
-          UnFold
+          Unfold
         </NavLink>
 
         <nav className="nav-links">
@@ -28,7 +28,7 @@ export default function Header() {
             <IoDocuments className="nav-icon" />
             <span>Documents Library</span>
           </NavLink>
-          
+
           <NavLink to="/dictionary" className="nav-item">
             <FaBookOpen className="nav-icon" />
             <span>Dictionary</span>
@@ -39,7 +39,12 @@ export default function Header() {
             <span>Support</span>
           </NavLink>
 
-          <NavLink to="/login" replace className="nav-item" onClick={handleLogout}>
+          <NavLink
+            to="/login"
+            replace
+            className="nav-item"
+            onClick={handleLogout}
+          >
             <FiLogOut className="nav-icon" />
             <span>Logout</span>
           </NavLink>

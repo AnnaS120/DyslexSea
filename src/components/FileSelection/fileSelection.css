@@ -1,12 +1,17 @@
 
 .uploadNew {
   text-align: center;
-  margin-top: 2%;
+  margin-top: 1%;
 }
 
 .uploadNew h1 {
-  margin-bottom: 20px;
   color: var(--text-color);
+}
+
+.uploadNew p {
+  color: #777;
+  font-size: 18px;
+  margin-bottom: 2%;
 }
 
 
@@ -16,7 +21,7 @@
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
-  background-color: #3090da;
+  background-color: #8A4FC8;
   color: white;
   border-radius: 9px;
   font-size: 16px;
@@ -24,6 +29,9 @@
   cursor: pointer;
 }
 
+.upload-button:hover {
+  background-color: #4e117d;
+}
 
 .modal-overlay {
   position: fixed;
@@ -67,8 +75,12 @@
 
 .upload-modal .file-icon {
   font-size: 42px;
-  color: #3090da;
+  color: #2E0352;
   margin-bottom: 15px;
+}
+
+.dark-mode .upload-modal .file-icon {
+  color: var(--text-color);
 }
 
 
@@ -101,7 +113,12 @@
 }
 
 .upload-modal .add-open-button {
-  background: #3090da;
+  background: #8A4FC8;
+  color: white;
+}
+
+.upload-modal .add-open-button:hover{
+  background: #4e117d;
   color: white;
 }
 
