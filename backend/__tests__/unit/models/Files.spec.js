@@ -199,23 +199,42 @@ describe ('Files', () => {
     });
   })
 
-  describe('updateColor', () => {
-    it('should return the updated file', async () => {
-      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [{ ...mockFiles, color: 'soft-blue' }] });
+  describe('updateDetails', () => {
+      it('should return the updated file', async () => {
+          const updatedDetails = {
+              ...mockFiles,
+              title: 'Updated paper title',
+              color: 'soft-blue'
+          };
 
-      const result = await Files.updateColor(1, 1, 'soft-blue');
+          jest.spyOn(db, 'query').mockResolvedValueOnce({
+              rows: [updatedDetails]
+          });
 
-      expect(result).toBeInstanceOf(Files);
-      expect(result.color).toBe('soft-blue');
-      expect(db.query).toHaveBeenCalledWith(expect.stringContaining('UPDATE file_storage'), ['soft-blue', 1, 1]);
-    });
+          const result = await Files.updateDetails(
+              1, 1, 'Updated paper title', 'soft-blue'
+          );
 
-    it('should throw an Error when the file is not found', async () => {
-      jest.spyOn(db, 'query').mockResolvedValueOnce({ rows: [] });
+          expect(result).toEqual(updatedDetails);
+          expect(result.title).toBe('Updated paper title');
+          expect(result.color).toBe('soft-blue');
 
-      await expect(Files.updateColor(99, 1, 'peach')).rejects.toThrow('Unable to locate paper');
-    });
-  })
+          expect(db.query).toHaveBeenCalledWith(
+              expect.stringContaining('UPDATE file_storage'),
+              ['soft-blue', 'Updated paper title', 1, 1]
+          );
+      });
+
+      it('should throw an Error when the file is not found', async () => {
+          jest.spyOn(db, 'query').mockResolvedValueOnce({
+              rows: []
+          });
+
+          await expect(
+              Files.updateDetails(99, 1, 'Updated title', 'peach')
+          ).rejects.toThrow('file not found');
+      });
+  });
 
   describe('updatePreferences', () => {
     const preferences = { font: 'Arial', fontSize: 18, lineSpacing: 1.5 };

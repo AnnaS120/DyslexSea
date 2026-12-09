@@ -40,6 +40,10 @@ async function index(req, res) {
 
 const createFileRecord = async (req, res) => {
     try {
+
+        console.log('Upload controller reached');
+        console.log('User ID:', req.body.user_id);
+        console.log('PDF filename:', req.file?.originalname);
         const { user_id } = req.body;
 
         if (!user_id) {
@@ -163,23 +167,24 @@ async function destroy(req, res) {
     }
 }
 
-async function updateColor(req, res) {
+async function update(req, res) {
     try {
-        const { file_id } = req.params
-        const { user_id, color } = req.body
+        const { user_id, file_id } = req.params;
+        const { title, color } = req.body;
 
-        if(!user_id) {
-            return res.status(400).json({ error: 'User ID is required' })
-        }
+        const result = await File.updateDetails(
+            user_id,
+            file_id,
+            title,
+            color
+        );
 
-        if (color !== null && !FILE_COLOURS.includes(color)) {
-            return res.status(400).json({error: 'Invalid colour' })
-        }
+        res.status(200).json(result);
 
-        const file = await File.updateColor(file_id, user_id, color)
-        res.status(200).json(file)
-    } catch (err) {
-        res.status(404).json({ error: err.message})
+    } catch (error) {
+        res.status(400).json({
+            error: error.message
+        });
     }
 }
 
@@ -207,7 +212,7 @@ async function updatePreferences(req, res) {
     }
 }
 
-module.exports = {index, createFileRecord, show, destroy, updateColor, updatePreferences}
+module.exports = {index, createFileRecord, show, destroy, update, updatePreferences}
 
 // add to database
 
