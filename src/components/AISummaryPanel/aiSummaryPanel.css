@@ -1,10 +1,6 @@
-/* AI summary window: matches the app styling (navy border/text, app background, app font) */
 .ai-summary-panel {
-    position: sticky;
-    top: 20px;
-    height: fit-content;
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
+    width: 100%;
+    margin: 0 auto 15px;
     border: 2px solid rgb(4, 4, 91);
     border-radius: 12px;
     background: var(--page-bg);
