@@ -1,39 +1,50 @@
 .view-toggle {
-    align-self: center;
-    display: inline-flex;
-    padding: 4px;
-    gap: 4px;
-    background-color: var(--card-bg);
-    border: 2px solid var(--text-color);
-    border-radius: 999px;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: #FFFCF7;
+  border: 2px solid #2E0352;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(46, 3, 82, 0.08);
 }
 
 .view-toggle-option {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text-color);
-    background: transparent;
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2E0352;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .view-toggle-option:hover:not(.selected) {
-    background-color: rgba(128, 128, 128, 0.15);
+  background-color: #F0E8F5;
 }
 
 .view-toggle-option.selected {
-    color: var(--card-bg);
-    background-color: var(--text-color);
-    cursor: default;
+  color: #FFFFFF;
+  background-color: #2E0352;
+  cursor: default;
 }
 
 .view-toggle-option:focus-visible {
-    outline: 3px solid #f2b84b;
-    outline-offset: 2px;
+  outline: 3px solid #F4C477;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .view-toggle-option {
+    padding: 9px 13px;
+    font-size: 14px;
+    gap: 7px;
+  }
 }

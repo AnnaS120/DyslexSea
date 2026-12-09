@@ -15,6 +15,7 @@
     font-size: 24px;
 }
 
+
 .original-file-message {
     align-self: center;
     padding: 24px;
@@ -33,63 +34,69 @@
     grid-template-columns: 65px minmax(0, 1fr);
 }
 
+
 .editing-sidebar {
-    position: sticky;
-    top: 20px;
-    height: fit-content;
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
-    border: 2px solid rgb(4, 4, 91);
-    border-radius: 12px;
-    background: var(--card-bg);
-    color: var(--text-color);
-    z-index: 10;
-    box-sizing: border-box;
-    scrollbar-width: none;
-    transition: width 0.35s ease;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: 1px solid #E5DCEB;
+  border-radius: 14px;
+  background: #FFFCF7;
+  color: #241B35;
+  z-index: 10;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  transition: width 0.35s ease;
 }
 
+
 .sidebar-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 60px;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 20px;
+  background: #E9DDF2;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .sidebar-heading h2 {
-    margin: 0;
-    font-size: 22px;
-    color: var(--text-color);
+  margin: 0;
+  font-size: 21px;
+  color: #2E0352;
 }
 
 .sidebar-toggle {
-    border: none;
-    background: transparent;
-    color: var(--text-color);
-    font-size: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 5px;
-    transition: transform 0.2s ease, color 0.2s ease;
+  border: none;
+  background: transparent;
+  color: #2E0352;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 7px;
+  border-radius: 7px;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .editing-sidebar.collapsed .sidebar-heading {
-    justify-content: center;
-    padding: 0;
-    border-bottom: none;
+  justify-content: center;
+  padding: 0;
+  border-bottom: none;
 }
 
 .sidebar-settings {
-    padding: 20px;
-    opacity: 1;
-    transition: opacity 0.2s ease;
+  padding: 22px 20px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
 }
 
+
 .sidebar-toggle:hover {
-    color: #3090da;
+    color: #8A4FC8;
     transform: scale(1.1);
+
 }
 
 .editing-toolbar {
@@ -139,8 +146,8 @@
     line-height: 1.6;
     white-space: pre-wrap;
     background-color: var(--card-bg);
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 0;
+    box-shadow: 0 4px 18px rgba(35, 25, 45, 0.10);
 }
 
 .reading-ruler-toolbar {
@@ -154,9 +161,9 @@
     justify-content: space-between;
     gap: 20px;
     padding: 12px 24px;
-    border: 2px solid rgb(4, 4, 91);
+    border: 2px solid #2E0352;
     border-radius: 12px;
-    background: var(--card-bg);
+    background: #ffffff;
     box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
     transition: padding 0.35s ease, min-height 0.35s ease;
@@ -211,7 +218,7 @@
 
 
 .ruler-toolbar-toggle:hover {
-    color: #3090da;
+    color: #8A4FC8;
     transform: scale(1.1);
 }
 .reading-ruler-toolbar.collapsed .ruler-toolbar-toggle {
@@ -251,4 +258,56 @@ body.dark-mode .reading-ruler-toolbar {
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.5px;
+}
+
+
+/* ---------- Dark mode: Settings sidebar ---------- */
+
+body.dark-mode .editing-sidebar {
+    background-color: #211A2B;
+    color: #F3EDF8;
+    border-color: #514461;
+}
+
+body.dark-mode .sidebar-heading {
+    background-color: #332342;
+    border-bottom-color: #514461;
+}
+
+body.dark-mode .sidebar-heading h2 {
+    color: #F3EDF8;
+}
+
+body.dark-mode .sidebar-toggle {
+    color: #F3EDF8;
+}
+
+body.dark-mode .sidebar-toggle:hover {
+    color: #F4C477;
+    background-color: #443250;
+}
+
+body.dark-mode .sidebar-settings {
+    color: #F3EDF8;
+}
+
+body.dark-mode .sidebar-settings label,
+body.dark-mode .sidebar-settings .font-selector-label {
+    color: #F3EDF8;
+}
+
+body.dark-mode .sidebar-settings input,
+body.dark-mode .sidebar-settings select {
+    color: #F3EDF8;
+    background-color: #302638;
+    border-color: #655273;
+}
+
+body.dark-mode .sidebar-settings input:focus-visible,
+body.dark-mode .sidebar-settings select:focus-visible {
+    outline-color: #F4C477;
+}
+
+body.dark-mode .sidebar-save {
+    border-top-color: #514461;
 }
