@@ -59,3 +59,16 @@
   color: #777;
   font-style: italic;
 }
+
+body.dark-mode .word-details {
+  background-color: #292333;
+  color: #F5EFF8;
+}
+
+body.dark-mode .word-details h2 {
+  color: #E9DDF2;
+}
+
+body.dark-mode .word-details p {
+  color: #C8BED2;
+}

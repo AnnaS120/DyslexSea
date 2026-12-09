@@ -9,8 +9,8 @@ export default function ContactForm() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Temporary frontend submission.
-    // We will connect this to the backend later.
+    // Temporary frontend submission
+    // We will connect this to the backend later
     console.log("Support message submitted:", message);
 
     setMessage("");

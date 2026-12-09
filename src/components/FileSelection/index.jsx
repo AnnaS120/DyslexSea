@@ -36,6 +36,7 @@ export default function FileSelection({ onAdd, onAddAndOpen }) {
   return (
     <div className="uploadNew">
       <h1>Upload new document</h1>
+      <p>Add a PDF file and read it in Unfold.</p>
 
       <label htmlFor="file-upload" className="upload-button">
         <FaUpload />

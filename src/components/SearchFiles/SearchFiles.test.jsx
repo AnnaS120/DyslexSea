@@ -1,84 +1,71 @@
 import React from "react";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
-import SpeechToText from ".";
+import SearchFiles from ".";
 
-const { mockUseSpeechToText } = vi.hoisted(() => ({
-  mockUseSpeechToText: vi.fn(),
+vi.mock("../SpeechToText", () => ({
+  default: ({ onTranscript }) => (
+    <button type="button" onClick={() => onTranscript("Transcript text")}>
+      Dictate
+    </button>
+  ),
 }));
 
-vi.mock("react-hook-speech-to-text", () => ({
-  default: mockUseSpeechToText,
-}));
-
-describe("SpeechToText", () => {
+describe("SearchFiles", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
   });
 
-  it("starts and pauses speech recording", async () => {
-    const startSpeechToText = vi.fn();
-    const stopSpeechToText = vi.fn();
+  it("updates the search input when the user types", () => {
+    const setSearchTerm = vi.fn();
 
-    mockUseSpeechToText.mockReturnValue({
-      interimResult: "",
-      results: [],
-      startSpeechToText,
-      stopSpeechToText,
-      isRecording: false,
-      error: "",
+    render(
+      <SearchFiles
+        searchTerm=""
+        setSearchTerm={setSearchTerm}
+        onSearch={vi.fn()}
+      />,
+    );
+
+    const input = screen.getByPlaceholderText("Search for a file...");
+
+    fireEvent.change(input, {
+      target: { value: "My document" },
     });
 
-    const { rerender } = render(<SpeechToText onTranscript={vi.fn()} />);
+    expect(setSearchTerm).toHaveBeenCalledWith("My document");
+  });
+
+  it("submits the search term when the search button is clicked", () => {
+    const onSearch = vi.fn();
+
+    render(
+      <SearchFiles
+        searchTerm="My document"
+        setSearchTerm={vi.fn()}
+        onSearch={onSearch}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Search files" }));
+
+    expect(onSearch).toHaveBeenCalledWith("My document");
+  });
+
+  it("passes speech transcripts to setSearchTerm", () => {
+    const setSearchTerm = vi.fn();
+
+    render(
+      <SearchFiles
+        searchTerm=""
+        setSearchTerm={setSearchTerm}
+        onSearch={vi.fn()}
+      />,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Dictate" }));
 
-    expect(startSpeechToText).toHaveBeenCalledTimes(1);
-
-    mockUseSpeechToText.mockReturnValue({
-      interimResult: "",
-      results: [],
-      startSpeechToText,
-      stopSpeechToText,
-      isRecording: true,
-      error: "",
-    });
-
-    rerender(<SpeechToText onTranscript={vi.fn()} />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Pause recording" }));
-
-    expect(stopSpeechToText).toHaveBeenCalledTimes(1);
-  });
-
-  it("passes interim and final speech results to onTranscript", () => {
-    const onTranscript = vi.fn();
-
-    mockUseSpeechToText.mockReturnValue({
-      interimResult: "Hello",
-      results: [],
-      startSpeechToText: vi.fn(),
-      stopSpeechToText: vi.fn(),
-      isRecording: true,
-      error: "",
-    });
-
-    const { rerender } = render(<SpeechToText onTranscript={onTranscript} />);
-
-    expect(onTranscript).toHaveBeenCalledWith("Hello");
-
-    mockUseSpeechToText.mockReturnValue({
-      interimResult: "",
-      results: [{ transcript: "Hello world" }],
-      startSpeechToText: vi.fn(),
-      stopSpeechToText: vi.fn(),
-      isRecording: true,
-      error: "",
-    });
-
-    rerender(<SpeechToText onTranscript={onTranscript} />);
-
-    await expect(onTranscript).toHaveBeenCalledWith("Hello world");
+    expect(setSearchTerm).toHaveBeenCalledWith("Transcript text");
   });
 });

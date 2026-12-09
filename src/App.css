@@ -9,21 +9,22 @@
 
 /* light mode */
 :root {
-  --page-bg: #FFF8E8;
-  --header-bg: #FFF8E8;
-  --text-color: rgb(4, 4, 91);
+  --page-bg: #FAF6EF;
+  --header-bg: #2E0352;
+  --text-color: #241B35;
   --card-bg: #ffffff;
-  --border-color: #d6d6d6;
+  --border-color: rgba(233, 221, 242, 0.35);
   --input-bg: #f5f5f5;
 }
 
+
 /* Dark */
 body.dark-mode {
-  --page-bg: #121827;
-  --header-bg: #1e293b;
-  --text-color: #f1f5f9;
+  --page-bg: #17121F;
+  --header-bg: #2E0352;
+  --text-color: #E9DDF2;
   --card-bg: #1e293b;
-  --border-color: #334155;
+  --border-color: rgba(233, 221, 242, 0.35);
   --input-bg: #1e293b;
 }
 
@@ -33,3 +34,4 @@ body {
   color: var(--text-color);
   transition: background-color 0.5s ease, color 0.5s ease;
 }
+

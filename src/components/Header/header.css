@@ -11,6 +11,7 @@
   font-weight: 800;
   text-decoration: none;
   letter-spacing: -1.5px;
+  color: #ffffff;
 
 }
 
@@ -23,20 +24,6 @@
   font-size: 18px;
 }
 
-.nav-links a {
-  text-decoration: none;
-  color: rgb(4, 4, 91);
-  font-weight: 500;
-  transition: color 0.4s ease;
-
-}
-
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: #3090da;
-
-}
 
 .nav-icon {
   font-size: 25px;
@@ -47,10 +34,33 @@
 
 }
 
-.nav-links a:focus-visible {
-  color: #3090da;
+
+
+.nav-links a {
+  color: #F3EAFF;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+.nav-links a:hover {
+  background-color: rgba(236, 227, 255, 0.14);
+  color: #FFFFFF;
+}
+
+
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+  background-color: #ECE3FF;
+  color: #2E0352;
+}
+
+
+.nav-links a:active {
+  background-color: #D9C8FF;
+  color: #2E0352;
+}
 
 .toggle-theme {
   display: flex;
