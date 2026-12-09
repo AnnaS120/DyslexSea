@@ -4,7 +4,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import Dictionary from ".";
 import { DictionaryContext } from "../../context/DictionaryContext";
 
-vi.mock("../../components/BackLink", () => ({
+vi.mock("../../components/Backlink", () => ({
   default: () => <div>Back Link</div>,
 }));
 

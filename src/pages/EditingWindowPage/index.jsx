@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import BackLink from "../../components/BackLink";
+import BackLink from "../../components/Backlink";
 import WordPopup from "../../components/Dictionary/WordPopup";
 import PDFReader from "../../components/PDFReader";
 import {
