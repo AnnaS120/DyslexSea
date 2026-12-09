@@ -32,7 +32,7 @@ describe('extractText', () => {
         const result = await extractText(mockPdf)
 
         expect(result.doi).toBe('10.1007/s12035-020-02259-9')
-        expect(result.full_file).toBe(mockText)
+        expect(result.full_file).toBe('Example 10.1007/s12035-020-02259-9')
 
         expect(PDFParse).toHaveBeenCalledWith({
             data: mockPdf

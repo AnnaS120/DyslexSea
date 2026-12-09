@@ -37,7 +37,8 @@ body.dark-mode .document-card {
 }
 
 body.dark-mode .document-card.tinted {
-  background-color: var(--file-tint-dark);
+  background-color: var(--card-bg);
+  border-left: 6px solid var(--file-tint-dark);
 }
 
 .colour-error {

@@ -1,6 +1,7 @@
 import React from "react";
 import "./supportPage.css";
-import { ContactForm, FAQ } from "../../components";
+import ContactForm from "../../components/Support/ContactForm";
+import FAQ from "../../components/Support/FAQ";
 import BackLink from "../../components/Backlink";
 
 export default function Support() {

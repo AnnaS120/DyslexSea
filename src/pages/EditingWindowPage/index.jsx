@@ -34,7 +34,9 @@ import ReadingRuler, {
 } from "../../components/ReadingRuler";
 import { normalisePreferences, savePreferences } from "./preferences";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 async function fetchFullText(title) {
   const response = await fetch(`${API_URL}/files/${encodeURIComponent(title)}`);
@@ -98,6 +100,10 @@ export default function EditingWindow() {
   const isTextFile = file?.name?.toLowerCase().endsWith(".txt");
   const title = file?.name ?? article?.title;
   const localPdf = file && !isTextFile ? file : null;
+
+  const pdfUrl = location.state?.pdfUrl ?? article?.pdf_url;
+
+  const originalPdf = localPdf || pdfUrl;
 
   const [selectedWord, setSelectedWord] = useState("");
   const [popupPosition, setPopupPosition] = useState(null);
@@ -226,14 +232,14 @@ export default function EditingWindow() {
     displayText = fullText || "No text could be extracted from this document.";
   }
 
-  const originalView = localPdf ? (
-    <main className="document-area">
-      <PDFReader file={localPdf} />
-    </main>
+  const originalView = originalPdf ? (
+      <main className="document-area">
+          <PDFReader file={originalPdf} />
+      </main>
   ) : (
-    <p className="original-file-message">
-      Original file isn't available for this document yet.
-    </p>
+      <p className="original-file-message">
+          Original file isn't available for this document yet.
+      </p>
   );
 
   //Dictionary feature

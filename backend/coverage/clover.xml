@@ -1,33 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796813034600" clover="3.2.0">
-  <project timestamp="1796813034600" name="All files">
-    <metrics statements="370" coveredstatements="345" conditionals="92" coveredconditionals="78" methods="46" coveredmethods="41" elements="508" coveredelements="464" complexity="0" loc="370" ncloc="370" packages="9" files="18" classes="18"/>
+<coverage generated="1796834511225" clover="3.2.0">
+  <project timestamp="1796834511225" name="All files">
+    <metrics statements="383" coveredstatements="354" conditionals="94" coveredconditionals="79" methods="49" coveredmethods="42" elements="526" coveredelements="475" complexity="0" loc="383" ncloc="383" packages="9" files="18" classes="18"/>
     <package name="backend">
-      <metrics statements="17" coveredstatements="16" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
-      <file name="app.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/app.js">
-        <metrics statements="17" coveredstatements="16" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <metrics statements="28" coveredstatements="23" conditionals="2" coveredconditionals="1" methods="3" coveredmethods="0"/>
+      <file name="app.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\app.js">
+        <metrics statements="28" coveredstatements="23" conditionals="2" coveredconditionals="1" methods="3" coveredmethods="0"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
+        <line num="4" count="1" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
         <line num="7" count="1" type="stmt"/>
-        <line num="9" count="1" type="stmt"/>
+        <line num="8" count="1" type="stmt"/>
         <line num="10" count="1" type="stmt"/>
-        <line num="11" count="1" type="stmt"/>
         <line num="12" count="1" type="stmt"/>
         <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
         <line num="23" count="1" type="stmt"/>
-        <line num="24" count="0" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
         <line num="31" count="1" type="stmt"/>
-        <line num="33" count="1" type="stmt"/>
-        <line num="35" count="1" type="stmt"/>
-        <line num="38" count="1" type="stmt"/>
+        <line num="32" count="0" type="stmt"/>
+        <line num="37" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="39" count="0" type="stmt"/>
+        <line num="41" count="0" type="stmt"/>
+        <line num="42" count="0" type="stmt"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="49" count="1" type="stmt"/>
+        <line num="51" count="1" type="stmt"/>
+        <line num="53" count="1" type="stmt"/>
+        <line num="54" count="0" type="stmt"/>
+        <line num="61" count="1" type="stmt"/>
       </file>
     </package>
     <package name="backend.AI">
       <metrics statements="28" coveredstatements="24" conditionals="6" coveredconditionals="5" methods="6" coveredmethods="4"/>
-      <file name="ai.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/AI/ai.js">
+      <file name="ai.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\AI\ai.js">
         <metrics statements="28" coveredstatements="24" conditionals="6" coveredconditionals="5" methods="6" coveredmethods="4"/>
         <line num="1" count="2" type="stmt"/>
         <line num="2" count="2" type="stmt"/>
@@ -61,7 +72,7 @@
     </package>
     <package name="backend.__tests__.integration">
       <metrics statements="12" coveredstatements="11" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="config.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/__tests__/integration/config.js">
+      <file name="config.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\__tests__\integration\config.js">
         <metrics statements="12" coveredstatements="11" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -79,7 +90,7 @@
     </package>
     <package name="backend.controllers">
       <metrics statements="138" coveredstatements="126" conditionals="38" coveredconditionals="30" methods="13" coveredmethods="12"/>
-      <file name="dictionary.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/controllers/dictionary.js">
+      <file name="dictionary.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\controllers\dictionary.js">
         <metrics statements="10" coveredstatements="10" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
         <line num="1" count="2" type="stmt"/>
         <line num="4" count="4" type="stmt"/>
@@ -92,7 +103,7 @@
         <line num="15" count="2" type="stmt"/>
         <line num="19" count="2" type="stmt"/>
       </file>
-      <file name="files.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/controllers/files.js">
+      <file name="files.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\controllers\files.js">
         <metrics statements="82" coveredstatements="77" conditionals="19" coveredconditionals="14" methods="7" coveredmethods="7"/>
         <line num="1" count="2" type="stmt"/>
         <line num="2" count="2" type="stmt"/>
@@ -177,7 +188,7 @@
         <line num="211" count="1" type="stmt"/>
         <line num="215" count="2" type="stmt"/>
       </file>
-      <file name="user.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/controllers/user.js">
+      <file name="user.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\controllers\user.js">
         <metrics statements="46" coveredstatements="39" conditionals="17" coveredconditionals="14" methods="5" coveredmethods="4"/>
         <line num="1" count="2" type="stmt"/>
         <line num="2" count="2" type="stmt"/>
@@ -229,7 +240,7 @@
     </package>
     <package name="backend.database">
       <metrics statements="11" coveredstatements="10" conditionals="4" coveredconditionals="2" methods="0" coveredmethods="0"/>
-      <file name="connect.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/database/connect.js">
+      <file name="connect.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\database\connect.js">
         <metrics statements="7" coveredstatements="6" conditionals="4" coveredconditionals="2" methods="0" coveredmethods="0"/>
         <line num="1" count="5" type="stmt"/>
         <line num="3" count="5" type="stmt"/>
@@ -239,7 +250,7 @@
         <line num="15" count="5" type="stmt"/>
         <line num="19" count="5" type="stmt"/>
       </file>
-      <file name="supabase.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/database/supabase.js">
+      <file name="supabase.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\database\supabase.js">
         <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="1" count="2" type="stmt"/>
         <line num="3" count="2" type="stmt"/>
@@ -249,7 +260,7 @@
     </package>
     <package name="backend.middleware">
       <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="logger.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/middleware/logger.js">
+      <file name="logger.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\middleware\logger.js">
         <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="6" type="stmt"/>
@@ -259,7 +270,7 @@
     </package>
     <package name="backend.models">
       <metrics statements="79" coveredstatements="77" conditionals="28" coveredconditionals="28" methods="17" coveredmethods="16"/>
-      <file name="Dictionary.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/models/Dictionary.js">
+      <file name="Dictionary.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\models\Dictionary.js">
         <metrics statements="8" coveredstatements="8" conditionals="6" coveredconditionals="6" methods="2" coveredmethods="2"/>
         <line num="2" count="3" type="stmt"/>
         <line num="6" count="3" type="cond" truecount="2" falsecount="0"/>
@@ -270,7 +281,7 @@
         <line num="17" count="5" type="stmt"/>
         <line num="24" count="3" type="stmt"/>
       </file>
-      <file name="Files.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/models/Files.js">
+      <file name="Files.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\models\Files.js">
         <metrics statements="40" coveredstatements="38" conditionals="6" coveredconditionals="6" methods="9" coveredmethods="8"/>
         <line num="1" count="3" type="stmt"/>
         <line num="5" count="10" type="stmt"/>
@@ -313,7 +324,7 @@
         <line num="140" count="1" type="stmt"/>
         <line num="147" count="3" type="stmt"/>
       </file>
-      <file name="User.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/models/User.js">
+      <file name="User.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\models\User.js">
         <metrics statements="31" coveredstatements="31" conditionals="16" coveredconditionals="16" methods="6" coveredmethods="6"/>
         <line num="1" count="3" type="stmt"/>
         <line num="6" count="6" type="stmt"/>
@@ -350,7 +361,7 @@
     </package>
     <package name="backend.routers">
       <metrics statements="26" coveredstatements="26" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-      <file name="dictionary.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/routers/dictionary.js">
+      <file name="dictionary.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\routers\dictionary.js">
         <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -358,7 +369,7 @@
         <line num="6" count="1" type="stmt"/>
         <line num="8" count="1" type="stmt"/>
       </file>
-      <file name="files.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/routers/files.js">
+      <file name="files.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\routers\files.js">
         <metrics statements="12" coveredstatements="12" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -373,7 +384,7 @@
         <line num="16" count="1" type="stmt"/>
         <line num="18" count="1" type="stmt"/>
       </file>
-      <file name="user.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/routers/user.js">
+      <file name="user.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\routers\user.js">
         <metrics statements="9" coveredstatements="9" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="1" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
@@ -387,8 +398,8 @@
       </file>
     </package>
     <package name="backend.services">
-      <metrics statements="55" coveredstatements="51" conditionals="16" coveredconditionals="13" methods="7" coveredmethods="7"/>
-      <file name="doi_extractor.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/services/doi_extractor.js">
+      <metrics statements="57" coveredstatements="53" conditionals="16" coveredconditionals="13" methods="8" coveredmethods="8"/>
+      <file name="doi_extractor.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\services\doi_extractor.js">
         <metrics statements="24" coveredstatements="23" conditionals="6" coveredconditionals="4" methods="4" coveredmethods="4"/>
         <line num="2" count="3" type="stmt"/>
         <line num="3" count="3" type="stmt"/>
@@ -415,27 +426,29 @@
         <line num="64" count="0" type="stmt"/>
         <line num="70" count="3" type="stmt"/>
       </file>
-      <file name="full_text_extractor.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/services/full_text_extractor.js">
-        <metrics statements="17" coveredstatements="14" conditionals="4" coveredconditionals="3" methods="1" coveredmethods="1"/>
+      <file name="full_text_extractor.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\services\full_text_extractor.js">
+        <metrics statements="19" coveredstatements="16" conditionals="4" coveredconditionals="3" methods="2" coveredmethods="2"/>
         <line num="1" count="3" type="stmt"/>
         <line num="2" count="3" type="stmt"/>
         <line num="3" count="3" type="stmt"/>
         <line num="10" count="2" type="stmt"/>
-        <line num="12" count="2" type="stmt"/>
-        <line num="13" count="2" type="stmt"/>
-        <line num="15" count="2" type="stmt"/>
-        <line num="18" count="2" type="stmt"/>
-        <line num="22" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="26" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="27" count="0" type="stmt"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="29" count="2" type="stmt"/>
         <line num="30" count="2" type="stmt"/>
-        <line num="36" count="0" type="stmt"/>
-        <line num="37" count="0" type="stmt"/>
-        <line num="40" count="2" type="stmt"/>
-        <line num="48" count="3" type="stmt"/>
+        <line num="32" count="2" type="stmt"/>
+        <line num="35" count="2" type="stmt"/>
+        <line num="39" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="41" count="2" type="stmt"/>
+        <line num="43" count="2" type="cond" truecount="1" falsecount="1"/>
+        <line num="44" count="0" type="stmt"/>
+        <line num="47" count="2" type="stmt"/>
+        <line num="49" count="2" type="stmt"/>
+        <line num="55" count="0" type="stmt"/>
+        <line num="56" count="0" type="stmt"/>
+        <line num="59" count="2" type="stmt"/>
+        <line num="67" count="3" type="stmt"/>
       </file>
-      <file name="pdf_storage.js" path="/Users/altinkocinaj/Documents/Lafosse/DyslexSea/backend/services/pdf_storage.js">
+      <file name="pdf_storage.js" path="C:\Users\Dan\La-Fosse-Academy\Project-2\App\DyslexSea\backend\services\pdf_storage.js">
         <metrics statements="14" coveredstatements="14" conditionals="6" coveredconditionals="6" methods="2" coveredmethods="2"/>
         <line num="1" count="2" type="stmt"/>
         <line num="2" count="2" type="stmt"/>
