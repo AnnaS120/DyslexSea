@@ -8,7 +8,9 @@ import FileSelection from "../../components/FileSelection";
 import FileColourSelector from "../../components/FileColourSelector";
 import { getFileColour } from "../../components/FileColourSelector/colours";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 async function updateFileDetails(fileId, userId, title, colour) {
     const response = await fetch(

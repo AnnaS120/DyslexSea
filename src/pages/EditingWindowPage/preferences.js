@@ -5,7 +5,9 @@ import { BACKGROUND_OPTIONS, DEFAULT_BACKGROUND } from "../../components/Backgro
 import { MIN_WIDTH, MAX_WIDTH, DEFAULT_WIDTH } from "../../components/TextWidthSelector/widths";
 import { MIN_SPACING, MAX_SPACING, DEFAULT_SPACING } from "../../components/LineSpacingSelector/spacing";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 export const DEFAULT_PREFERENCES = {
   font: DEFAULT_FONT,

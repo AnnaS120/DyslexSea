@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom"
 import { AuthPanel } from "../../components"
 
 
-const API_URL = "http://localhost:3000"
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 export default function Login() {
     const [email, setEmail] = useState("")

@@ -34,7 +34,9 @@ import ReadingRuler, {
 } from "../../components/ReadingRuler";
 import { normalisePreferences, savePreferences } from "./preferences";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 async function fetchFullText(title) {
   const response = await fetch(`${API_URL}/files/${encodeURIComponent(title)}`);
