@@ -1,7 +1,7 @@
 
 .faq-card {
   background: #fffdf8;
-  border: 1px solid #e5e2dc;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 30px;
   width: 100%;
@@ -16,13 +16,12 @@
 }
 
 .faq-icon {
-  color: #3090da;
+  color: #95618D;
   font-size: 35px;
   flex-shrink: 0;
 }
 
 .faq-heading h2 {
-  color: #10105d;
   font-size: 23px;
   margin: 0 0 8px;
 }
@@ -54,7 +53,6 @@
   padding: 15px 18px;
   background: transparent;
   border: none;
-  color: #10105d;
   font-size: 16px;
   font-weight: 600;
   text-align: left;

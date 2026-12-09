@@ -56,4 +56,10 @@ describe("WordDetails", () => {
 
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it("renders nothing when no word is provided", () => {
+    const { container } = render(<WordDetails word={null} onClose={vi.fn()} />);
+
+    expect(container.firstChild).toBeNull();
+  });
 });

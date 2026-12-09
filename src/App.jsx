@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import * as Pages from "./pages";
-import { Header, AuthHeader } from "./components";
+import { Header } from "./components";
 import "./App.css";
 
 function HomeRoute() {
@@ -14,11 +14,12 @@ function HomeRoute() {
 function App() {
   return (
     <Routes>
-      <Route element={<AuthHeader />}>
-        <Route path="/login" element={<Pages.LoginPage />} />
-        <Route path="/register" element={<Pages.RegistrationPage />} />
-        <Route path="/register/success" element={<Pages.SuccessfulRegistrationPage />} />
-      </Route>
+      <Route path="/login" element={<Pages.LoginPage />} />
+      <Route path="/register" element={<Pages.RegistrationPage />} />
+      <Route
+        path="/register/success"
+        element={<Pages.SuccessfulRegistrationPage />}
+      />
 
       <Route path="/" element={<Header />}>
         <Route index element={<HomeRoute />} />

@@ -1,5 +1,4 @@
 export { default as Header } from "./Header";
-export { default as AuthHeader } from "./AuthHeader";
 export { default as AuthPanel } from "./AuthPanel";
 export { default as SearchFiles } from "./SearchFiles";
 export { default as SpeechToText } from "./SpeechToText";
@@ -15,4 +14,8 @@ export { default as LineSpacingSelector } from "./LineSpacingSelector";
 export { default as ViewToggle } from "./ViewToggle";
 export { default as FontSizeSelector } from "./FontSizeSelector";
 export { default as SavePreferencesButton } from "./SavePreferencesButton";
-export { default as ReadingRuler, ReadingRulerToggle, ReadingRulerLineButtons } from "./ReadingRuler";
+export {
+  default as ReadingRuler,
+  ReadingRulerToggle,
+  ReadingRulerLineButtons,
+} from "./ReadingRuler";

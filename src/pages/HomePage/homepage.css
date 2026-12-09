@@ -21,14 +21,14 @@
 .document-card {
   background-color: var(--card-bg);
   color: var(--text-color);
-  border: 1px solid rgba(128, 128, 128, 0.415);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-dark.mode .document-card {
+body.dark-mode .document-card {
   border: 1px solid var(--border-color);
 }
 
@@ -94,7 +94,7 @@ body.dark-mode .document-card.tinted {
 }
 
 .open-document-button:hover {
-  background-color: #4e117d;
+  background-color: #60367F;
   color: #FFFFFF;
 }
 

@@ -6,12 +6,17 @@
 
 .uploadNew h1 {
   color: var(--text-color);
+  margin-bottom: 10px;
 }
 
 .uploadNew p {
   color: #777;
-  font-size: 18px;
+  font-size: 16px;
   margin-bottom: 2%;
+}
+
+.dark-mode .uploadNew p {
+  color:  #E9DDF2 ;
 }
 
 
@@ -27,10 +32,11 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .upload-button:hover {
-  background-color: #4e117d;
+  background-color: #60367F;
 }
 
 .modal-overlay {
