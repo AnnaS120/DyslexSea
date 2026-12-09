@@ -18,8 +18,8 @@ export default function Header() {
   return (
     <>
       <header className="header">
-        <NavLink to="/" className="logo">
-          Unfold
+        <NavLink to="/">
+          <img src="/unfold.png" alt="Unfold" className="header-logo" />
         </NavLink>
 
         <nav className="nav-links">

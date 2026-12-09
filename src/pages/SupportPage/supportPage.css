@@ -12,14 +12,16 @@
 .support-heading h1 {
   font-size: 32px;
   font-weight: 700;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .support-heading p {
   color: #777;
-  font-size: 18px;
+  font-size: 16px;
   margin: 0;
 }
+.dark-mode .support-heading p {
+color:  #E9DDF2 ;}
 
 .support-content {
   display: grid;

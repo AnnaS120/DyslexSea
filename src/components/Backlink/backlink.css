@@ -16,12 +16,10 @@
     color: #3090da;
 }
 
-.back-link:focus-visible {
-    color: #3090da;
-    outline: 3px solid #f2b84b;
-    outline-offset: 3px;
+body.dark-mode .back-link {
+    color: #E9DDF2;
 }
 
-body.dark-mode .back-link {
-    color: var(--text-color);
+body.dark-mode .back-link:hover {
+    color: #8A4FC8;
 }

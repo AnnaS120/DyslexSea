@@ -1,6 +1,6 @@
 .contact-card {
-  background: #e3f6fc;
-  border: 1px solid #c9e8f1;
+  background: #F5EAFE;
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 30px;
   width: 100%;
@@ -15,14 +15,13 @@
 }
 
 .contact-icon {
-  color: #3090da;
+  color: #536B9C;
   font-size: 35px;
   margin-top: 5px;
   flex-shrink: 0;
 }
 
 .contact-heading h2 {
-  color: #10105d;
   font-size: 24px;
   margin: 0 0 8px;
 }
@@ -39,7 +38,7 @@
 }
 
 .contact-card label {
-  color: #10105d;
+  /* color: #10105d; */
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -64,17 +63,18 @@
   gap: 10px;
   margin-top: 22px;
   padding: 14px;
-  border: none;
+  border: 1px solid grey;
   border-radius: 10px;
-  background: #10105d;
-  color: white;
+  background: #8A4FC8;
+  color: #FFFFFF;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.4s ease;
 }
 
 .send-message-button:hover {
-  background: #202080;
+  background-color: #4e117d;
 }
 
 

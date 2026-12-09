@@ -15,13 +15,18 @@
 
 .dictionary-heading h1 {
   font-size: 32px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .dictionary-heading p {
   color: #777;
-  font-size: 18px;
+  font-size: 16px;
 }
+
+.dark-mode .dictionary-heading p {
+  color:  #E9DDF2 ;
+}
+
 
 .dictionary-content {
   margin-top: 35px;
