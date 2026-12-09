@@ -20,7 +20,7 @@ export function AISummaryToggle({ open = false, onToggle }) {
 }
 
 // status: "loading" | "ready" | "error"
-export default function AISummaryPanel({ summary, status = "ready", error = "" }) {
+export default function AISummaryPanel({ summary, status = "ready", error = "", style }) {
   let body;
 
   if (status === "loading") {
@@ -46,6 +46,7 @@ export default function AISummaryPanel({ summary, status = "ready", error = "" }
       id="ai-summary-panel"
       className="ai-summary-panel"
       aria-labelledby="ai-summary-heading"
+      style={style}
     >
       <div className="ai-summary-heading">
         <h2 id="ai-summary-heading">AI Summary</h2>

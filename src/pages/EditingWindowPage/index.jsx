@@ -293,7 +293,7 @@ export default function EditingWindow() {
             <div
               className={`editing-workspace ${
                 sidebarCollapsed ? "sidebar-is-collapsed" : ""
-              } ${showSummary ? "summary-is-open" : ""}`}
+              }`}
             >
               <aside
                 className={`editing-sidebar ${
@@ -365,15 +365,16 @@ export default function EditingWindow() {
                 )}
               </aside>
               
-              {showSummary && (
-                <AISummaryPanel
-                  summary={summary}
-                  status={summaryStatus}
-                  error={summaryError}
-                />
-              )}
-              
               <div className="document-content">
+                {showSummary && (
+                  <AISummaryPanel
+                    summary={summary}
+                    status={summaryStatus}
+                    error={summaryError}
+                    style={{ maxWidth: `${textWidth}ch`}}
+                  />
+                )}
+              
                 <div
                   className="editing-content"
                   data-testid="editing-content"

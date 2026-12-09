@@ -33,14 +33,6 @@
     grid-template-columns: 65px minmax(0, 1fr);
 }
 
-.editing-workspace.summary-is-open {
-    grid-template-columns: 320px 300px minmax(0, 1fr);
-}
-
-.editing-workspace.sidebar-is-collapsed.summary-is-open {
-    grid-template-columns: 65px 300px minmax(0, 1fr);
-}
-
 .editing-sidebar {
     position: sticky;
     top: 20px;
