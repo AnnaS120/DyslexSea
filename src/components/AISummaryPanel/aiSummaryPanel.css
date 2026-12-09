@@ -1,0 +1,95 @@
+/* AI summary window: matches the app styling (navy border/text, app background, app font) */
+.ai-summary-panel {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 2px solid rgb(4, 4, 91);
+    border-radius: 12px;
+    background: var(--page-bg);
+    color: var(--text-color);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.ai-summary-heading {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ai-summary-heading h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--text-color);
+}
+
+.ai-summary-body {
+    padding: 20px;
+}
+
+.ai-summary-text,
+.ai-summary-message {
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--text-color);
+}
+
+.ai-summary-error {
+    font-size: 16px;
+    color: #c0392b;
+}
+
+body.dark-mode .ai-summary-panel {
+    border-color: var(--border-color);
+}
+
+body.dark-mode .ai-summary-error {
+    color: #ff8a80;
+}
+
+/* Show / Hide AI summary button */
+.ai-summary-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(4, 4, 91);
+    background-color: var(--page-bg);
+    border: 2px solid rgb(4, 4, 91);
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-summary-toggle:hover {
+    color: #ffffff;
+    background-color: #226496;
+    border-color: #226496;
+}
+
+.ai-summary-toggle:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+body.dark-mode .ai-summary-toggle {
+    color: #f2b84b;
+    background-color: transparent;
+    border-color: #f2b84b;
+}
+
+body.dark-mode .ai-summary-toggle:hover {
+    color: #121827;
+    background-color: #f5c96f;
+    border-color: #f5c96f;
+}
