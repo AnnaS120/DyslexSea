@@ -101,6 +101,10 @@ export default function EditingWindow() {
   const title = file?.name ?? article?.title;
   const localPdf = file && !isTextFile ? file : null;
 
+  const pdfUrl = location.state?.pdfUrl ?? article?.pdf_url;
+
+  const originalPdf = localPdf || pdfUrl;
+
   const [selectedWord, setSelectedWord] = useState("");
   const [popupPosition, setPopupPosition] = useState(null);
 
@@ -228,14 +232,14 @@ export default function EditingWindow() {
     displayText = fullText || "No text could be extracted from this document.";
   }
 
-  const originalView = localPdf ? (
-    <main className="document-area">
-      <PDFReader file={localPdf} />
-    </main>
+  const originalView = originalPdf ? (
+      <main className="document-area">
+          <PDFReader file={originalPdf} />
+      </main>
   ) : (
-    <p className="original-file-message">
-      Original file isn't available for this document yet.
-    </p>
+      <p className="original-file-message">
+          Original file isn't available for this document yet.
+      </p>
   );
 
   //Dictionary feature
