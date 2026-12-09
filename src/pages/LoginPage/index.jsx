@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { AuthPanel } from "../../components"
+import AuthPanel from "../../components/AuthPanel"
 
 
 const API_URL = "http://localhost:3000"
