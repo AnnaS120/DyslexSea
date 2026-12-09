@@ -21,11 +21,11 @@
 }
 
 .file-colour-swatch.selected {
-    box-shadow: 0 0 0 3px #f2b84b;
+    box-shadow: 0 0 0 3px #E5DCEB;
 }
 
 .file-colour-swatch:focus-visible {
-    outline: 3px solid #f2b84b;
+    outline: 3px solid #E5DCEB;
     outline-offset: 3px;
 }
 

@@ -19,6 +19,9 @@ body {
   --card-bg: #ffffff;
   --border-color: #E5DCEB;
   --input-bg: #f5f5f5;
+  --button-bg: #8A4FC8;
+  --button-hover-bg: #60367F;
+
 }
 
 
@@ -27,8 +30,8 @@ body.dark-mode {
   --page-bg: #17121F;
   --header-bg: #2E0352;
   --text-color: #ffffff;
-  --card-bg: #1e293b;
-  --border-color: rgba(233, 221, 242, 0.35);
+  --card-bg: #252033;
+  --border-color: #514461;
   --input-bg: #1e293b;
 }
 

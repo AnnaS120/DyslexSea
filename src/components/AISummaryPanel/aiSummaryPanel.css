@@ -1,7 +1,7 @@
 .ai-summary-panel {
     width: 100%;
     margin: 0 auto 15px;
-    border: 2px solid rgb(4, 4, 91);
+    border: 2px solid var(--border-color);
     border-radius: 12px;
     background: var(--page-bg);
     color: var(--text-color);
@@ -58,19 +58,23 @@ body.dark-mode .ai-summary-error {
     padding: 10px 18px;
     font-size: 16px;
     font-weight: 500;
-    color: rgb(4, 4, 91);
+    color: #2E0352;
     background-color: var(--page-bg);
-    border: 2px solid rgb(4, 4, 91);
+    border: 2px solid #2E0352;
     border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    width: 215px;
+    height: 50px;
+    box-sizing: border-box;
+    justify-content: center;
 }
 
 .ai-summary-toggle:hover {
     color: #ffffff;
-    background-color: #226496;
-    border-color: #226496;
+    background-color: #241B35;
+    border-color: #241B35;
 }
 
 .ai-summary-toggle:focus-visible {
@@ -79,13 +83,13 @@ body.dark-mode .ai-summary-error {
 }
 
 body.dark-mode .ai-summary-toggle {
-    color: #f2b84b;
+    color: #E5DCEB;
     background-color: transparent;
-    border-color: #f2b84b;
+    border-color: #8A4FC8;
 }
 
 body.dark-mode .ai-summary-toggle:hover {
-    color: #121827;
-    background-color: #f5c96f;
-    border-color: #f5c96f;
+    color: #241B35;
+    background-color: #f2b84b;
+    border-color: #241B35;
 }

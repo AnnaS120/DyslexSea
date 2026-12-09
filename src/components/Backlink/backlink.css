@@ -7,13 +7,13 @@
     margin-left: calc(4% - 20px);
     font-size: 18px;
     font-weight: 500;
-    color: rgb(4, 4, 91);
+    color: #2E0352;
     text-decoration: none;
     transition: color 0.4s ease;
 }
 
 .back-link:hover {
-    color: #3090da;
+    color: #8A4FC8;
 }
 
 body.dark-mode .back-link {

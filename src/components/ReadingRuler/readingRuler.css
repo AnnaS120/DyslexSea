@@ -1,3 +1,4 @@
+
 /* ---------- "Reading ruler" on/off switch ---------- */
 
 .reading-ruler-toggle {
@@ -8,7 +9,7 @@
     padding: 4px;
     font-size: 16px;
     font-weight: 500;
-    color: var(--text-color);
+    color: #241B35;
     background: none;
     border: none;
     border-radius: 6px;
@@ -16,14 +17,15 @@
 }
 
 .reading-ruler-toggle:focus-visible {
-    outline: 3px solid #f2b84b;
+    outline: 3px solid #F4C477;
     outline-offset: 3px;
 }
 
 /* Matches the labels of the other toolbar controls */
 .reading-ruler-toggle-label {
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 600;
+    color: #2E0352;
 }
 
 /* Muted: e.g. "Snap to line" while the reading ruler is off */
@@ -43,22 +45,19 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 8px 14px;
     font-size: 14px;
-    font-weight: bold;
-    color: var(--text-color);
-    background-color: var(--card-bg);
-    border: 2px solid rgb(4, 4, 91);
-    border-radius: 6px;
+    font-weight: 600;
+    color: #2E0352;
+    background-color: #FFFCF7;
+    border: 1px solid #E5DCEB;
+    border-radius: 8px;
     cursor: pointer;
 }
 
-body.dark-mode .reading-ruler-line-button {
-    border-color: #f2b84b;
-}
 
 .reading-ruler-line-button:focus-visible {
-    outline: 3px solid #f2b84b;
+    outline: 3px solid var(--border-color);
     outline-offset: 3px;
 }
 
@@ -73,7 +72,7 @@ body.dark-mode .reading-ruler-line-button {
     flex-shrink: 0;
     width: 44px;
     height: 24px;
-    background-color: #9e9e9e;
+    background-color: #D8D1DC;
     border-radius: 999px;
     transition: background-color 0.2s ease;
 }
@@ -86,17 +85,17 @@ body.dark-mode .reading-ruler-line-button {
     left: 3px;
     width: 18px;
     height: 18px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     border-radius: 50%;
     transition: transform 0.2s ease;
 }
 
 .reading-ruler-toggle.on .reading-ruler-toggle-track {
-    background-color: rgb(4, 4, 91);
+    background-color: #2E0352;
 }
 
 body.dark-mode .reading-ruler-toggle.on .reading-ruler-toggle-track {
-    background-color: #f2b84b;
+    background-color: #75449A;
 }
 
 .reading-ruler-toggle.on .reading-ruler-toggle-track::after {
@@ -116,13 +115,13 @@ body.dark-mode .reading-ruler-toggle.on .reading-ruler-toggle-track {
     right: 0;
     bottom: 0;
     z-index: 1;
-    border-radius: 0 0 6px 6px;
+    border-radius: 0;
 
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(28, 2, 49, 0.72);
 
     background-color: color-mix(
         in srgb,
-        color-mix(in srgb, var(--reading-ruler-base, var(--card-bg)) 65%, black) 88%,
+        color-mix(in srgb, var(--reading-ruler-base, var(--card-bg)) 50%, #120021) 95%,
         transparent
     );
 }
@@ -136,14 +135,14 @@ body.dark-mode .reading-ruler-toggle.on .reading-ruler-toggle-track {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-top: 3px solid #f2b84b;
+    border-top: 3px solid #73578b;
     cursor: ns-resize;
     touch-action: none;
     user-select: none;
 }
 
 .reading-ruler-handle:focus-visible {
-    outline: 3px solid #f2b84b;
+    outline: 3px solid #2E0352;
     outline-offset: 2px;
 }
 
@@ -152,4 +151,38 @@ body.dark-mode .reading-ruler-toggle.on .reading-ruler-toggle-track {
     height: 5px;
     background-color: rgba(255, 255, 255, 0.85);
     border-radius: 999px;
+}
+
+
+/* ---------- Dark mode: Reading ruler controls ---------- */
+
+body.dark-mode .reading-ruler-toggle {
+    color: #F3EDF8;
+}
+
+body.dark-mode .reading-ruler-toggle-label {
+    color: #F3EDF8;
+}
+
+body.dark-mode .reading-ruler-toggle-state {
+    color: #D8C8E8;
+}
+
+body.dark-mode .reading-ruler-toggle:disabled {
+    color: #A99BB5;
+}
+
+body.dark-mode .reading-ruler-line-button {
+    color: #F3EDF8;
+    background-color: #332342;
+    border-color: #655273;
+}
+
+body.dark-mode .reading-ruler-line-button:hover:not(:disabled) {
+    background-color: #443250;
+    border-color: #A98BC2;
+}
+
+body.dark-mode .reading-ruler-line-button:disabled {
+    color: #A99BB5;
 }

@@ -14,28 +14,32 @@
     font-size: 16px;
     font-weight: 500;
     color: #ffffff;
-    background-color: rgb(4, 4, 91);
-    border: 2px solid rgb(4, 4, 91);
+    background-color: var(--button-bg);
+    border: 2px solid #241B35;
     border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s ease, border-color 0.2s ease;
+  width: 215px;
+  height: 50px;
+  box-sizing: border-box;
+  justify-content: center;
 }
 
 .save-preferences-button:hover:not(:disabled) {
-    background-color: #226496;
-    border-color: #226496;
+    background-color: var(--button-hover-bg);
+    border-color: #241B35;
 }
 
 body.dark-mode .save-preferences-button {
-    color: #121827;
-    background-color: #f2b84b;
-    border-color: #f2b84b;
+    color: #E5DCEB;
+    background-color: #8A4FC8;
+    border-color: #8A4FC8;
 }
 
 body.dark-mode .save-preferences-button:hover:not(:disabled) {
-    background-color: #f5c96f;
-    border-color: #f5c96f;
+    background-color: #8A4FC8;
+    color: #f2b84b;
 }
 
 .save-preferences-button:disabled {

@@ -18,7 +18,14 @@
   margin: auto;
 }
 
+
 .document-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 510px;
+  box-sizing: border-box;
+
   background-color: var(--card-bg);
   color: var(--text-color);
   border: 1px solid var(--border-color);
@@ -47,8 +54,12 @@ body.dark-mode .document-card.tinted {
   margin-bottom: 12px;
 }
 
+
 .document-preview {
   height: 200px;
+  min-height: 200px;
+  flex-shrink: 0;
+  width: 100%;
   background-color: var(--input-bg);
 }
 
@@ -58,12 +69,21 @@ body.dark-mode .document-card.tinted {
   border: none;
 }
 
-.document-card p {
-  padding: 12px;
-  margin: 0;
-  color: var(--text-color);
-}
 
+
+.document-card p {
+  height: 120px;
+  min-height: 120px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0 0;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 .document-size {
   color: var(--text-color);
 }
@@ -78,11 +98,12 @@ body.dark-mode .document-card.tinted {
 }
 
 
-/* Open doc button */
+
 .open-document-button {
   width: 75%;
   padding: 12px;
-  margin-top: 10px;
+  margin-top: auto;
+  flex-shrink: 0;
   border: none;
   border-radius: 12px;
   background-color: #8A4FC8;
@@ -124,6 +145,7 @@ body.dark-mode .document-card.tinted {
 .rename-button {
   background: #eee9ff;
   color: #6650a4;
+  border: 1px solid #6650a4;
 }
 
 .rename-button:hover {
@@ -134,9 +156,18 @@ body.dark-mode .document-card.tinted {
 .delete-button {
   background: #fce8e8;
   color: #c44747;
+  border: 1px solid #c44747;
 }
 
 .delete-button:hover {
   background: #f8d4d4;
 
+}
+.document-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }

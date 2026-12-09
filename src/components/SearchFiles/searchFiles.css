@@ -54,3 +54,27 @@
   opacity: 1;
   visibility: visible;
 }
+
+
+body.dark-mode .search-bar {
+  background: #252033;
+  border: 1px solid #514461;
+}
+
+body.dark-mode .search-bar input {
+  color: #F3EDF8;
+}
+
+body.dark-mode .search-bar input::placeholder {
+  color: #B9AFC4;
+}
+
+body.dark-mode .mic-button,
+body.dark-mode .search-button {
+  color: #C9B5DF;
+}
+
+body.dark-mode .mic-button:hover,
+body.dark-mode .search-button:hover {
+  color: #FFFFFF;
+}
