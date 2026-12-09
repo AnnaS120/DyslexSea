@@ -447,7 +447,7 @@ describe("HomePage", () => {
       const tinted = card("Example.pdf");
       expect(tinted).toHaveClass("tinted");
       expect(tinted.style.getPropertyValue("--file-tint")).toBe("#D6E6F5");
-      expect(tinted.style.getPropertyValue("--file-tint-dark")).toBe("#23384F");
+      expect(tinted.style.getPropertyValue("--file-tint-dark")).toBe("#7FB3E6");
       expect(within(tinted).getByRole("radio", { name: "Soft blue" })).toHaveAttribute("aria-checked", "true");
     });
 
