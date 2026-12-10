@@ -1,6 +1,7 @@
 const request = require('supertest')
 const app = require('../../app')
 const { resetTestDB } = require('./config')
+const db = require('../../database/connect')
 //const expectCookies = require('supertest/lib/cookies')
 
 describe('User endpoints', () => {
@@ -40,24 +41,32 @@ describe('User endpoints', () => {
 
     // test if user is added - register
     describe ('POST /register', () => {
-        it('should respond to POST /register with a new user profile using a username and password', async() => {
+        it('should register a new user successfully', async () => {
             const newUser = {
-                name: "user5",
-                password: "password5",
-                email: 'email5@email.com'
+                name: "user99",
+                password: "password99",
+                email: "email99@email.com"
             }
+
+            const existingUsers = await db.query(
+                'SELECT user_id, name, email FROM user_account'
+            )
+
+            console.table(existingUsers.rows)
+            console.log("Registering username:", newUser.name)
+
             const response = await request(api)
-                .post(`/users/register`)
+                .post('/users/register')
                 .send(newUser)
 
-            console.log(response.body)
+            console.log("Response status:", response.status)
+            console.log("Registration error:", response.body.error)
 
             expect(response.status).toBe(201)
-            expect(response.body).toHaveProperty('name', 'user5')
+            expect(response.body).toHaveProperty('name', newUser.name)
             expect(response.body).toHaveProperty('password')
-            expect(response.body).toHaveProperty('email', 'email5@email.com')
-
-        })  
+            expect(response.body).toHaveProperty('email', newUser.email)
+        })
 
         it('should return a 400 status code if the username, email OR password is missing', async () => {
             const incompleteRegistration = {

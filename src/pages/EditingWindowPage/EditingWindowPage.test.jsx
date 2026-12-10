@@ -16,7 +16,9 @@ vi.mock("../../components/PDFReader", () => ({
     default: ({ file }) => <div data-testid="pdf-reader">PDF: {file.name}</div>,
 }));
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 const DICTIONARY_API = "https://api.dictionaryapi.dev/api/v2/entries/en";
 
 const ARIAL = "Arial, Helvetica, sans-serif";
