@@ -1,30 +1,7 @@
 const User = require('../models/User');
 const bcrypt = require('bcrypt');
 
-// register function 
 
-// async function register (req,res) {
-//     try{
-//         const data = req.body;
-
-//         const salt = await bcrypt.genSalt(parseInt(process.env.BCRYPT_SALT_ROUNDS))
-
-//         data["password"] = await bcrypt.hash(data.password, salt, function (err, hash) {
-//                 if (err) {
-//                     console.error(err);
-//                     return;
-//                 }
-//                 console.log(hash);
-//             });
-//         console.log(data)
-//         const result = await User.create(data);
-//         res.status(201).send(result);
-
-//     } catch (err) {
-        
-//         res.status(400).json({ error: err.message });
-//     }
-// }
 
 async function register (req,res) {
     try {
