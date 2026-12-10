@@ -78,12 +78,13 @@ const uploadedRecord = {
 };
 
 // Answer the page's requests by method
-function mockBackend({ list = jsonResponse(savedFiles), upload = jsonResponse(uploadedRecord), patch = jsonResponse({}) } = {}) {
+function mockBackend({ list = jsonResponse(savedFiles), upload = jsonResponse(uploadedRecord), patch = jsonResponse({}), del = jsonResponse({}) } = {}) {
   fetch.mockImplementation(async (url, options = {}) => {
     const method = options.method ?? "GET";
 
     if (method === "POST") return typeof upload === "function" ? upload() : upload;
     if (method === "PATCH") return patch;
+    if (method === "DELETE") return del;
     return typeof list === "function" ? list() : list;
   });
 }
@@ -504,13 +505,9 @@ describe("HomePage", () => {
     });
   });
 
-  // Note: rename and delete currently only change the page, not the backend
   describe("rename", () => {
-    beforeEach(() => {
-      mockBackend();
-    });
-
     it("renames a document with the name entered", async () => {
+      mockBackend();
       vi.spyOn(window, "prompt").mockReturnValue("  Renamed paper  ");
 
       renderHome();
@@ -523,10 +520,43 @@ describe("HomePage", () => {
       expect(screen.getByText("Notes.pdf")).toBeInTheDocument();
     });
 
+    it("saves the new name to the backend, keeping the current colour", async () => {
+      mockBackend({
+        list: jsonResponse([{ ...savedFiles[0], color: "peach" }, savedFiles[1]]),
+      });
+      vi.spyOn(window, "prompt").mockReturnValue("  Renamed paper  ");
+
+      renderHome();
+      await screen.findByText("Example.pdf");
+
+      fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /rename/i }));
+
+      await waitFor(() => expect(callsWithMethod("PATCH")).toHaveLength(1));
+
+      const [[url, options]] = callsWithMethod("PATCH");
+      expect(url).toBe(`${API_URL}/files/1/1`);
+      expect(JSON.parse(options.body)).toEqual({ title: "Renamed paper", color: "peach" });
+    });
+
+    it("puts the old name back and shows an error when saving fails", async () => {
+      mockBackend({ patch: jsonResponse({ error: "file not found" }, false) });
+      vi.spyOn(window, "prompt").mockReturnValue("Renamed paper");
+
+      renderHome();
+      await screen.findByText("Example.pdf");
+
+      fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /rename/i }));
+
+      expect(await screen.findByText("file not found")).toBeInTheDocument();
+      expect(screen.getByText("Example.pdf", { selector: ".document-name" })).toBeInTheDocument();
+      expect(screen.queryByText("Renamed paper")).not.toBeInTheDocument();
+    });
+
     it.each([
       ["cancelled", null],
       ["blank", "   "],
-    ])("keeps the old name when the prompt is %s", async (_, answer) => {
+    ])("keeps the old name and does not call the backend when the prompt is %s", async (_, answer) => {
+      mockBackend();
       vi.spyOn(window, "prompt").mockReturnValue(answer);
 
       renderHome();
@@ -535,15 +565,13 @@ describe("HomePage", () => {
       fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /rename/i }));
 
       expect(screen.getByText("Example.pdf", { selector: ".document-name" })).toBeInTheDocument();
+      expect(callsWithMethod("PATCH")).toHaveLength(0);
     });
   });
 
   describe("delete", () => {
-    beforeEach(() => {
-      mockBackend();
-    });
-
-    it("removes the document when confirmed", async () => {
+    it("deletes the document from the backend and removes it when confirmed", async () => {
+      mockBackend({ del: { ok: true, json: async () => { throw new Error("no body"); } } });
       const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
 
       renderHome();
@@ -552,11 +580,42 @@ describe("HomePage", () => {
       fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /delete/i }));
 
       expect(confirm).toHaveBeenCalledWith("Are you sure you want to delete this document?");
-      expect(screen.queryByText("Example.pdf")).not.toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByText("Example.pdf")).not.toBeInTheDocument());
       expect(screen.getByText("Notes.pdf")).toBeInTheDocument();
+
+      const [[url]] = callsWithMethod("DELETE");
+      expect(url).toBe(`${API_URL}/files/Example.pdf`);
     });
 
-    it("keeps the document when cancelled", async () => {
+    it("encodes the title in the delete link", async () => {
+      mockBackend({ list: jsonResponse([{ ...savedFiles[0], title: "A/B paper?" }]) });
+      vi.spyOn(window, "confirm").mockReturnValue(true);
+
+      renderHome();
+      await screen.findByText("A/B paper?");
+
+      fireEvent.click(within(card("A/B paper?")).getByRole("button", { name: /delete/i }));
+
+      await waitFor(() => expect(callsWithMethod("DELETE")).toHaveLength(1));
+      const [[url]] = callsWithMethod("DELETE");
+      expect(url).toBe(`${API_URL}/files/A%2FB%20paper%3F`);
+    });
+
+    it("keeps the document and shows an error when the delete fails", async () => {
+      mockBackend({ del: jsonResponse({ error: "Unable to locate paper" }, false) });
+      vi.spyOn(window, "confirm").mockReturnValue(true);
+
+      renderHome();
+      await screen.findByText("Example.pdf");
+
+      fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /delete/i }));
+
+      expect(await screen.findByText("Unable to locate paper")).toBeInTheDocument();
+      expect(screen.getByText("Example.pdf")).toBeInTheDocument();
+    });
+
+    it("keeps the document and does not call the backend when cancelled", async () => {
+      mockBackend();
       vi.spyOn(window, "confirm").mockReturnValue(false);
 
       renderHome();
@@ -565,6 +624,7 @@ describe("HomePage", () => {
       fireEvent.click(within(card("Example.pdf")).getByRole("button", { name: /delete/i }));
 
       expect(screen.getByText("Example.pdf")).toBeInTheDocument();
+      expect(callsWithMethod("DELETE")).toHaveLength(0);
     });
   });
 

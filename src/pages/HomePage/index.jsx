@@ -34,6 +34,18 @@ async function updateFileDetails(fileId, userId, title, colour) {
     return data;
 }
 
+async function deleteFile(title) {
+    const response = await fetch(
+        `${API_URL}/files/${encodeURIComponent(title)}`,
+        { method: "DELETE" }
+    );
+
+    if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Could not delete the document.");
+    }
+}
+
 async function uploadFile(file, userId) {
   const formData = new FormData();
   formData.append("file", file);
@@ -82,6 +94,7 @@ export default function HomePage() {
   const [loadError, setLoadError] = useState("")
   const [colourError, setColourError] = useState("")
   const [colourChanges, setColourChanges] = useState({})
+  const [actionError, setActionError] = useState("")
 
   const navigate = useNavigate();
 
@@ -139,25 +152,34 @@ export default function HomePage() {
   }
 
   // Rename a doc
-  function handleRename(id) {
+  async function handleRename(item) {
     const newName = window.prompt("Enter a new document name:");
 
     if (!newName || newName.trim() === "") {
       return;
     }
 
-    setFiles((previousFiles) =>
-      previousFiles.map((item) => {
-        if (item.id === id) {
-          return {
-            ...item,
-            name: newName.trim(),
-          };
-        }
+    const userId = localStorage.getItem("user_id");
+    const id = item.id;
+    const previousName = item.name;
 
-        return item;
-      }),
-    );
+    function setName(name) {
+      setFiles((previousFiles) =>
+        previousFiles.map((file) =>
+          file.id === id ? { ...file, name: name } : file,
+        ),
+      );
+    }
+
+    setName(newName.trim());
+    setActionError("");
+
+    try {
+      await updateFileDetails(id, userId, newName.trim(), getItemColour(item));
+    } catch (err) {
+      setName(previousName);
+      setActionError(err.message);
+    }
   }
 
   function getItemColour(item) {
@@ -184,7 +206,7 @@ export default function HomePage() {
     }
   }
   // Delete a doc
-  function handleDelete(id) {
+  async function handleDelete(item) {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this document?",
     );
@@ -193,7 +215,16 @@ export default function HomePage() {
       return;
     }
 
-    setFiles((previousFiles) => previousFiles.filter((item) => item.id !== id));
+    setActionError("");
+
+    try {
+      await deleteFile(item.name);
+      setFiles((previousFiles) =>
+        previousFiles.filter((file) => file.id !== item.id),
+      );
+    } catch (err) {
+      setActionError(err.message);
+    }
   }
 
   // Load the logged-in user's saved documents when the page opens
@@ -272,6 +303,7 @@ export default function HomePage() {
       {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
       {loadError && <p className="load-error" role="alert">{loadError}</p>}
       {colourError && <p className="colour-error" role="alert">{colourError}</p>}
+      {actionError && <p className="action-error" role="alert">{actionError}</p>}
       {uploadError && (
         <p className="upload-error" role="alert">
           {uploadError}
@@ -355,7 +387,7 @@ export default function HomePage() {
                 <div className="document-actions">
                   <button
                     className="rename-button"
-                    onClick={() => handleRename(item.id)}
+                    onClick={() => handleRename(item)}
                   >
                     <FaPencilAlt />
                     Rename
@@ -363,7 +395,7 @@ export default function HomePage() {
 
                   <button
                     className="delete-button"
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => handleDelete(item)}
                   >
                     <FaTrash />
                     Delete
