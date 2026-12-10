@@ -79,13 +79,15 @@ class File {
         return new File(response.rows[0]);
     }
 
-    static async getOneByFileTitle(title) {
+    static async getOneByFileTitle(title, user_id) {
         const response = await db.query(
-            'SELECT * FROM file_storage WHERE LOWER(title) = LOWER($1);',
-            [title]
+            `SELECT * FROM file_storage
+            WHERE LOWER(title) = LOWER($1)
+            AND user_id = $2;`,
+            [title, user_id]
         )
 
-        if (response.rows.length != 1) {
+        if (response.rows.length !== 1) {
             throw new Error('Unable to locate paper')
         }
 
