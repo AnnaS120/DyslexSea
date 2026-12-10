@@ -1,7 +1,7 @@
 const db = require('../database/connect')
 
 class File {
-    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, summary, color, pdf_path, original_filename, preferences}){
+    constructor({file_id, user_id, doi, title, abstract, authors, journal_name, publisher, publication_date, article_url, full_text, pages, summary, color, pdf_path, original_filename, preferences}){
         this.file_id = file_id
         this.user_id = user_id
         this.doi = doi
@@ -13,6 +13,7 @@ class File {
         this.publication_date = publication_date
         this.article_url = article_url
         this.full_text = full_text
+        this.pages = pages
         this.summary = summary
         this.color = color
         this.pdf_path = pdf_path
@@ -29,13 +30,14 @@ class File {
         return response.rows.map(c => new File(c))
     }
 
-   static async sendAll(
-    user_id,
-    data,
-    full_text,
-    pdf_path,
-    original_filename,
-    summary
+    static async sendAll(
+        user_id,
+        data,
+        full_text,
+        pages,
+        pdf_path,
+        original_filename,
+        summary
     ) {
         const response = await db.query(
             `INSERT INTO file_storage (
@@ -49,11 +51,12 @@ class File {
                     publication_date,
                     article_url,
                     full_text,
+                    pages,
                     summary,
                     pdf_path,
                     original_filename
                     )
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
             RETURNING *`,
             [
                 user_id,
@@ -66,26 +69,27 @@ class File {
                 data.publication_date,
                 data.article_url,
                 full_text,
+                JSON.stringify(pages),
                 summary,
                 pdf_path,
                 original_filename
-                
             ]
         );
 
         return new File(response.rows[0]);
     }
-    
-      static async getOneByFileTitle(title) {
-        const response = await db.query('SELECT * FROM file_storage WHERE LOWER(title) = LOWER($1);',
+
+    static async getOneByFileTitle(title) {
+        const response = await db.query(
+            'SELECT * FROM file_storage WHERE LOWER(title) = LOWER($1);',
             [title]
         )
 
         if (response.rows.length != 1) {
-            throw new Error ('Unable to locate paper')
+            throw new Error('Unable to locate paper')
         }
 
-        return new File (response.rows[0])
+        return new File(response.rows[0])
     }
 
     static async checkDuplicate(user_id, doi) {
@@ -130,18 +134,17 @@ class File {
         return new File(response.rows[0])
     }
 
-        async destroy() {
-        try{
-            let response = await db.query('DELETE FROM file_storage WHERE title = $1 RETURNING *;',
-            [this.title]
-        )
-        return new File(response.rows[0])
-        } catch (err){
+    async destroy() {
+        try {
+            let response = await db.query(
+                'DELETE FROM file_storage WHERE title = $1 RETURNING *;',
+                [this.title]
+            )
+            return new File(response.rows[0])
+        } catch (err) {
             throw new Error("Cannot delete.")
         }
     }
-
-
 }
 
 module.exports = File
