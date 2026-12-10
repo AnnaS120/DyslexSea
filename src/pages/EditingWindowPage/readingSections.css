@@ -1,0 +1,41 @@
+.reading-section-heading {
+  font-family: inherit;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.4em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid #a7a6aab4;
+  scroll-margin-top: 90px;
+  white-space: normal;
+}
+
+.reading-page-number + .reading-section-heading {
+  margin-top: 0;
+}
+
+.reading-section-heading:focus {
+  outline: none;
+}
+
+.reading-section-heading:focus-visible {
+  outline: 3px solid #8A4FC8;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.reading-section-text {
+  white-space: pre-wrap;
+}
+
+.dark-mode .reading-section-heading {
+  border-bottom-color: #3D2D58;
+}
+
+.reading-page .reading-section-text,
+.editing-content .reading-section-text {
+  line-height: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+}

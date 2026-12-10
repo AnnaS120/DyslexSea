@@ -7,10 +7,6 @@ const { generateSummary } = require('../AI/ai');
 const FILE_COLOURS = ['soft-blue', 'pale-yellow', 'soft-green', 'peach']
 const supabase = require('../database/supabase');
 
-
-
-
-
 async function index(req, res) {
     try {
         const { user_id } = req.query
@@ -33,17 +29,17 @@ async function index(req, res) {
         res.status(200).json(filesWithUrls);
 
     } catch (err) {
-    console.error(err.stack)
-    res.status(500).json({ error: err.message });
-}}
-
+        console.error(err.stack)
+        res.status(500).json({ error: err.message });
+    }
+}
 
 const createFileRecord = async (req, res) => {
     try {
-
         console.log('Upload controller reached');
         console.log('User ID:', req.body.user_id);
         console.log('PDF filename:', req.file?.originalname);
+
         const { user_id } = req.body;
 
         if (!user_id) {
@@ -62,6 +58,7 @@ const createFileRecord = async (req, res) => {
 
         const doi = pdfData.doi;
         const full_text = pdfData.full_file;
+        const pages = pdfData.pages;
 
         console.log(doi);
         console.log(full_text);
@@ -101,6 +98,7 @@ const createFileRecord = async (req, res) => {
             user_id,
             extract,
             full_text,
+            pages,
             pdfPath,
             req.file.originalname,
             summary
@@ -123,7 +121,6 @@ const createFileRecord = async (req, res) => {
         });
     }
 };
-
 
 async function show(req, res) {
     try {
@@ -150,13 +147,12 @@ async function show(req, res) {
     }
 }
 
-
 async function destroy(req, res) {
     try {
         const title = req.params.title;
         const file = await File.getOneByFileTitle(title);
 
-        const result = await file.destroy();
+        await file.destroy();
 
         res.status(204).end();
 
@@ -207,12 +203,21 @@ async function updatePreferences(req, res) {
 
         const file = await File.updatePreferences(file_id, user_id, preferences)
         res.status(200).json({ preferences: file.preferences })
+
     } catch (err) {
         res.status(404).json({ error: err.message })
     }
 }
 
-module.exports = {index, createFileRecord, show, destroy, update, updatePreferences}
+module.exports = {
+    index,
+    createFileRecord,
+    show,
+    destroy,
+    update,
+    updatePreferences
+}
+
 
 // add to database
 
