@@ -8,7 +8,9 @@ expect.extend(matchers);
 
 import HomePage from ".";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.PROD
+    ? "/api"
+    : "http://localhost:3000";
 
 // A sample upload: 2048 bytes = 2.0 KB
 const testFile = new File(["a".repeat(2048)], "upload.pdf", { type: "application/pdf" });
